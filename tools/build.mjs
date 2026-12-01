@@ -287,6 +287,21 @@ for (const [file, [gridId, slug]] of Object.entries(BRAND_GRIDS)) {
   write(f, setInner(read(f), gridId, list.map(p => renderCard(p, { listitem: true })).join('') + '\n        '));
 }
 
+// Página de gafas de sol: selección de 12 modelos de sol alternando marcas
+{
+  const f = path.join(OUT, "gafas-de-sol-lugo.html");
+  const byBrand = new Map();
+  for (const p of catalogOrder(products).filter(p => p.type === "sol" && p.price)) {
+    if (!byBrand.has(p.brand_slug)) byBrand.set(p.brand_slug, []);
+    byBrand.get(p.brand_slug).push(p);
+  }
+  const pick = [];
+  for (let round = 0; pick.length < 12 && round < 20; round++)
+    for (const list of byBrand.values()) if (list[round] && pick.length < 12) pick.push(list[round]);
+  if (pick.length < 12) throw new Error("gafas-de-sol-lugo: menos de 12 gafas de sol con precio");
+  write(f, setInner(read(f), "sol-grid", pick.map(p => renderCard(p, { listitem: true })).join("") + "\n        "));
+}
+
 // ── 4. Versionado de assets por hash de contenido ──
 const hashOf = f => crypto.createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0, 10);
 const jsonHash = hashOf(path.join(OUT, 'data/products.json'));
