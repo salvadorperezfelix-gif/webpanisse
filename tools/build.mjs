@@ -97,10 +97,35 @@ function catalogOrder(products) {
     own(a) - own(b) || (b.is_new ? 1 : 0) - (a.is_new ? 1 : 0) || i - j).map(([p]) => p);
 }
 
+// Página de cada marca: landing propia o su sección en marcas.html
+const BRAND_PAGE = {
+  'ic-berlin': 'ic-berlin-lugo.html', einstoffen: 'einstoffen-lugo.html', 'antica-occhialeria': 'antica-occhialeria-lugo.html',
+  glare: 'glare-lugo.html', panisse: 'panisse-lugo.html',
+};
+const brandPage = slug => BRAND_PAGE[slug] || `marcas.html#${slug}`;
+
+// Mismo modelo en otros colores: misma marca y nombre, más los "variants" declarados
+function siblingsOf(p, products) {
+  const declared = new Set((p.variants || []).map(v => v.id));
+  return products.filter(x => x.id !== p.id && (declared.has(x.id) || (x.brand_slug === p.brand_slug && x.name === p.name)));
+}
+
+// Relacionados rotativos: los 3 siguientes de la misma marca y tipo (en círculo), para que
+// todas las fichas reciban enlaces y no solo las primeras de cada marca.
 function relatedFor(p, products) {
-  const score = x => (x.type === p.type ? 2 : 0) + (x.brand_slug === p.brand_slug ? 1 : 0);
-  return products.filter(x => x.id !== p.id).map((x, i) => [x, i])
-    .sort(([a, i], [b, j]) => score(b) - score(a) || i - j).slice(0, 3).map(([x]) => x);
+  const sib = new Set(siblingsOf(p, products).map(x => x.id));
+  const pick = [];
+  const take = pool => {
+    const i = pool.findIndex(x => x.id === p.id);
+    for (let k = 1; k <= pool.length && pick.length < 3; k++) {
+      const x = pool[(Math.max(i, 0) + k) % pool.length];
+      if (x.id !== p.id && !sib.has(x.id) && !pick.includes(x)) pick.push(x);
+    }
+  };
+  take(products.filter(x => x.brand_slug === p.brand_slug && x.type === p.type));
+  take(products.filter(x => x.brand_slug === p.brand_slug));
+  take(products.filter(x => x.type === p.type));
+  return pick;
 }
 
 function productDescription(p) {
@@ -117,7 +142,7 @@ function productJsonLd(p) {
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE}/` },
       { '@type': 'ListItem', position: 2, name: 'Catálogo', item: `${SITE}/catalogo.html` },
-      { '@type': 'ListItem', position: 3, name: p.brand, item: `${SITE}/catalogo.html?marca=${p.brand_slug}` },
+      { '@type': 'ListItem', position: 3, name: p.brand, item: `${SITE}/${brandPage(p.brand_slug)}` },
       { '@type': 'ListItem', position: 4, name: `${p.name} ${p.variant}`, item: url },
     ],
   };
@@ -133,26 +158,18 @@ function productJsonLd(p) {
       '@type': 'Offer', priceCurrency: 'EUR', price: p.price,
       availability: 'https://schema.org/InStoreOnly', url,
       seller: { '@id': `${SITE}/#business` },
-      // Las gafas del catálogo no se envían (envios.html): la oferta apunta al servicio "no se envía" del negocio
-      shippingDetails: { '@type': 'OfferShippingDetails', hasShippingService: { '@id': SHIPPING_ID } },
+      // Las gafas del catálogo no se envían (envios.html): reserva y recogida en tienda
+      shippingDetails: { '@type': 'OfferShippingDetails', doesNotShip: true, shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'ES' } },
     },
   } : null;
   return { product, crumbs };
 }
 
-// Política de envío de las gafas del catálogo, colgada del nodo #business de cada ficha con precio.
-// Sin shippingRate ni transitTime: Google pide omitirlos cuando doesNotShip es true.
-const SHIPPING_ID = `${SITE}/#recogida-tienda`;
-const SHIPPING_SERVICE = {
-  '@type': 'ShippingService', '@id': SHIPPING_ID,
-  name: 'Gafas del catálogo: reserva online y recogida en tienda',
-  description: 'Las gafas del catálogo no se envían. Se reservan online o por WhatsApp y se recogen en la tienda de Rúa do Teatro, Bajo 2, Lugo.',
-  shippingConditions: { '@type': 'ShippingConditions', doesNotShip: true },
-};
 
 function buildProductPage(template, p, products) {
   const url = `${SITE}/${productUrl(p.id)}`;
-  const title = `${p.brand} ${p.name} ${p.variant} | Panisse Óptica Lugo`;
+  const longTitle = `${p.brand} ${p.name} ${p.variant} | Panisse Óptica Lugo`;
+  const title = longTitle.length <= 60 ? longTitle : `${p.brand} ${p.name} ${p.variant} | Panisse Lugo`;
   const desc = productDescription(p);
   const img = abs(p.image || p.placeholder);
   const { product, crumbs } = productJsonLd(p);
@@ -176,10 +193,7 @@ function buildProductPage(template, p, products) {
   h = must(h, /(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/, (_, o, json, c) => {
     const parsed = JSON.parse(json);
     let data = (parsed['@graph'] || [].concat(parsed)).filter(x => x['@type'] !== 'BreadcrumbList');
-    if (product) {
-      if (!data.some(x => x['@id'] === `${SITE}/#business`)) throw new Error('Plantilla: falta el nodo #business en el JSON-LD');
-      data = data.map(x => x['@id'] === `${SITE}/#business` ? { ...x, hasShippingService: SHIPPING_SERVICE } : x);
-    }
+    if (product && !data.some(x => x['@id'] === `${SITE}/#business`)) throw new Error('Plantilla: falta el nodo #business en el JSON-LD');
     return o + '\n' + JSON.stringify({ '@context': 'https://schema.org', '@graph': [...data, crumbs] }, null, 2) + '\n' + c;
   }, 'JSON-LD estático');
 
@@ -188,17 +202,29 @@ function buildProductPage(template, p, products) {
   h = setInner(h, 'breadcrumb-type', p.type === 'sol' ? 'De Sol' : 'Graduadas');
   h = setAttr(h, 'breadcrumb-type', 'href', `catalogo.html?tipo=${p.type}`);
   h = setInner(h, 'breadcrumb-brand', esc(p.brand));
-  h = setAttr(h, 'breadcrumb-brand', 'href', `catalogo.html?marca=${p.brand_slug}`);
+  h = setAttr(h, 'breadcrumb-brand', 'href', brandPage(p.brand_slug));
   h = setInner(h, 'breadcrumb-product', esc(p.name));
   h = setInner(h, 'prod-brand', esc(p.brand));
-  h = setAttr(h, 'prod-brand', 'href', `catalogo.html?marca=${p.brand_slug}`);
-  h = setInner(h, 'prod-title', esc(p.name));
+  h = setAttr(h, 'prod-brand', 'href', brandPage(p.brand_slug));
+  h = setInner(h, 'prod-title', `<span class="visually-hidden">${esc(p.brand)} </span>${esc(p.name)}`);
   h = setInner(h, 'prod-subtitle', `${typeLong(p)} · ${esc(p.variant)}`);
   h = setInner(h, 'prod-price', priceText(p));
   h = setInner(h, 'color-label', esc(p.variant));
   h = setInner(h, 'prod-desc', p.description ? `<p>${esc(p.description)}</p>` : '');
   h = setAttr(h, 'product-main-img', 'src', p.image || p.placeholder);
   h = setAttr(h, 'product-main-img', 'alt', `${p.brand} ${p.name} ${p.variant} — ${typeLong(p).toLowerCase()}`);
+  h = setAttr(h, 'product-main-img', 'width', '600');
+  h = setAttr(h, 'product-main-img', 'height', '480');
+  h = setAttr(h, 'product-main-img', 'fetchpriority', 'high');
+
+  const sibs = siblingsOf(p, products);
+  if (sibs.length) {
+    const sw = x => x.color_swatch || '#cccccc';
+    h = setInner(h, 'prod-colors', [p, ...sibs].map(x => x.id === p.id
+      ? `<span class="product-color is-active" style="background:${esc(sw(x))}" title="${esc(x.variant)}" aria-label="${esc(x.variant)} (seleccionado)"></span>`
+      : `<a href="${productUrl(x.id)}" class="product-color" style="background:${esc(sw(x))}" title="${esc(x.variant)}" aria-label="Ver ${esc(x.name)} en ${esc(x.variant)}"></a>`).join(''));
+    h = h.replace(/(<div class="product-colors" id="prod-colors") hidden>/, '$1>');
+  }
 
   const s = p.specs || {};
   const specs = [['Calibre', s.calibre], ['Puente', s.puente], ['Varillas', s.varilla], ['Material', s.material], ['Tipo', typeLabel(p)], ['Género', s.genero]]
@@ -210,6 +236,12 @@ function buildProductPage(template, p, products) {
     `<button class="product-gallery__thumb${i === 0 ? ' is-active' : ''}" data-img="${esc(img)}" aria-label="Ver imagen ${i + 1}"><img src="${esc(img)}" alt="${esc(`${p.brand} ${p.name} ${p.variant}, vista ${i + 1}`)}" class="is-loaded" /></button>`).join(''));
 
   h = setInner(h, 'related-grid', relatedFor(p, products).map(r => renderCard(r)).join(''));
+  const same = products.filter(x => x.brand_slug === p.brand_slug && x.id !== p.id);
+  h = setInner(h, 'brand-more', same.length ? `
+          <p class="brand-more__title">Más gafas ${esc(p.brand)} en Panisse Óptica Lugo</p>
+          <ul class="brand-more__list">${same.map(x => `<li><a href="${productUrl(x.id)}">${esc(x.name)} · ${esc(x.variant)}</a></li>`).join('')}</ul>
+          <a href="${brandPage(p.brand_slug)}" class="brand-more__all">Ver la marca ${esc(p.brand)} →</a>
+        ` : '');
   return h;
 }
 

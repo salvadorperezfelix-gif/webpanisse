@@ -786,7 +786,7 @@ async function initProductPage() {
       breadType.href = `catalogo.html?tipo=${p.type}`;
     }
     const breadBrand = document.getElementById('breadcrumb-brand');
-    if (breadBrand) {
+    if (breadBrand && !staticId) {
       breadBrand.textContent = p.brand;
       breadBrand.href = `catalogo.html?marca=${p.brand_slug}`;
     }
@@ -794,12 +794,13 @@ async function initProductPage() {
     if (breadProduct) breadProduct.textContent = p.name;
     
     const brandEl = document.getElementById('prod-brand');
-    if (brandEl) {
+    if (brandEl && !staticId) {
         brandEl.textContent = p.brand;
         brandEl.href = `catalogo.html?marca=${p.brand_slug}`;
     }
     
-    titleEl.textContent = p.name;
+    // En las fichas estáticas el H1 ya viene del build (con la marca para buscadores)
+    if (!staticId) titleEl.textContent = p.name;
     
     const subtitleEl = document.getElementById('prod-subtitle');
     if (subtitleEl) subtitleEl.textContent = `${p.type === 'sol' ? 'Gafas de sol' : 'Gafas graduadas'} · ${p.variant}`;
@@ -820,7 +821,7 @@ async function initProductPage() {
 
     // Swatches de variantes de color
     const colorsEl = document.getElementById('prod-colors');
-    if (colorsEl && p.variants && p.variants.length > 0) {
+    if (colorsEl && !staticId && p.variants && p.variants.length > 0) {
       colorsEl.hidden = false;
       const current = { id: productId, color: p.color_swatch || '#cccccc', label: p.variant, active: true };
       const all = [current, ...p.variants.map(v => ({ ...v, active: false }))];
@@ -995,7 +996,8 @@ async function initProductPage() {
 
     // Productos relacionados (dinámicos)
     const relatedGrid = document.getElementById('related-grid');
-    if (relatedGrid) {
+    // En las fichas estáticas los relacionados vienen del build (rotativos, para enlazar todas las fichas)
+    if (relatedGrid && !staticId) {
       const related = products
         .filter(item => item.id !== productId)
         .sort((a, b) => {
