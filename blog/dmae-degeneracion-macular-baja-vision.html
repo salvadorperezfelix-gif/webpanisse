@@ -122,66 +122,289 @@
 
   <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "@id": "https://panisse.es/#felix",
-    "name": "Félix Salvador Pérez",
-    "jobTitle": "Óptico-optometrista y farmacéutico",
-    "url": "https://panisse.es/nosotros.html#felix",
-    "image": "https://panisse.es/assets/img/team/felix-salvador.webp",
-    "worksFor": {"@id": "https://panisse.es/#business"},
-    "hasCredential": [
-      {"@type": "EducationalOccupationalCredential", "credentialCategory": "Colegiación profesional", "name": "Óptico-optometrista colegiado", "identifier": "27374"},
-      {"@type": "EducationalOccupationalCredential", "credentialCategory": "Colegiación profesional", "name": "Farmacéutico colegiado", "identifier": "1422"},
-      {"@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "Licenciado en Óptica y Optometría"},
-      {"@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "Licenciado en Farmacia"}
-    ],
-    "knowsAbout": ["optometría","lentes progresivas","lentes de contacto","lentes ZEISS","optometría infantil","baja visión","degeneración macular"]
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    "@id": "https://panisse.es/blog/dmae-degeneracion-macular-baja-vision.html",
-    "url": "https://panisse.es/blog/dmae-degeneracion-macular-baja-vision.html",
-    "headline": "DMAE: qué es, cómo vigilarla en casa y cómo volver a leer con baja visión",
-    "description": "Guía sobre la degeneración macular asociada a la edad: tipos, señales de alarma, la rejilla de Amsler, qué trata el oftalmólogo y qué ayudas permiten seguir leyendo.",
-    "image": "https://panisse.es/assets/img/blog/dmae-hero.jpg",
-    "datePublished": "2026-11-02",
-    "dateModified": "2026-11-02",
-    "inLanguage": "es-ES",
-    "author": {"@id": "https://panisse.es/#felix"},
-    "publisher": {"@id": "https://panisse.es/#business"},
-    "isPartOf": {"@id": "https://panisse.es/#website"},
-    "mainEntityOfPage": {"@id": "https://panisse.es/blog/dmae-degeneracion-macular-baja-vision.html"},
-    "about": {"@type": "MedicalCondition", "name": "Degeneración macular asociada a la edad", "alternateName": "DMAE"},
-    "keywords": ["DMAE","degeneración macular","baja visión","rejilla de Amsler","salud ocular","mácula","retina"],
-    "articleSection": "Salud Ocular",
-    "citation": [
-      {"@type": "CreativeWork", "name": "Wong WL, et al. Global prevalence of age-related macular degeneration. Lancet Glob Health. 2014;2(2):e106-16.", "url": "https://doi.org/10.1016/S2214-109X(13)70145-1"},
-      {"@type": "CreativeWork", "name": "NICE. Age-related macular degeneration (NG82). 2018.", "url": "https://www.nice.org.uk/guidance/ng82"},
-      {"@type": "CreativeWork", "name": "AREDS. High-dose supplementation with vitamins C and E, beta carotene, and zinc for AMD: AREDS report no. 8. Arch Ophthalmol. 2001;119(10):1417-36.", "url": "https://doi.org/10.1001/archopht.119.10.1417"},
-      {"@type": "CreativeWork", "name": "AREDS2. Lutein + zeaxanthin and omega-3 fatty acids for AMD: AREDS2 randomized clinical trial. JAMA. 2013;309(19):2005-15.", "url": "https://doi.org/10.1001/jama.2013.4997"},
-      {"@type": "CreativeWork", "name": "Thornton J, et al. Smoking and age-related macular degeneration: a review of association. Eye. 2005;19(9):935-44.", "url": "https://doi.org/10.1038/sj.eye.6701978"},
-      {"@type": "CreativeWork", "name": "Stelmack JA, et al. Outcomes of the Veterans Affairs Low Vision Intervention Trial (LOVIT). Arch Ophthalmol. 2008;126(5):608-17.", "url": "https://doi.org/10.1001/archopht.126.5.608"},
-      {"@type": "CreativeWork", "name": "Stelmack JA, et al. Outcomes of the Veterans Affairs Low Vision Intervention Trial II (LOVIT II). JAMA Ophthalmol. 2017;135(2):96-104.", "url": "https://doi.org/10.1001/jamaophthalmol.2016.4742"},
-      {"@type": "CreativeWork", "name": "Virgili G, et al. Reading aids for adults with low vision. Cochrane Database Syst Rev. 2018;4:CD003303.", "url": "https://doi.org/10.1002/14651858.CD003303.pub4"},
-      {"@type": "CreativeWork", "name": "EMA. Syfovre (pegcetacoplan) — EPAR. 2024.", "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/syfovre"},
-      {"@type": "CreativeWork", "name": "ONCE. Requisitos de afiliación.", "url": "https://www.once.es/dejanos-ayudarte/afiliacion"}
-    ]
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://panisse.es/"},
-      {"@type": "ListItem", "position": 2, "name": "Magazine", "item": "https://panisse.es/blog.html"},
-      {"@type": "ListItem", "position": 3, "name": "DMAE: qué es, cómo vigilarla en casa y cómo volver a leer", "item": "https://panisse.es/blog/dmae-degeneracion-macular-baja-vision.html"}
-    ]
-  }
-]}
-  </script>
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "LocalBusiness",
+        "Optician"
+      ],
+      "@id": "https://panisse.es/#business",
+      "name": "Panisse Óptica",
+      "url": "https://panisse.es/",
+      "logo": "https://panisse.es/assets/img/logo-panisse-optica.png",
+      "image": [
+        "https://panisse.es/assets/img/nosotros/fachada-og.jpg",
+        "https://panisse.es/assets/img/nosotros/tienda.webp"
+      ],
+      "description": "Óptica boutique en el centro histórico de Lugo y Centro ZEISS Vision Expert. Gafas graduadas y de sol de autor, lentes progresivas, lentes de contacto y revisión visual con óptico-optometrista.",
+      "telephone": "+34982301193",
+      "email": "info@panisse.es",
+      "priceRange": "€€",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rúa do Teatro, Bajo 2",
+        "addressLocality": "Lugo",
+        "addressRegion": "Galicia",
+        "postalCode": "27001",
+        "addressCountry": "ES"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 43.0121154,
+        "longitude": -7.5557607
+      },
+      "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJ6aHuLcjPMQ0R4QDgQ1YDaGI",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "10:00",
+          "closes": "13:30"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "16:30",
+          "closes": "20:30"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Saturday"
+          ],
+          "opens": "10:30",
+          "closes": "13:30"
+        }
+      ],
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Lugo",
+          "@id": "https://www.wikidata.org/wiki/Q8810"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Provincia de Lugo"
+        }
+      ],
+      "founder": {
+        "@id": "https://panisse.es/#felix"
+      },
+      "sameAs": [
+        "https://www.instagram.com/panisse_optica/",
+        "https://www.facebook.com/profile.php?id=61586908144350",
+        "https://www.tiktok.com/@panisse_optica",
+        "https://www.google.com/maps/place/?q=place_id:ChIJ6aHuLcjPMQ0R4QDgQ1YDaGI"
+      ],
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "customer service",
+          "telephone": "+34982301193",
+          "email": "info@panisse.es",
+          "areaServed": "ES",
+          "availableLanguage": [
+            "es",
+            "gl",
+            "en"
+          ]
+        },
+        {
+          "@type": "ContactPoint",
+          "contactType": "reservations",
+          "telephone": "+34614296965",
+          "url": "https://wa.me/34614296965",
+          "areaServed": "ES",
+          "availableLanguage": [
+            "es",
+            "gl",
+            "en"
+          ]
+        }
+      ],
+      "knowsLanguage": [
+        "es",
+        "gl",
+        "en"
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "@id": "https://panisse.es/#felix",
+      "name": "Félix Salvador Pérez",
+      "jobTitle": "Óptico-optometrista y farmacéutico",
+      "url": "https://panisse.es/nosotros.html#felix",
+      "image": "https://panisse.es/assets/img/team/felix-salvador.webp",
+      "worksFor": {
+        "@id": "https://panisse.es/#business"
+      },
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "Colegiación profesional",
+          "name": "Óptico-optometrista colegiado",
+          "identifier": "27374"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "Colegiación profesional",
+          "name": "Farmacéutico colegiado",
+          "identifier": "1422"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "degree",
+          "name": "Licenciado en Óptica y Optometría"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "degree",
+          "name": "Licenciado en Farmacia"
+        }
+      ],
+      "knowsAbout": [
+        "optometría",
+        "lentes progresivas",
+        "lentes de contacto",
+        "lentes ZEISS",
+        "optometría infantil",
+        "baja visión",
+        "degeneración macular"
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "@id": "https://panisse.es/blog/dmae-degeneracion-macular-baja-vision.html",
+      "url": "https://panisse.es/blog/dmae-degeneracion-macular-baja-vision.html",
+      "headline": "DMAE: qué es, cómo vigilarla en casa y cómo volver a leer con baja visión",
+      "description": "Guía sobre la degeneración macular asociada a la edad: tipos, señales de alarma, la rejilla de Amsler, qué trata el oftalmólogo y qué ayudas permiten seguir leyendo.",
+      "image": "https://panisse.es/assets/img/blog/dmae-hero.jpg",
+      "datePublished": "2026-11-02",
+      "dateModified": "2026-11-02",
+      "inLanguage": "es-ES",
+      "author": {
+        "@id": "https://panisse.es/#felix"
+      },
+      "publisher": {
+        "@id": "https://panisse.es/#business"
+      },
+      "isPartOf": {
+        "@id": "https://panisse.es/#website"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://panisse.es/blog/dmae-degeneracion-macular-baja-vision.html"
+      },
+      "about": {
+        "@type": "MedicalCondition",
+        "name": "Degeneración macular asociada a la edad",
+        "alternateName": "DMAE"
+      },
+      "keywords": [
+        "DMAE",
+        "degeneración macular",
+        "baja visión",
+        "rejilla de Amsler",
+        "salud ocular",
+        "mácula",
+        "retina"
+      ],
+      "articleSection": "Salud Ocular",
+      "citation": [
+        {
+          "@type": "CreativeWork",
+          "name": "Wong WL, et al. Global prevalence of age-related macular degeneration. Lancet Glob Health. 2014;2(2):e106-16.",
+          "url": "https://doi.org/10.1016/S2214-109X(13)70145-1"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "NICE. Age-related macular degeneration (NG82). 2018.",
+          "url": "https://www.nice.org.uk/guidance/ng82"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "AREDS. High-dose supplementation with vitamins C and E, beta carotene, and zinc for AMD: AREDS report no. 8. Arch Ophthalmol. 2001;119(10):1417-36.",
+          "url": "https://doi.org/10.1001/archopht.119.10.1417"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "AREDS2. Lutein + zeaxanthin and omega-3 fatty acids for AMD: AREDS2 randomized clinical trial. JAMA. 2013;309(19):2005-15.",
+          "url": "https://doi.org/10.1001/jama.2013.4997"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Thornton J, et al. Smoking and age-related macular degeneration: a review of association. Eye. 2005;19(9):935-44.",
+          "url": "https://doi.org/10.1038/sj.eye.6701978"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Stelmack JA, et al. Outcomes of the Veterans Affairs Low Vision Intervention Trial (LOVIT). Arch Ophthalmol. 2008;126(5):608-17.",
+          "url": "https://doi.org/10.1001/archopht.126.5.608"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Stelmack JA, et al. Outcomes of the Veterans Affairs Low Vision Intervention Trial II (LOVIT II). JAMA Ophthalmol. 2017;135(2):96-104.",
+          "url": "https://doi.org/10.1001/jamaophthalmol.2016.4742"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Virgili G, et al. Reading aids for adults with low vision. Cochrane Database Syst Rev. 2018;4:CD003303.",
+          "url": "https://doi.org/10.1002/14651858.CD003303.pub4"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "EMA. Syfovre (pegcetacoplan) — EPAR. 2024.",
+          "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/syfovre"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "ONCE. Requisitos de afiliación.",
+          "url": "https://www.once.es/dejanos-ayudarte/afiliacion"
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://panisse.es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Magazine",
+          "item": "https://panisse.es/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "DMAE: qué es, cómo vigilarla en casa y cómo volver a leer",
+          "item": "https://panisse.es/blog/dmae-degeneracion-macular-baja-vision.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
 
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
@@ -421,7 +644,7 @@
   <!-- MAIN -->
   <main id="main-content">
 
-    <article class="blog-article" itemscope itemtype="https://schema.org/BlogPosting">
+    <article class="blog-article">
 
       <!-- Cabecera del artículo -->
       <header class="blog-article__header">
@@ -430,13 +653,13 @@
             <span class="blog-article__category">Salud Ocular</span>
             <time class="blog-article__date" datetime="2026-11-02">Noviembre 2026</time>
           </div>
-          <h1 class="blog-article__title" itemprop="headline">DMAE: qué es, cómo vigilarla en casa<br><em>y cómo volver a leer</em></h1>
-          <p class="blog-article__lead" itemprop="description">
+          <h1 class="blog-article__title">DMAE: qué es, cómo vigilarla en casa<br><em>y cómo volver a leer</em></h1>
+          <p class="blog-article__lead">
             La degeneración macular asociada a la edad (DMAE) es una de las principales causas de pérdida de visión en personas mayores, y en una provincia tan envejecida como Lugo es un problema muy cercano. He escrito esta guía para quien acaba de recibir el diagnóstico y para su familia.
           </p>
           <div class="blog-article__author">
             <div class="blog-article__author-info">
-              <span class="blog-article__author-name" itemprop="author">Félix Salvador Pérez</span>
+              <span class="blog-article__author-name">Félix Salvador Pérez</span>
               <span class="blog-article__author-role">Óptico-optometrista colegiado nº 27374 · Farmacéutico colegiado nº 1422 · Panisse Óptica, Lugo</span>
             </div>
           </div>
@@ -449,7 +672,7 @@
             alt="OCT de retina con signos de degeneración macular: drusas y alteración del epitelio pigmentario — Panisse Óptica Lugo"
             width="1100" height="450"
             loading="eager" fetchpriority="high"
-            itemprop="image"
+           
           />
         </figure>
 

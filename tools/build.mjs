@@ -206,7 +206,7 @@ function buildProductPage(template, p, products) {
   h = setInner(h, 'breadcrumb-product', esc(p.name));
   h = setInner(h, 'prod-brand', esc(p.brand));
   h = setAttr(h, 'prod-brand', 'href', brandPage(p.brand_slug));
-  h = setInner(h, 'prod-title', `<span class="visually-hidden">${esc(p.brand)} </span>${esc(p.name)}`);
+  h = setInner(h, 'prod-title', `<span class="visually-hidden" style="position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">${esc(p.brand)} </span>${esc(p.name)}`);
   h = setInner(h, 'prod-subtitle', `${typeLong(p)} · ${esc(p.variant)}`);
   h = setInner(h, 'prod-price', priceText(p));
   h = setInner(h, 'color-label', esc(p.variant));
@@ -262,6 +262,10 @@ for (const p of products) {
   ids.add(p.id);
 }
 const productFiles = new Set(products.map(p => productUrl(p.id)));
+{ // llms.txt: número de monturas siempre al día
+  const f = path.join(OUT, "llms.txt");
+  write(f, read(f).replace(/d+ monturas graduadas y de sol/, `${products.length} monturas graduadas y de sol`));
+}
 
 // ── 2. Páginas de producto ──
 const template = read(path.join(ROOT, 'producto.html'));

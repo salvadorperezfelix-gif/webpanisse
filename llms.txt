@@ -1,6 +1,6 @@
 # Panisse Óptica
 
-> Óptica boutique independiente en el centro histórico de Lugo (Galicia, España), en Rúa do Teatro, Bajo 2, 27001 Lugo. Centro ZEISS Vision Expert. Titular: Félix Salvador Pérez, óptico-optometrista y farmacéutico. Gafas graduadas y de sol de autor, lentes progresivas, lentes de contacto y revisión visual con cita previa.
+> Óptica boutique independiente en el centro histórico de Lugo (Galicia, España), en Rúa do Teatro, Bajo 2, 27001 Lugo. Centro ZEISS Vision Expert. Titular: Félix Salvador Pérez, óptico-optometrista colegiado nº 27374 y farmacéutico colegiado nº 1422. Gafas graduadas y de sol de autor, lentes progresivas, lentes de contacto y revisión visual con cita previa.
 
 Datos básicos:
 
@@ -40,7 +40,7 @@ Datos básicos:
 - [Antica Occhialeria en Lugo](https://panisse.es/antica-occhialeria-lugo.html): acetato hecho a mano en Florencia, distribuidor exclusivo en Galicia
 - [Colección Panisse](https://panisse.es/panisse-lugo.html): monturas de la marca propia, solo en la tienda de Lugo
 - [Panisse, historia de la marca](https://panisse.es/panisse-marca.html)
-- [Catálogo](https://panisse.es/catalogo.html): unas 120 monturas graduadas y de sol con ficha propia (cada gafa en https://panisse.es/gafas-<id>.html); en tienda hay más de 400 modelos
+- [Catálogo](https://panisse.es/catalogo.html): 148 monturas graduadas y de sol con ficha propia (cada gafa en https://panisse.es/gafas-<id>.html); en tienda hay más de 400 modelos
 
 ## Sobre nosotros y contacto
 
