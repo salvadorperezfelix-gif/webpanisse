@@ -321,20 +321,6 @@
 
     var AVATAR_COLORS = ['#c7dbd6','#e8d4c0','#d4dce8','#e0d4e8','#d4e8d8','#e8e4d4'];
 
-    /* ── Reseñas estáticas (fallback si la API falla) ── */
-    var STATIC_REVIEWS = [
-      { author: 'Lionel Oliveira',           initials: 'LO', rating: 5, date: '',
-        text: 'Recomiendo mucho Panisse Óptica de Lugo. El personal fue muy amable y profesional. El servicio fue rápido y todo se hizo con mucha atención al cliente. Me sentí muy bien atendido y aconsejado durante todo el proceso. ¡Volveré sin duda!' },
-      { author: 'Amparo Grandío Rodríguez',  initials: 'AG', rating: 5, date: '',
-        text: 'Tiene gafas preciosas y de marca propia!! Yo me compré unas de sol chulísimas. Unos diseños increíbles! A parte está súper formado y muy actualizado tecnológicamente. 100% RECOMENDABLE!' },
-      { author: 'Julio Cesar Arroyave',      initials: 'JC', rating: 5, date: '',
-        text: 'Muy buena atención y productos de calidad. Me llevé unas gafas de sol y la verdad es son cómodas, ligeras y con una protección solar, te explican bien las opciones sin intentar venderte lo más caro. Sin duda volveré.' },
-      { author: 'Carmen Ouro Núñez',         initials: 'CO', rating: 5, date: '',
-        text: 'En graduación para gafas y lentillas en Panisse son profesionales, además el cariño y amabilidad del trato es excepcional. Tienen monturas para todos los bolsillos y en gafas de sol muchos modelos. Está céntrico y económicos... lo recomiendo.' },
-      { author: 'José Manuel Vázquez',       initials: 'JV', rating: 5, date: '',
-        text: 'Satisfacción total. Salí encantado. La recomendaré a familia y amigos. Os deseo una feliz trayectoria en vuestra óptica. Un abrazo y gracias.' }
-    ];
-
     /* ── Construye HTML de una tarjeta ── */
     function buildReviewCard(author, initials, photoUrl, rating, dateStr, text, colorIdx) {
       var stars      = '★'.repeat(rating) + '☆'.repeat(5 - rating);
@@ -370,10 +356,8 @@
 
     /* ── Render de reseñas estáticas ── */
     function renderStaticReviews() {
-      var html = STATIC_REVIEWS.map(function(r, i) {
-        return buildReviewCard(r.author, r.initials, null, r.rating, r.date, r.text, i);
-      }).join('');
-      renderReviews(html);
+      /* Las reseñas estáticas ya están en el HTML: solo se arranca el carrusel */
+      if (typeof window.initResenaCarousel === 'function') window.initResenaCarousel();
     }
 
     /* ── Render de reseñas reales desde la API ── */
@@ -392,6 +376,8 @@
         starsEl.setAttribute('aria-label', score + ' estrellas sobre 5');
       }
       if (countEl && total) countEl.textContent = total + ' reseñas en Google';
+      var heroCount = document.getElementById('hero-review-count');
+      if (heroCount && total) heroCount.textContent = total + ' reseñas';
 
       if (!reviews.length) { renderStaticReviews(); return; }
 
@@ -456,35 +442,58 @@
       box-shadow: 0 1px 0 rgba(0,0,0,0.08) !important;
     }
 
-    /* ── Announcement bar (ticker) — separador hero / contenido ── */
-    .announcement-bar {
+    /* ── Tira de visita — separador hero / contenido ── */
+    .visit-strip {
       background: #1a1a1a;
       color: #fff;
-      height: 40px;
-      overflow: hidden;
+      font-size: 0.8125rem;
+      letter-spacing: 0.04em;
+    }
+    .visit-strip__inner {
       display: flex;
       align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0;
+      min-height: 52px;
     }
-    .announcement-bar__track {
+    .visit-strip__item {
       display: inline-flex;
       align-items: center;
+      gap: 8px;
+      margin: 0;
+      padding: 14px 22px;
+      color: rgba(255,255,255,0.86);
+      text-decoration: none;
       white-space: nowrap;
-      animation: ticker-scroll 38s linear infinite;
-      gap: 0;
-      font-size: 0.5625rem;
+    }
+    .visit-strip__item + .visit-strip__item { border-left: 1px solid rgba(255,255,255,0.14); }
+    .visit-strip__item u { text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,0.4); }
+    a.visit-strip__item:hover { color: #fff; }
+    .visit-strip__dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: rgba(255,255,255,0.35);
+      flex: none;
+    }
+    .visit-strip__hours.is-open .visit-strip__dot { background: #7fc8a9; box-shadow: 0 0 0 3px rgba(127,200,169,0.18); }
+    .visit-strip__hours.is-open { color: #fff; }
+    .visit-strip__cta {
+      color: #fff;
       font-weight: 700;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
+      font-size: 0.6875rem;
     }
-    .announcement-bar:hover .announcement-bar__track {
-      animation-play-state: paused;
-    }
-    .announcement-bar__item {
-      padding-inline: 28px;
-    }
-    .announcement-bar__sep {
-      color: rgba(199, 219, 214, 0.7);
-      font-size: 0.5rem;
+    @media (max-width: 767px) {
+      .visit-strip__inner { display: grid; grid-template-columns: 1fr 1fr; padding: 0; }
+      .visit-strip__item { padding: 13px 14px; font-size: 0.75rem; white-space: normal; justify-content: center; text-align: center; }
+      .visit-strip__item + .visit-strip__item { border-left: 0; }
+      .visit-strip__item:nth-child(even) { border-left: 1px solid rgba(255,255,255,0.14); }
+      .visit-strip__item:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,0.14); }
+      .visit-strip__hours, .visit-strip__item:nth-child(2) { grid-column: 1 / -1; border-left: 0 !important; }
+      .visit-strip__item:nth-child(2) { border-top: 1px solid rgba(255,255,255,0.14); }
+      .visit-strip__item:nth-child(3) { border-left: 0 !important; }
+      .visit-strip__item:nth-child(4) { border-left: 1px solid rgba(255,255,255,0.14) !important; }
     }
 
     /* ── Hero: gafas graduadas ── */
@@ -1104,7 +1113,7 @@
         <span class="hero__eyebrow">Óptica Boutique · Lugo</span>
         <p class="hero__title">Gafas que<br><em>te definen</em></p>
         <p class="hero__subtitle">Selección curada de marcas independientes.<br>Ópticos certificados. Atención sin prisas.</p>
-        <p class="hero__trust"><span aria-hidden="true">★</span> 5,0 en Google · Centro ZEISS Vision Expert · Rúa do Teatro</p>
+        <p class="hero__trust"><span aria-hidden="true">★</span> 5,0 en Google · <span id="hero-review-count">59 reseñas</span> · Centro ZEISS Vision Expert</p>
         <div class="hero__actions">
           <a href="#productos" class="btn btn--primary">Ver colección</a>
           <a href="contacto.html" class="btn btn--ghost">Pedir cita</a>
@@ -1112,35 +1121,53 @@
       </div>
     </section>
 
-    <!-- TICKER BAND — separador hero / contenido -->
-    <div class="announcement-bar" aria-hidden="true">
-      <div class="announcement-bar__track">
-        <span class="announcement-bar__item">Centro ZEISS Vision Expert · Lugo</span>
-        <span class="announcement-bar__sep">·</span>
-        <span class="announcement-bar__item">Rúa do Teatro, Bajo 2, Lugo</span>
-        <span class="announcement-bar__sep">·</span>
-        <span class="announcement-bar__item">Ray-Ban · Swarovski · Emporio Armani</span>
-        <span class="announcement-bar__sep">·</span>
-        <span class="announcement-bar__item">Óptico-Optometrista Certificado</span>
-        <span class="announcement-bar__sep">·</span>
-        <span class="announcement-bar__item">Atención Personalizada Sin Prisas</span>
-        <span class="announcement-bar__sep">·</span>
-        <span class="announcement-bar__item">Panisse · Antica Occhialeria · Einstoffen</span>
-        <span class="announcement-bar__sep">·</span>
-        <span class="announcement-bar__item">Centro ZEISS Vision Expert · Lugo</span>
-        <span class="announcement-bar__sep">·</span>
-        <span class="announcement-bar__item">Rúa do Teatro, Bajo 2, Lugo</span>
-        <span class="announcement-bar__sep">·</span>
-        <span class="announcement-bar__item">Ray-Ban · Swarovski · Emporio Armani</span>
-        <span class="announcement-bar__sep">·</span>
-        <span class="announcement-bar__item">Óptico-Optometrista Certificado</span>
-        <span class="announcement-bar__sep">·</span>
-        <span class="announcement-bar__item">Atención Personalizada Sin Prisas</span>
-        <span class="announcement-bar__sep">·</span>
-        <span class="announcement-bar__item">Panisse · Antica Occhialeria · Einstoffen</span>
-        <span class="announcement-bar__sep">·</span>
+    <!-- VISITA — horario de hoy, cómo llegar, llamar, cita -->
+    <nav class="visit-strip" aria-label="Visítanos">
+      <div class="container visit-strip__inner">
+        <p class="visit-strip__item visit-strip__hours" id="visit-hours"><span class="visit-strip__dot" aria-hidden="true"></span><span id="visit-hours-text">L–V 10:00–13:30 y 16:30–20:30 · Sáb 10:30–13:30</span></p>
+        <a class="visit-strip__item" href="contacto.html#como-llegar"><span>Rúa do Teatro, Bajo 2 · <u>Cómo llegar</u></span></a>
+        <a class="visit-strip__item" href="tel:+34982301193">Llamar · 982 30 11 93</a>
+        <a class="visit-strip__item visit-strip__cta" href="contacto.html">Pedir cita</a>
       </div>
-    </div>
+    </nav>
+    <script>
+    (function () {
+      // Horario de Panisse (igual que openingHoursSpecification). En festivos se deja el horario semanal.
+      var H = { 1: [[600, 810], [990, 1230]], 2: [[600, 810], [990, 1230]], 3: [[600, 810], [990, 1230]],
+                4: [[600, 810], [990, 1230]], 5: [[600, 810], [990, 1230]], 6: [[630, 810]] };
+      var DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+      function hm(m) { return Math.floor(m / 60) + ':' + ('0' + m % 60).slice(-2); }
+      function festivo(y, mo, d) {
+        var fijos = ['1-1', '1-6', '5-1', '5-17', '7-25', '8-15', '10-12', '11-1', '12-6', '12-8', '12-25'];
+        if (fijos.indexOf(mo + '-' + d) > -1) return true;
+        var a = y % 19, b = Math.floor(y / 100), c = y % 100, e = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((8 * b + 13) / 25)) / 3) + 15) % 30;
+        var g = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - e - (c % 4)) % 7, h = e + g - 7 * Math.floor((a + 11 * e + 22 * g) / 451);
+        var pas = new Date(Date.UTC(y, Math.floor((h + 114) / 31) - 1, (h + 114) % 31 + 1));
+        var hoy = Date.UTC(y, mo - 1, d), dia = 864e5;
+        return hoy === pas - 3 * dia || hoy === pas - 2 * dia;
+      }
+      try {
+        var p = {};
+        new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', weekday: 'short', hourCycle: 'h23' })
+          .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+        if (festivo(+p.year, +p.month, +p.day)) return;
+        var wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday);
+        var now = +p.hour * 60 + +p.minute, hoy = H[wd] || [], txt = '', abierto = false;
+        for (var i = 0; i < hoy.length; i++) {
+          if (now >= hoy[i][0] && now < hoy[i][1]) { abierto = true; txt = 'Abierto ahora · hasta las ' + hm(hoy[i][1]); break; }
+          if (now < hoy[i][0]) { txt = 'Abrimos hoy a las ' + hm(hoy[i][0]); break; }
+        }
+        if (!txt) {
+          for (var k = 1; k <= 7; k++) {
+            var w = (wd + k) % 7;
+            if (H[w]) { txt = 'Cerrado · abrimos ' + (k === 1 ? 'mañana' : 'el ' + DIAS[w]) + ' a las ' + hm(H[w][0][0]); break; }
+          }
+        }
+        document.getElementById('visit-hours-text').textContent = txt;
+        document.getElementById('visit-hours').classList.add(abierto ? 'is-open' : 'is-closed');
+      } catch (e) {}
+    })();
+    </script>
 
     <!-- INTRO H1 -->
     <section class="home-intro">
@@ -1334,7 +1361,7 @@
             <span class="resenas__score-number" id="resenas-score">5.0</span>
             <div class="resenas__score-meta">
               <span class="resenas__stars" id="resenas-stars" aria-label="5 estrellas sobre 5">★★★★★</span>
-              <p class="resenas__count" id="resenas-count">reseñas verificadas en Google</p>
+              <p class="resenas__count" id="resenas-count">59 reseñas en Google</p>
             </div>
           </div>
           <div class="resenas__heading-col">
@@ -1359,7 +1386,46 @@
 
         <div class="resenas-carousel__viewport" id="resenas-carousel-wrap">
           <div class="resenas-carousel__track" id="resenas-grid" role="list" aria-label="Reseñas de clientes">
-            <!-- Renderizado por JavaScript -->
+            <div class="resena-card" role="listitem">
+              <header class="resena-card__header">
+                <div class="resena-card__avatar" style="background:#c7dbd6;position:relative"><span>LO</span></div>
+                <div class="resena-card__meta"><strong class="resena-card__name">Lionel Oliveira</strong></div>
+              </header>
+              <div class="resena-card__stars" aria-label="5 estrellas">★★★★★</div>
+              <p class="resena-card__text">“Recomiendo mucho Panisse Óptica de Lugo. El personal fue muy amable y profesional. El servicio fue rápido y todo se hizo con mucha atención al cliente. Me sentí muy bien atendido y aconsejado durante todo el proceso. ¡Volveré sin duda!”</p>
+            </div>
+            <div class="resena-card" role="listitem">
+              <header class="resena-card__header">
+                <div class="resena-card__avatar" style="background:#e8d4c0;position:relative"><span>AG</span></div>
+                <div class="resena-card__meta"><strong class="resena-card__name">Amparo Grandío Rodríguez</strong></div>
+              </header>
+              <div class="resena-card__stars" aria-label="5 estrellas">★★★★★</div>
+              <p class="resena-card__text">“Tiene gafas preciosas y de marca propia!! Yo me compré unas de sol chulísimas. Unos diseños increíbles! A parte está súper formado y muy actualizado tecnológicamente. 100% RECOMENDABLE!”</p>
+            </div>
+            <div class="resena-card" role="listitem">
+              <header class="resena-card__header">
+                <div class="resena-card__avatar" style="background:#d4dce8;position:relative"><span>JC</span></div>
+                <div class="resena-card__meta"><strong class="resena-card__name">Julio Cesar Arroyave</strong></div>
+              </header>
+              <div class="resena-card__stars" aria-label="5 estrellas">★★★★★</div>
+              <p class="resena-card__text">“Muy buena atención y productos de calidad. Me llevé unas gafas de sol y la verdad es son cómodas, ligeras y con una protección solar, te explican bien las opciones sin intentar venderte lo más caro. Sin duda volveré.”</p>
+            </div>
+            <div class="resena-card" role="listitem">
+              <header class="resena-card__header">
+                <div class="resena-card__avatar" style="background:#e0d4e8;position:relative"><span>CO</span></div>
+                <div class="resena-card__meta"><strong class="resena-card__name">Carmen Ouro Núñez</strong></div>
+              </header>
+              <div class="resena-card__stars" aria-label="5 estrellas">★★★★★</div>
+              <p class="resena-card__text">“En graduación para gafas y lentillas en Panisse son profesionales, además el cariño y amabilidad del trato es excepcional. Tienen monturas para todos los bolsillos y en gafas de sol muchos modelos. Está céntrico y económicos... lo recomiendo.”</p>
+            </div>
+            <div class="resena-card" role="listitem">
+              <header class="resena-card__header">
+                <div class="resena-card__avatar" style="background:#d4e8d8;position:relative"><span>JV</span></div>
+                <div class="resena-card__meta"><strong class="resena-card__name">José Manuel Vázquez</strong></div>
+              </header>
+              <div class="resena-card__stars" aria-label="5 estrellas">★★★★★</div>
+              <p class="resena-card__text">“Satisfacción total. Salí encantado. La recomendaré a familia y amigos. Os deseo una feliz trayectoria en vuestra óptica. Un abrazo y gracias.”</p>
+            </div>
           </div>
         </div>
 
