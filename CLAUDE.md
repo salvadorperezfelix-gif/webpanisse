@@ -7,7 +7,7 @@ Repositorio en GitHub (`webpanisse`, rama `main`). Al hacer push a `main`, GitHu
 - **No es de aquí:** anuncios, ficha de Google, SEO de fuera de la web (directorios, Search Console) → `Desktop\Marketing Panisse`. Desde allí llegan encargos para esta web.
 
 ## Publicar
-- Publicar = commit + `git push` a `main`.
+- Publicar = commit + `git push` a `main`. Se hace con la skill `publicar` (`tools/publicar.py antes | despliegue | en-vivo`).
 - Si lo pide Félix en esta sesión: haz push al terminar, sin volver a preguntar (quiere ver los cambios en producción).
 - Si el cambio viene de la sesión de Marketing o lo propones tú: **pide antes el "sí" de Félix** (regla de `reglas_negocio.json`).
 - Después del push, espera a que termine el despliegue de GitHub Actions y comprueba la página en vivo antes de decir "ya está".
