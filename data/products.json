@@ -3423,6 +3423,29 @@
     "description": "La Hania L. es una montura rectangular de acero quirúrgico en grafito, con la parte superior marcada y el aro inferior muy fino. Ligera y discreta, se fabrica en Berlín sin tornillos. Calibre 56. En exclusiva en Lugo en Panisse Óptica."
   },
   {
+    "id": "ic-berlin-laura-burdeos",
+    "name": "Laura",
+    "brand": "ic! berlin",
+    "brand_slug": "ic-berlin",
+    "type": "graduadas",
+    "is_new": true,
+    "price": null,
+    "variant": "Burdeos",
+    "image": "assets/img/products/ic-berlin/ic-berlin-laura-burdeos-1.jpg",
+    "gallery": [
+      "assets/img/products/ic-berlin/ic-berlin-laura-burdeos-1.jpg",
+      "assets/img/products/ic-berlin/ic-berlin-laura-burdeos-2.jpg"
+    ],
+    "description": "La Laura es una montura cat-eye de aro completo en acero quirúrgico color burdeos, fina, ligerísima y muy elegante. Como toda ic! berlin, se fabrica en Berlín sin tornillos: la varilla se encaja gracias a la elasticidad del propio metal. Calibre 51. En exclusiva en Lugo en Panisse Óptica.",
+    "specs": {
+      "material": "Acero quirúrgico",
+      "calibre": "51 mm",
+      "puente": "18 mm",
+      "varilla": "145 mm",
+      "genero": "Unisex"
+    }
+  },
+  {
     "id": "einstoffen-aerun-black",
     "name": "Ærun",
     "brand": "Einstoffen",
@@ -3680,6 +3703,98 @@
     }
   },
   {
+    "id": "einstoffen-ikone-black",
+    "name": "Ikone",
+    "brand": "Einstoffen",
+    "brand_slug": "einstoffen",
+    "type": "sol",
+    "is_new": true,
+    "price": null,
+    "variant": "Negro / Habana",
+    "image": "assets/img/products/einstoffen/einstoffen-ikone-black-1.jpg",
+    "gallery": [
+      "assets/img/products/einstoffen/einstoffen-ikone-black-1.jpg",
+      "assets/img/products/einstoffen/einstoffen-ikone-black-2.jpg"
+    ],
+    "description": "«Ikone» no sigue tendencias: las crea. Rotunda y sin concesiones, para quien no busca gustar, sino significar algo. Va igual con labios rojos o con barba gris, con vaqueros o con cachemir: no se adapta, se mantiene fiel a sí misma. Gafa de sol de acetato con frente negro y laterales en habana, lentes CR39 degradadas con antirreflejante, protección UV400 y bisagras alemanas OBE. Hecha a mano. Diseño suizo.",
+    "specs": {
+      "material": "Acetato",
+      "calibre": "52 mm",
+      "puente": "19 mm",
+      "varilla": "142 mm",
+      "genero": "Unisex"
+    }
+  },
+  {
+    "id": "einstoffen-ringer-black-diamond",
+    "name": "Ringer",
+    "brand": "Einstoffen",
+    "brand_slug": "einstoffen",
+    "type": "sol",
+    "is_new": true,
+    "price": null,
+    "variant": "Black Diamond",
+    "image": "assets/img/products/einstoffen/einstoffen-ringer-black-diamond-1.jpg",
+    "gallery": [
+      "assets/img/products/einstoffen/einstoffen-ringer-black-diamond-1.jpg",
+      "assets/img/products/einstoffen/einstoffen-ringer-black-diamond-2.jpg"
+    ],
+    "description": "La Ringer es para quien compite, no para quien mira la vida desde la grada. Caminas por el mundo como quien sube al tapiz para su gran combate, y esta gafa no se mueve aunque caiga el sudor y pese la respiración. Gafa de sol de acetato negro con doble puente, lentes CR39 degradadas con antirreflejante, protección UV400 y bisagras alemanas OBE. Hecha a mano. Diseño suizo.",
+    "specs": {
+      "material": "Acetato",
+      "calibre": "55 mm",
+      "puente": "19 mm",
+      "varilla": "145 mm",
+      "genero": "Unisex"
+    }
+  },
+  {
+    "id": "einstoffen-keyaki-gun",
+    "name": "Keyaki",
+    "brand": "Einstoffen",
+    "brand_slug": "einstoffen",
+    "type": "graduadas",
+    "is_new": true,
+    "price": null,
+    "variant": "Gun",
+    "image": "assets/img/products/einstoffen/einstoffen-keyaki-gun-1.jpg",
+    "gallery": [
+      "assets/img/products/einstoffen/einstoffen-keyaki-gun-1.jpg",
+      "assets/img/products/einstoffen/einstoffen-keyaki-gun-2.jpg"
+    ],
+    "description": "«Keyaki» es el nombre japonés del olmo zelkova, un árbol que simboliza constancia, dignidad y fuerza tranquila: no crece para que lo vean, crece para durar. La montura sigue esa actitud: estructura potente y presencia serena. Doble puente y aros en gris humo sobre titanio 100 % en tono gun, con detalles micrograbados y varillas ajustables. Hecha a mano. Diseño suizo.",
+    "specs": {
+      "material": "Titanio",
+      "calibre": "56 mm",
+      "puente": "18 mm",
+      "varilla": "145 mm",
+      "genero": "Unisex"
+    }
+  },
+  {
+    "id": "einstoffen-tokusa-gun-grey",
+    "name": "Tokusa",
+    "brand": "Einstoffen",
+    "brand_slug": "einstoffen",
+    "type": "graduadas",
+    "is_new": true,
+    "price": null,
+    "variant": "Gun / Gris",
+    "image": "assets/img/products/einstoffen/einstoffen-tokusa-gun-grey-1.jpg",
+    "gallery": [
+      "assets/img/products/einstoffen/einstoffen-tokusa-gun-grey-1.jpg",
+      "assets/img/products/einstoffen/einstoffen-tokusa-gun-grey-2.jpg"
+    ],
+    "description": "«Tokusa» es la cola de caballo en japonés: una planta anterior a casi todas que apenas ha cambiado, porque su forma ya era la correcta. En Japón se usa para pulir madera y laca. La montura sigue ese principio: recta, segmentada, sin curvas innecesarias. Titanio 100 % en tono gun con aros en gris, detalles micrograbados y varillas ajustables. Hecha a mano. Diseño suizo.",
+    "specs": {
+      "material": "Titanio",
+      "calibre": "50 mm",
+      "puente": "22 mm",
+      "varilla": "138 mm",
+      "genero": "Unisex"
+    }
+  },
+  {
     "id": "glare-marzio-teal",
     "name": "Marzio",
     "brand": "GLARE",
@@ -3689,15 +3804,87 @@
     "price": null,
     "variant": "Teal",
     "placeholder": "https://placehold.co/600x480/3d8fa0/c0e4e8?text=GLARE",
-    "image": "assets/img/products/glare/glare-marzio-teal-1.jpg",
+    "image": "assets/img/products/glare/glare-marzio-teal-1r.jpg",
     "gallery": [
-      "assets/img/products/glare/glare-marzio-teal-1.jpg",
-      "assets/img/products/glare/glare-marzio-teal-2.jpg",
-      "assets/img/products/glare/glare-marzio-teal-3.jpg"
+      "assets/img/products/glare/glare-marzio-teal-1r.jpg",
+      "assets/img/products/glare/glare-marzio-teal-2r.jpg",
+      "assets/img/products/glare/glare-marzio-teal-3r.jpg"
     ],
     "description": "Montura hexagonal de acetato Mazzucchelli sin pulir en tono teal translúcido. Formas angulares y geometría original, característica de GLARE. Hecho a mano en Italia por Noema Vision.",
     "specs": {
       "material": "Acetato Mazzucchelli",
+      "genero": "Unisex"
+    }
+  },
+  {
+    "id": "glare-elena-azul",
+    "name": "Elena",
+    "brand": "GLARE",
+    "brand_slug": "glare",
+    "type": "graduadas",
+    "is_new": true,
+    "price": null,
+    "variant": "Azul",
+    "image": "assets/img/products/glare/glare-elena-azul-1.jpg",
+    "gallery": [
+      "assets/img/products/glare/glare-elena-azul-1.jpg",
+      "assets/img/products/glare/glare-elena-azul-2.jpg",
+      "assets/img/products/glare/glare-elena-azul-3.jpg"
+    ],
+    "description": "Montura de acetato en azul eléctrico translúcido, con un frente de líneas felinas suaves y varillas de corte geométrico. Color intenso y forma con personalidad, el sello de GLARE. Hecha a mano en Italia por Noema Vision. En exclusiva en Lugo.",
+    "specs": {
+      "material": "Acetato",
+      "calibre": "52 mm",
+      "puente": "17 mm",
+      "varilla": "145 mm",
+      "genero": "Unisex"
+    }
+  },
+  {
+    "id": "glare-isaura-negro",
+    "name": "Isaura",
+    "brand": "GLARE",
+    "brand_slug": "glare",
+    "type": "graduadas",
+    "is_new": true,
+    "price": null,
+    "variant": "Negro",
+    "image": "assets/img/products/glare/glare-isaura-negro-1.jpg",
+    "gallery": [
+      "assets/img/products/glare/glare-isaura-negro-1.jpg",
+      "assets/img/products/glare/glare-isaura-negro-2.jpg",
+      "assets/img/products/glare/glare-isaura-negro-3.jpg"
+    ],
+    "description": "Montura de acetato negro brillante, de forma redondeada con un ligero aire felino y varillas de corte geométrico. Un básico con carácter, fácil de llevar a diario. Hecha a mano en Italia por Noema Vision. En exclusiva en Lugo.",
+    "specs": {
+      "material": "Acetato",
+      "calibre": "49 mm",
+      "puente": "19 mm",
+      "varilla": "145 mm",
+      "genero": "Unisex"
+    }
+  },
+  {
+    "id": "glare-rosetta-fucsia",
+    "name": "Rosetta",
+    "brand": "GLARE",
+    "brand_slug": "glare",
+    "type": "graduadas",
+    "is_new": true,
+    "price": null,
+    "variant": "Fucsia",
+    "image": "assets/img/products/glare/glare-rosetta-fucsia-1.jpg",
+    "gallery": [
+      "assets/img/products/glare/glare-rosetta-fucsia-1.jpg",
+      "assets/img/products/glare/glare-rosetta-fucsia-2.jpg",
+      "assets/img/products/glare/glare-rosetta-fucsia-3.jpg"
+    ],
+    "description": "Montura pentagonal de acetato en fucsia translúcido: geometría original, color sin miedo y varillas de corte geométrico. Para quien quiere que sus gafas se vean. Hecha a mano en Italia por Noema Vision. En exclusiva en Lugo.",
+    "specs": {
+      "material": "Acetato",
+      "calibre": "55 mm",
+      "puente": "16 mm",
+      "varilla": "145 mm",
       "genero": "Unisex"
     }
   }

@@ -94,14 +94,17 @@ def _recorte(img, relleno, varillas):
         cw = gw / relleno; ch = cw / 1.25
     else:
         ch = gh / relleno; cw = ch * 1.25
-    cw, ch = min(cw, img.width), min(ch, img.height)
-    if cw / ch > 1.25:
-        cw = ch * 1.25
-    else:
-        ch = cw / 1.25
-    x0 = max(0, min(int(cx - cw / 2), img.width - int(cw)))
-    y0 = max(0, min(int(cy - ch / 2), img.height - int(ch)))
-    return img.crop((x0, y0, x0 + int(cw), y0 + int(ch))).resize(TAM, Image.LANCZOS)
+    cw, ch = int(round(cw)), int(round(ch))
+    if cw > img.width or ch > img.height:
+        # La foto no deja margen alrededor de las gafas (p. ej. Einstoffen, muy apaisadas): se amplía
+        # el lienzo con blanco en vez de recortar las gafas.
+        lienzo = Image.new("RGB", (max(cw, img.width), max(ch, img.height)), (255, 255, 255))
+        ox, oy = (lienzo.width - img.width) // 2, (lienzo.height - img.height) // 2
+        lienzo.paste(img, (ox, oy))
+        img, cx, cy = lienzo, cx + ox, cy + oy
+    x0 = max(0, min(int(cx - cw / 2), img.width - cw))
+    y0 = max(0, min(int(cy - ch / 2), img.height - ch))
+    return img.crop((x0, y0, x0 + cw, y0 + ch)).resize(TAM, Image.LANCZOS)
 
 
 def _oficial(imgs, ancho):
@@ -111,6 +114,8 @@ def _oficial(imgs, ancho):
     recortes = []
     for img in imgs:
         arr = np.array(img)
+        arr[arr.min(axis=2) > 225] = [255, 255, 255]          # fondo gris claro → blanco
+        img = Image.fromarray(arr)
         caja = _caja(arr, 245, 0.002)
         recortes.append(img.crop((caja[0], caja[1], caja[2] + 1, caja[3] + 1)) if caja else img)
     f = recortes[0]
