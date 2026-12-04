@@ -14,9 +14,9 @@ Uso (desde cualquier carpeta):
       las toma de las fotos <id>-N.jpg de su carpeta. Enlaza los colores ("variants") en los dos sentidos.
   python tools/producto.py baja <id> [<id> ...]
       Quita productos vendidos y los enlaces de color que apuntaban a ellos. No borra las fotos.
-  python tools/producto.py comprobar [<id> ...]
+  python tools/producto.py comprobar [<id> ...] [--desde <ref>]
       Revisa todo el catálogo. Revisa a fondo (fotos, precio, textos) los ids dados o, si no das
-      ninguno, los que han cambiado respecto al último commit.
+      ninguno, los que han cambiado respecto al último commit (o respecto a <ref>, p. ej. origin/main).
 
 Salida en JSON. Código de salida 1 si hay errores (los avisos no paran).
 """
@@ -53,8 +53,8 @@ def guardar(productos):
     JSON_PATH.write_bytes(s.encode("utf-8"))
 
 
-def en_head():
-    r = subprocess.run(["git", "-C", str(WEB), "show", "HEAD:data/products.json"], capture_output=True)
+def en_head(ref="HEAD"):
+    r = subprocess.run(["git", "-C", str(WEB), "show", f"{ref}:data/products.json"], capture_output=True)
     return leer(r.stdout.decode("utf-8")) if r.returncode == 0 else []
 
 
@@ -283,7 +283,10 @@ def cmd_comprobar(args):
             elif not any(x["id"] == p["id"] for x in por_id[v["id"]].get("variants", [])):
                 avisos.append(f"{p['id']} enlaza a {v['id']}, pero no al revés")
 
-    antes = {p["id"]: p for p in en_head()}
+    ref = "HEAD"
+    if "--desde" in args:
+        i = args.index("--desde"); ref = args[i + 1]; del args[i:i + 2]
+    antes = {p["id"]: p for p in en_head(ref)}
     marcas = {p["brand_slug"] for p in antes.values()}
     a_fondo = args or [pid for pid, p in por_id.items() if antes.get(pid) != p]
     revisar = _reglas()

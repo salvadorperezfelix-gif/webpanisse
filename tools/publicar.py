@@ -82,7 +82,7 @@ def cmd_antes(_args):
         if not (WEB / ".git" / "hooks" / "pre-commit").exists():
             avisos.append("falta el hook pre-commit: ejecuta npm run build antes del commit (copia en tools/git-hooks/)")
     if "data/products.json" in todos:
-        c, out = correr([sys.executable, "tools/producto.py", "comprobar"])
+        c, out = correr([sys.executable, "tools/producto.py", "comprobar", "--desde", "origin/main"])
         try:
             res = json.loads(out)
             errores += [f"catálogo: {e}" for e in res.get("errores", [])]
