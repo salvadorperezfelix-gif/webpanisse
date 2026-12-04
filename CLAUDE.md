@@ -1,44 +1,48 @@
-# Website Design Recreation
+# Web Panisse (panisse.es)
 
-## Workflow
+Web estática de Panisse Óptica: catálogo de gafas, fichas de producto, blog, servicios y páginas de marca.
+Repositorio en GitHub (`webpanisse`, rama `main`). Al hacer push a `main`, GitHub Actions la construye y la publica.
 
-When the user provides a reference image (screenshot) and optionally some CSS classes or style notes:
+- **Datos y reglas del negocio** (dirección, horario, marcas, exclusivas, palabras prohibidas): `C:\Users\Panisse Óptica Lugo\Desktop\DIRECTOR OPTICA\negocio\datos-negocio.md`. Si la web no coincide, manda ese fichero.
+- **No es de aquí:** anuncios, ficha de Google, SEO de fuera de la web (directorios, Search Console) → `Desktop\Marketing Panisse`. Desde allí llegan encargos para esta web.
 
-1. **Generate** a single `index.html` file using Tailwind CSS (via CDN). Include all content inline — no external files unless requested.
-2. **Screenshot** the rendered page using Puppeteer by running `node screenshot.js`. If the page has distinct sections, capture those individually too.
-3. **Compare** your screenshot against the reference image. Check for mismatches in:
-   - Spacing and padding (measure in px)
-   - Font sizes, weights, and line heights
-   - Colors (exact hex values)
-   - Alignment and positioning
-   - Border radii, shadows, and effects
-   - Responsive behavior
-   - Image/icon sizing and placement
-4. **Fix** every mismatch found. Edit the HTML/Tailwind code.
-5. **Re-screenshot** and compare again.
-6. **Repeat** steps 3–5 until the result is within ~2–3px of the reference everywhere.
+## Publicar
+- Publicar = commit + `git push` a `main`.
+- Si lo pide Félix en esta sesión: haz push al terminar, sin volver a preguntar (quiere ver los cambios en producción).
+- Si el cambio viene de la sesión de Marketing o lo propones tú: **pide antes el "sí" de Félix** (regla de `reglas_negocio.json`).
+- Después del push, espera a que termine el despliegue de GitHub Actions y comprueba la página en vivo antes de decir "ya está".
 
-Do NOT stop after one pass. Always do at least 2 comparison rounds. Only stop when the user says so or when no visible differences remain.
+## Antes de cada push
+1. Si has tocado `assets/js/main.js`:
+   - `node --check assets/js/main.js`. Un error de sintaxis rompe toda la web.
+   - Después, `npm run build:js`. **La web carga `main.min.js`**, y GitHub Actions no lo regenera: si no lo construyes, el cambio no sale.
+2. Si has tocado `assets/css/style.css`: `npm run build:css`. La web carga `style.min.css`.
+3. `node tools/build.mjs`. Si hay referencias rotas, falla.
 
-## Technical Defaults
-
-- Use Tailwind CSS via CDN (`<script src="https://cdn.tailwindcss.com"></script>`)
-- Use placeholder images from `https://placehold.co/` when source images aren't provided
-- Mobile-first responsive design
-- Single `index.html` file unless the user requests otherwise
-
-## Rules
-
-- Do not add features, sections, or content not present in the reference image
-- Match the reference exactly — do not "improve" the design
-- If the user provides CSS classes or style tokens, use them verbatim
-- Keep code clean but don't over-abstract — inline Tailwind classes are fine
-- When comparing screenshots, be specific about what's wrong (e.g., "heading is 32px but reference shows ~24px", "gap between cards is 16px but should be 24px")
-
-## Build y despliegue (panisse.es)
-
-- GitHub Actions ejecuta `node tools/build.mjs` y publica solo `_site/`. Lo que no esté en su lista (HTML, `blog/`, `assets/`, `data/products.json`, robots, llms.txt, favicons) no se publica.
-- El build genera: una ficha estática por producto (`gafas-<id>.html`, plantilla `producto.html`), las tarjetas prerenderizadas de catálogo y páginas de marca, `sitemap.xml` y `sitemap-images.xml` (desde los bloques curados de `sitemap-images.xml` + products.json) y el `?v=<hash>` de CSS/JS/products.json.
-- No subir versiones `?v=` a mano ni editar un sitemap.xml (ya no existe en el repo). Una imagen reemplazada debe llevar nombre nuevo: Cloudflare cachea assets 1 año.
+## Build y despliegue
+- GitHub Actions ejecuta `node tools/build.mjs` y publica solo `_site/`. Lo que no esté en su lista no se publica. La lista: HTML, `blog/`, `assets/`, `data/products.json`, robots, llms.txt y favicons.
+- El build genera:
+  - una ficha estática por producto (`gafas-<id>.html`, con la plantilla `producto.html`);
+  - las tarjetas prerenderizadas del catálogo y de las páginas de marca;
+  - `sitemap.xml` y `sitemap-images.xml` (a partir de los bloques curados de `sitemap-images.xml` y de products.json);
+  - el `?v=<hash>` de CSS, JS y products.json.
+- No pongas versiones `?v=` a mano ni edites un sitemap.xml (ya no existe en el repo).
+- **Imagen reemplazada = nombre nuevo** (por ejemplo, `-f` → `-fr`). Cloudflare guarda los assets en caché durante 1 año. No hace falta purgar Cloudflare.
 - Enlaces a productos: `gafas-<id>.html`. `producto.html?id=` solo redirige.
-- Probar en local: `node tools/build.mjs` y servir `_site/` (p. ej. `python -m http.server --directory _site`). El build falla si hay referencias rotas.
+- Para probar en local: `node tools/build.mjs` y sirve `_site/` (`python -m http.server --directory _site`).
+
+## Edición de ficheros
+- Los HTML van en CRLF y UTF-8 sin BOM. Edítalos con la herramienta Edit o con Node.
+- **Nunca uses `Set-Content`, `Out-File` ni `Get-Content`** de PowerShell sobre HTML: rompen los acentos.
+- Si añades un artículo al blog, actualiza también las dos tarjetas del blog en `index.html`.
+
+## Citas
+- El calendario de reservas se incrusta desde `citas.panisse.es`, que es Cal.com en Docker en el miniPC, a través del túnel de Cloudflare.
+- Si Docker no está arrancado, el widget cae.
+- El enlace directo para pedir cita es `https://citas.panisse.es/panisse/estudio-visual`.
+
+## Skills útiles (plugin claude-seo)
+- `seo-drift`: antes y después de un cambio grande.
+- `seo-google`: indexación y Core Web Vitals reales.
+- `seo-images`.
+- `seo-schema`: fichas y LocalBusiness.
