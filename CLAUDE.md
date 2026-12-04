@@ -41,6 +41,10 @@ Repositorio en GitHub (`webpanisse`, rama `main`). Al hacer push a `main`, GitHu
 - Si Docker no está arrancado, el widget cae.
 - El enlace directo para pedir cita es `https://citas.panisse.es/panisse/estudio-visual`.
 
+## Productos del catálogo
+- Altas, bajas, precios y fotos de producto: skill `alta-producto`, con la herramienta `tools/producto.py` (`fotos`, `alta`, `baja`, `comprobar`).
+- Las skills de `.claude/skills/` no van a git, porque el repositorio es público: viven solo en este PC.
+
 ## Skills útiles (plugin claude-seo)
 - `seo-drift`: antes y después de un cambio grande.
 - `seo-google`: indexación y Core Web Vitals reales.
