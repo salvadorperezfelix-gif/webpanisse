@@ -13,10 +13,10 @@ Repositorio en GitHub (`webpanisse`, rama `main`). Al hacer push a `main`, GitHu
 - Después del push, espera a que termine el despliegue de GitHub Actions y comprueba la página en vivo antes de decir "ya está".
 
 ## Antes de cada push
-1. Si has tocado `assets/js/main.js`:
-   - `node --check assets/js/main.js`. Un error de sintaxis rompe toda la web.
-   - Después, `npm run build:js`. **La web carga `main.min.js`**, y GitHub Actions no lo regenera: si no lo construyes, el cambio no sale.
-2. Si has tocado `assets/css/style.css`: `npm run build:css`. La web carga `style.min.css`.
+1. Si has tocado `assets/js/main.js`, ejecuta `node --check assets/js/main.js`. Un error de sintaxis rompe toda la web.
+2. **La web carga `main.min.js` y `style.min.css`**, y GitHub Actions no los regenera.
+   - Los regenera el hook de git `.git/hooks/pre-commit`: en cada commit ejecuta `npm run build:js` y `build:css` y los añade al commit. Si la minificación falla, el commit se aborta.
+   - Hay una copia versionada en `tools/git-hooks/pre-commit`. Si se vuelve a clonar el repo, cópiala a `.git/hooks/`; hasta entonces, ejecuta `npm run build` a mano.
 3. `node tools/build.mjs`. Si hay referencias rotas, falla.
 
 ## Build y despliegue

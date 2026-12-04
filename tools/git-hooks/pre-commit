@@ -1,0 +1,21 @@
+#!/bin/sh
+# Auto-minify JS and CSS before every commit so .min files stay in sync
+
+echo "Building minified assets..."
+
+npm run build:js
+if [ $? -ne 0 ]; then
+  echo "ERROR: JS minification failed. Commit aborted."
+  exit 1
+fi
+
+npm run build:css
+if [ $? -ne 0 ]; then
+  echo "ERROR: CSS minification failed. Commit aborted."
+  exit 1
+fi
+
+# Stage the updated .min files automatically
+git add assets/js/main.min.js assets/css/style.min.css
+
+echo "Minified assets updated and staged."
