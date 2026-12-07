@@ -1202,9 +1202,8 @@
           }
           if (!txt) return;
         }
-        document.getElementById('visit-hours-text').textContent = txt;
-        document.getElementById('visit-hours').classList.add(abierto ? 'is-open' : 'is-closed');
-        // El mismo estado, dentro del hero (se ve sin bajar). Si arriba no se afirma nada, sigue oculto.
+        // El estado de hoy va solo dentro del hero (se ve sin bajar); la franja de abajo deja el horario semanal,
+        // para no repetir el mismo aviso dos veces. Si no se afirma nada, la línea del hero sigue oculta.
         var hs = document.getElementById('hero-status');
         if (hs) {
           document.getElementById('hero-status-text').textContent = txt;
