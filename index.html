@@ -532,6 +532,33 @@
     @media (max-width: 600px) {
       .hero__trust { margin: 4px 0 24px; font-size: 0.6875rem; }
     }
+    /* Estado de hoy dentro del hero: lo rellena el script de la tira de visita */
+    .hero__status {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      gap: 9px;
+      margin: -12px 0 26px;
+      padding: 7px 14px 7px 12px;
+      border-radius: 999px;
+      background: rgba(10,10,10,0.42);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #fff;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      line-height: 1.3;
+    }
+    .hero__status[hidden] { display: none; }
+    .hero__status-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #e8735f;
+      box-shadow: 0 0 0 3px rgba(232,115,95,0.25);
+      flex: none;
+    }
+    .hero__status.is-open .hero__status-dot { background: #7fc8a9; box-shadow: 0 0 0 3px rgba(127,200,169,0.25); }
+    @media (max-width: 600px) {
+      .hero__status { margin: -10px 0 22px; font-size: 0.6875rem; padding: 6px 12px 6px 10px; }
+    }
 
     /* ── Sección intro H1 ── */
     .home-intro {
@@ -1114,6 +1141,7 @@
         <p class="hero__title">Gafas que<br><em>te definen</em></p>
         <p class="hero__subtitle">Selección curada de marcas independientes.<br>Ópticos certificados. Atención sin prisas.</p>
         <p class="hero__trust"><span aria-hidden="true">★</span> 5,0 en Google · <span id="hero-review-count">59 reseñas</span> · Centro ZEISS Vision Expert</p>
+        <p class="hero__status" id="hero-status" hidden><span class="hero__status-dot" aria-hidden="true"></span><span id="hero-status-text"></span></p>
         <div class="hero__actions">
           <a href="#productos" class="btn btn--primary">Ver colección</a>
           <a href="contacto.html" class="btn btn--ghost">Pedir cita</a>
@@ -1176,6 +1204,13 @@
         }
         document.getElementById('visit-hours-text').textContent = txt;
         document.getElementById('visit-hours').classList.add(abierto ? 'is-open' : 'is-closed');
+        // El mismo estado, dentro del hero (se ve sin bajar). Si arriba no se afirma nada, sigue oculto.
+        var hs = document.getElementById('hero-status');
+        if (hs) {
+          document.getElementById('hero-status-text').textContent = txt;
+          hs.classList.add(abierto ? 'is-open' : 'is-closed');
+          hs.hidden = false;
+        }
       } catch (e) {}
     })();
     </script>
