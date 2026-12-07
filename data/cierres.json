@@ -1,0 +1,12 @@
+{
+  "_nota": "Días de cierre completo de la tienda (AAAA-MM-DD). Es la única lista de la web: la usan la franja 'Abierto ahora' de la portada y los datos estructurados (specialOpeningHoursSpecification) de todas las páginas. Mantener igual que el horario especial de la ficha de Google y la agenda de citas. Las fechas pasadas se pueden borrar.",
+  "cierres": [
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-31",
+    "2027-01-01",
+    "2027-01-06"
+  ]
+}

@@ -302,6 +302,38 @@ for (const [file, [gridId, slug]] of Object.entries(BRAND_GRIDS)) {
   write(f, setInner(read(f), "sol-grid", pick.map(p => renderCard(p, { listitem: true })).join("") + "\n        "));
 }
 
+// ── 3b. Días de cierre (data/cierres.json): franja "Abierto ahora" de la portada y datos estructurados ──
+let cierresSchema = 0;
+{
+  const { cierres } = JSON.parse(read(path.join(ROOT, 'data/cierres.json')));
+  for (const d of cierres) if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || isNaN(Date.parse(d))) throw new Error(`data/cierres.json: fecha no válida: ${d}`);
+  // TODAY va en UTC, que nunca va por delante de Madrid: no se pierde el cierre de hoy.
+  const futuros = [...new Set(cierres)].filter(d => d >= TODAY).sort();
+  const idx = path.join(OUT, 'index.html');
+  write(idx, must(read(idx), /var CIERRES = \[\];/, `var CIERRES = ${JSON.stringify(futuros)};`, 'var CIERRES en index.html'));
+  const special = futuros.map(d => ({ '@type': 'OpeningHoursSpecification', opens: '00:00', closes: '00:00', validFrom: d, validThrough: d }));
+  const addSpecial = o => {
+    if (Array.isArray(o)) return o.reduce((n, x) => n + addSpecial(x), 0);
+    if (!o || typeof o !== 'object') return 0;
+    let n = 0;
+    if (o.openingHoursSpecification && special.length) { o.specialOpeningHoursSpecification = special; n++; }
+    for (const v of Object.values(o)) n += addSpecial(v);
+    return n;
+  };
+  for (const f of walk(OUT).filter(f => f.endsWith('.html'))) {
+    const html = read(f);
+    if (!html.includes('"openingHoursSpecification"')) continue;
+    write(f, html.replace(/(<script type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g, (m, open, body, close) => {
+      if (!body.includes('"openingHoursSpecification"')) return m;
+      let data;
+      try { data = JSON.parse(body); } catch (e) { throw new Error(`${path.relative(OUT, f)}: JSON-LD no válido (${e.message})`); }
+      const n = addSpecial(data);
+      cierresSchema += n;
+      return n ? `${open}\n${JSON.stringify(data, null, 2)}\n  ${close}` : m;
+    }));
+  }
+}
+
 // ── 4. Versionado de assets por hash de contenido ──
 const hashOf = f => crypto.createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0, 10);
 const jsonHash = hashOf(path.join(OUT, 'data/products.json'));
@@ -378,4 +410,4 @@ ${[...pageBlocks, ...productBlocks].join('\n')}
 </urlset>
 `);
 
-console.log(`OK: ${htmlFiles.length} HTML (${products.length} fichas) · sitemap ${pages.length} URLs · imágenes ${pageBlocks.length + productBlocks.length} bloques · assets versionados ${Object.keys(assetHash).length}`);
+console.log(`OK: ${htmlFiles.length} HTML (${products.length} fichas) · sitemap ${pages.length} URLs · imágenes ${pageBlocks.length + productBlocks.length} bloques · assets versionados ${Object.keys(assetHash).length} · cierres en ${cierresSchema} bloques de horario`);

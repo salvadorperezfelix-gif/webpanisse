@@ -1132,36 +1132,47 @@
     </nav>
     <script>
     (function () {
-      // Horario de Panisse (igual que openingHoursSpecification). En festivos se deja el horario semanal.
+      // Horario de Panisse (igual que openingHoursSpecification).
       var H = { 1: [[600, 810], [990, 1230]], 2: [[600, 810], [990, 1230]], 3: [[600, 810], [990, 1230]],
                 4: [[600, 810], [990, 1230]], 5: [[600, 810], [990, 1230]], 6: [[630, 810]] };
+      // Días de cierre completo: los rellena tools/build.mjs con data/cierres.json (la lista se edita allí).
+      var CIERRES = [];
       var DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+      var DIA = 864e5;
       function hm(m) { return Math.floor(m / 60) + ':' + ('0' + m % 60).slice(-2); }
-      function festivo(y, mo, d) {
+      function iso(t) { return new Date(t).toISOString().slice(0, 10); }
+      // Festivos generales (sin confirmar si la tienda cierra): ese día no se afirma nada y queda el horario semanal.
+      function festivo(t) {
+        var f = new Date(t), y = f.getUTCFullYear(), mo = f.getUTCMonth() + 1, d = f.getUTCDate();
         var fijos = ['1-1', '1-6', '5-1', '5-17', '7-25', '8-15', '10-12', '11-1', '12-6', '12-8', '12-25'];
         if (fijos.indexOf(mo + '-' + d) > -1) return true;
         var a = y % 19, b = Math.floor(y / 100), c = y % 100, e = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((8 * b + 13) / 25)) / 3) + 15) % 30;
         var g = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - e - (c % 4)) % 7, h = e + g - 7 * Math.floor((a + 11 * e + 22 * g) / 451);
-        var pas = new Date(Date.UTC(y, Math.floor((h + 114) / 31) - 1, (h + 114) % 31 + 1));
-        var hoy = Date.UTC(y, mo - 1, d), dia = 864e5;
-        return hoy === pas - 3 * dia || hoy === pas - 2 * dia;
+        var pas = Date.UTC(y, Math.floor((h + 114) / 31) - 1, (h + 114) % 31 + 1);
+        return t === pas - 3 * DIA || t === pas - 2 * DIA;
       }
+      function cierre(t) { return CIERRES.indexOf(iso(t)) > -1; }
       try {
         var p = {};
-        new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', weekday: 'short', hourCycle: 'h23' })
+        new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' })
           .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
-        if (festivo(+p.year, +p.month, +p.day)) return;
-        var wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday);
-        var now = +p.hour * 60 + +p.minute, hoy = H[wd] || [], txt = '', abierto = false;
+        var t0 = Date.UTC(+p.year, +p.month - 1, +p.day), wd = new Date(t0).getUTCDay();
+        var now = +p.hour * 60 + +p.minute, txt = '', abierto = false, cerradoHoy = cierre(t0);
+        if (!cerradoHoy && festivo(t0)) return;
+        var hoy = cerradoHoy ? [] : (H[wd] || []);
         for (var i = 0; i < hoy.length; i++) {
           if (now >= hoy[i][0] && now < hoy[i][1]) { abierto = true; txt = 'Abierto ahora · hasta las ' + hm(hoy[i][1]); break; }
-          if (now < hoy[i][0]) { txt = 'Abrimos hoy a las ' + hm(hoy[i][0]); break; }
+          if (now < hoy[i][0]) { txt = 'Cerrado · abrimos hoy a las ' + hm(hoy[i][0]); break; }
         }
         if (!txt) {
-          for (var k = 1; k <= 7; k++) {
-            var w = (wd + k) % 7;
-            if (H[w]) { txt = 'Cerrado · abrimos ' + (k === 1 ? 'mañana' : 'el ' + DIAS[w]) + ' a las ' + hm(H[w][0][0]); break; }
+          for (var k = 1; k <= 30 && !txt; k++) {
+            var t = t0 + k * DIA, w = new Date(t).getUTCDay();
+            if (!H[w] || cierre(t)) continue;
+            if (festivo(t)) return; // no sabemos si ese festivo abrimos: se deja el horario semanal
+            txt = (cerradoHoy ? 'Hoy cerrado' : 'Cerrado') + ' · abrimos ' +
+              (k === 1 ? 'mañana' : 'el ' + DIAS[w] + (k > 6 ? ' ' + new Date(t).getUTCDate() : '')) + ' a las ' + hm(H[w][0][0]);
           }
+          if (!txt) return;
         }
         document.getElementById('visit-hours-text').textContent = txt;
         document.getElementById('visit-hours').classList.add(abierto ? 'is-open' : 'is-closed');
