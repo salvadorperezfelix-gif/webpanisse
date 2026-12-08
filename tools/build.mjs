@@ -166,10 +166,32 @@ function productJsonLd(p) {
 }
 
 
+// Título de la ficha: como mucho 60 caracteres, para que Google no lo corte.
+// De más a menos: color completo; solo el color de la montura (lo de antes de " / "),
+// quitando palabras del final si no cabe. Si así chocaría con otro color del mismo
+// modelo, se deja el título completo (largo) antes que repetir título.
+const MAX_TITLE = 60;
+function productTitle(p, products) {
+  const model = p.name.toLowerCase().startsWith(p.brand.toLowerCase() + ' ') ? p.name : `${p.brand} ${p.name}`;
+  const fit = color => [`${model} ${color} | Panisse Óptica Lugo`, `${model} ${color} | Panisse Lugo`].find(t => t.length <= MAX_TITLE);
+  const full = fit(p.variant);
+  if (full) return full;
+  const sameModel = products.filter(x => x.id !== p.id && x.brand === p.brand && x.name === p.name);
+  const words = p.variant.split(' / ')[0].trim().split(/\s+/);
+  while (words.length) {
+    while (words.length > 1 && /^(y|de|del|con|sobre)$/i.test(words.at(-1))) words.pop();
+    const color = words.join(' ');
+    if (sameModel.some(x => x.variant.toLowerCase().startsWith(color.toLowerCase()))) break;
+    const t = fit(color);
+    if (t) return t;
+    words.pop();
+  }
+  return `${model} ${p.variant} | Panisse Lugo`;
+}
+
 function buildProductPage(template, p, products) {
   const url = `${SITE}/${productUrl(p.id)}`;
-  const longTitle = `${p.brand} ${p.name} ${p.variant} | Panisse Óptica Lugo`;
-  const title = longTitle.length <= 60 ? longTitle : `${p.brand} ${p.name} ${p.variant} | Panisse Lugo`;
+  const title = productTitle(p, products);
   const desc = productDescription(p);
   const img = abs(p.image || p.placeholder);
   const { product, crumbs } = productJsonLd(p);
