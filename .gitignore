@@ -26,3 +26,26 @@ scripts/
 # Prompts y borradores de contenido — no indexar
 assets/blog/*.md
 assets/blog/_draft/
+
+# Documentos internos de Claude Code y del negocio (el repo es público: se quedan solo en este PC)
+CLAUDE.md
+**/CLAUDE.md
+PROMPT_CLAUDE.md
+.claude/
+ecommerce/
+Equipo de agentes/
+*.docx
+
+# Claves y datos (nunca a un repo público). Ojo: data/ NO se ignora, porque
+# data/products.json y data/cierres.json son parte de la web.
+.env
+.env.*
+*.db
+*.sqlite
+*.sqlite3
+*.pem
+*.key
+*.pfx
+*.p12
+*clave*.txt
+backups/

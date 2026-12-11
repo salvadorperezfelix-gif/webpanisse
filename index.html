@@ -321,27 +321,36 @@
 
     var AVATAR_COLORS = ['#c7dbd6','#e8d4c0','#d4dce8','#e0d4e8','#d4e8d8','#e8e4d4'];
 
+    /* ── Escapa lo que viene de Google (autor, reseña, fecha) antes de meterlo en el HTML ── */
+    function escHtml(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
+        return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
+      });
+    }
+
     /* ── Construye HTML de una tarjeta ── */
     function buildReviewCard(author, initials, photoUrl, rating, dateStr, text, colorIdx) {
+      rating = Math.min(5, Math.max(1, Math.round(Number(rating)) || 5));
       var stars      = '★'.repeat(rating) + '☆'.repeat(5 - rating);
       var avatarBg   = AVATAR_COLORS[colorIdx % AVATAR_COLORS.length];
       var photoStyle = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%';
-      var photoTag   = photoUrl
-        ? '<img src="' + photoUrl + '" alt="" loading="lazy" style="' + photoStyle + '" onerror="this.remove()">'
+      var photoOk    = typeof photoUrl === 'string' && /^https:\/\//i.test(photoUrl);
+      var photoTag   = photoOk
+        ? '<img src="' + escHtml(photoUrl) + '" alt="" loading="lazy" style="' + photoStyle + '" onerror="this.remove()">'
         : '';
       return [
         '<div class="resena-card" role="listitem">',
           '<header class="resena-card__header">',
             '<div class="resena-card__avatar" style="background:' + avatarBg + ';position:relative">',
-              '<span>' + initials + '</span>' + photoTag,
+              '<span>' + escHtml(initials) + '</span>' + photoTag,
             '</div>',
             '<div class="resena-card__meta">',
-              '<strong class="resena-card__name">' + author + '</strong>',
-              (dateStr ? '<time class="resena-card__date">' + dateStr + '</time>' : ''),
+              '<strong class="resena-card__name">' + escHtml(author) + '</strong>',
+              (dateStr ? '<time class="resena-card__date">' + escHtml(dateStr) + '</time>' : ''),
             '</div>',
           '</header>',
           '<div class="resena-card__stars" aria-label="' + rating + ' estrellas">' + stars + '</div>',
-          '<p class="resena-card__text">\u201c' + text + '\u201d</p>',
+          '<p class="resena-card__text">\u201c' + escHtml(text) + '\u201d</p>',
         '</div>'
       ].join('');
     }
