@@ -2,12 +2,14 @@
 Catálogo de panisse.es: fotos, alta, baja y comprobación de productos (skill alta-producto).
 
 Uso (desde cualquier carpeta):
-  python tools/producto.py fotos <marca_slug> <id> <foto1> [<foto2> ...] [--modo recorte|oficial]
+  python tools/producto.py fotos <marca_slug> <id> <foto1> [<foto2> ...] [--modo recorte|oficial|estudio]
          [--relleno 0.62] [--varillas 0.85] [--ancho 0.82] [--sufijo r]
       Deja cada foto en assets/img/products/<marca_slug>/<id>-1.jpg, -2.jpg… (600x480, JPEG 93).
       La 1 es la principal (frontal). Crea una hoja de contacto para revisarlas y dice su ruta.
       --modo recorte (por defecto): fotos de estudio con fondo gris o degradado (las de Félix).
       --modo oficial: fotos de la marca con fondo blanco o transparente. Mismo tamaño para todas.
+      --modo estudio: fotos de la marca sobre fondo gris claro con degradado (Tarian): iguala el fondo
+          a blanco sin tocar el color de la montura y luego las coloca como en "oficial".
       Si el fichero ya existe, no lo pisa: Cloudflare guarda las imágenes un año. Usa --sufijo r → <id>-1r.jpg.
   python tools/producto.py alta <fichas.json>
       Añade los productos (uno o una lista) detrás del último de su marca. Si falta image/gallery,
@@ -130,6 +132,18 @@ def _oficial(imgs, ancho):
     return salida
 
 
+def _plano(img):
+    """Fondo de estudio gris con degradado → blanco: estima el fondo (máximo local amplio, suavizado)
+    y divide por él. La montura, más oscura y fina, no entra en la estimación y conserva su color."""
+    import numpy as np
+    from PIL import Image, ImageFilter
+    peq = img.resize((600, round(600 * img.height / img.width)), Image.BILINEAR)
+    fondo = peq.convert("L").filter(ImageFilter.MaxFilter(41)).filter(ImageFilter.GaussianBlur(25))
+    fondo = np.array(fondo.resize(img.size, Image.BILINEAR)).astype(np.float32)
+    arr = np.array(img).astype(np.float32) / np.maximum(fondo[..., None], 1) * 255 * 1.02
+    return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
+
+
 def _opcion(args, nombre, defecto, tipo=str):
     if nombre in args:
         i = args.index(nombre)
@@ -146,8 +160,8 @@ def cmd_fotos(args):
     varillas = _opcion(args, "--varillas", 0.85, float)
     ancho = _opcion(args, "--ancho", 0.82, float)
     sufijo = _opcion(args, "--sufijo", "")
-    if len(args) < 3 or modo not in ("recorte", "oficial"):
-        salir({"error": "uso: fotos <marca_slug> <id> <foto1> [<foto2> ...] [--modo recorte|oficial]"}, 1)
+    if len(args) < 3 or modo not in ("recorte", "oficial", "estudio"):
+        salir({"error": "uso: fotos <marca_slug> <id> <foto1> [<foto2> ...] [--modo recorte|oficial|estudio]"}, 1)
     marca, pid, fuentes = args[0], args[1], [Path(a) for a in args[2:]]
     if not re.fullmatch(r"[a-z0-9-]+", pid):
         salir({"error": f"id no válido para URL: {pid} (solo minúsculas, números y guiones)"}, 1)
@@ -160,7 +174,9 @@ def cmd_fotos(args):
     if ya:
         salir({"error": "ya existen (no se pisan: Cloudflare guarda la vieja un año). Usa --sufijo r", "ficheros": ya}, 1)
     imgs = [_blanco(Image.open(f)) for f in fuentes]
-    finales = _oficial(imgs, ancho) if modo == "oficial" else [_recorte(i, relleno, varillas) for i in imgs]
+    if modo == "estudio":
+        imgs = [_plano(i) for i in imgs]
+    finales = _oficial(imgs, ancho) if modo in ("oficial", "estudio") else [_recorte(i, relleno, varillas) for i in imgs]
     carpeta.mkdir(parents=True, exist_ok=True)
     for img, d in zip(finales, destinos):
         img.save(d, "JPEG", quality=93)

@@ -23,6 +23,7 @@ const BRAND_GRIDS = {
   'einstoffen-lugo.html': ['einstoffen-catalog-grid', 'einstoffen'],
   'antica-occhialeria-lugo.html': ['antica-catalog-grid', 'antica-occhialeria'],
   'glare-lugo.html': ['glare-catalog-grid', 'glare'],
+  'tarian-lugo.html': ['tarian-catalog-grid', 'tarian'],
   'panisse-lugo.html': ['panisse-catalog-grid', 'panisse'],
 };
 

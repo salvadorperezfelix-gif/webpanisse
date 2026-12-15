@@ -53,7 +53,9 @@
   .tr-models__header{text-align:center;margin-bottom:40px}
   .tr-models__eyebrow{display:block;font-size:.5625rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--color-muted);margin-bottom:12px}
   .tr-models__title{font-family:var(--font-display);font-style:italic;font-size:clamp(28px,4vw,44px);font-weight:600;color:var(--color-text)}
-  .tr-models__list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;border-top:1px solid var(--color-border)}
+  .brand-catalog__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  @media(max-width:1024px){.brand-catalog__grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:480px){.brand-catalog__grid{grid-template-columns:1fr}}
   .tr-model{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:6px 16px;padding:22px 0;border-bottom:1px solid var(--color-border)}
   .tr-model__name{font-family:var(--font-display);font-style:italic;font-size:1.625rem;font-weight:600;color:var(--color-text);line-height:1.1}
   .tr-model__price{font-size:15px;font-weight:700;color:var(--color-text);white-space:nowrap}
@@ -62,7 +64,6 @@
   .tr-model__reserve:hover{color:var(--color-muted);border-color:var(--color-muted)}
   .tr-models__note{max-width:640px;margin:36px auto 0;text-align:center;font-size:14px;color:var(--color-muted);line-height:1.7}
   .tr-models__note a{color:var(--color-text);border-bottom:1px solid currentColor}
-  @media(max-width:768px){.tr-models__list{grid-template-columns:1fr}}
 
   /* ── Dark CTA ── */
   .brand-cta{background:#1a1a1a;color:#fff;padding:80px 0;text-align:center}
@@ -611,7 +612,7 @@
       <div class="tr-hero__content">
         <span class="brand-hero__eyebrow">Diseñadas en París · Fabricadas en Italia</span>
         <h1 class="brand-hero__title"><em>Tarian</em><span class="visually-hidden" style="position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap"> en Lugo</span></h1>
-        <p class="brand-hero__subtitle">Gafas francesas de autor, de acetato y de titanio, con nombres de calles y puentes de París. Ya las tienes en Panisse Óptica, en Lugo.</p>
+        <p class="brand-hero__subtitle">Gafas francesas de autor, de acetato y de titanio, con nombres de calles y puentes de París. Ya las tienes en Panisse Óptica, en Lugo: distribuidor oficial de Tarian.</p>
         <div class="brand-hero__actions">
           <a href="#modelos" class="btn btn--primary">Ver los modelos</a>
           <a href="https://citas.panisse.es/panisse/estudio-visual" class="btn btn--ghost">Pedir cita</a>
@@ -667,7 +668,7 @@
           <p>Las monturas se fabrican en Italia. En Tarian el diseño empieza por el material: según la marca, casi la mitad de los acetatos que usa se desarrollan solo para ella, y el color va en el espesor del acetato, no en la superficie.</p>
           <p>La marca produce cada modelo en una edición numerada de 500 piezas. Y muchos llevan nombres de calles, puentes y lugares de París: Pont Saint-Michel, Rue Charlot, Montsouris o Sorbonne. <em>Diseñadas en París, fabricadas en Italia.</em></p>
         </div>
-        <span class="brand-editorial__badge">· Tarian · París · Panisse Óptica, Lugo</span>
+        <span class="brand-editorial__badge">· Distribuidor oficial de Tarian · Panisse Óptica, Lugo</span>
       </div>
       <blockquote class="tr-quote" cite="https://www.tarian.paris/pages/our-atelier">
         <p class="tr-quote__text" lang="fr">«&#8239;La matière n'est pas un support. Elle est le sujet.&#8239;»</p>
@@ -701,83 +702,11 @@
       <div class="container">
         <header class="tr-models__header">
           <span class="tr-models__eyebrow">En la tienda de Lugo</span>
-          <h2 class="tr-models__title" id="tr-models-title">Los modelos de Tarian que tenemos</h2>
+          <h2 class="tr-models__title" id="tr-models-title">Las gafas Tarian que tenemos</h2>
         </header>
-        <ul class="tr-models__list">
-          <li class="tr-model">
-            <h3 class="tr-model__name">Pont Saint-Michel</h3>
-            <span class="tr-model__price">440 €</span>
-            <p class="tr-model__meta">Marrón y azul · Acetato · 52-20-145</p>
-            <a class="tr-model__reserve" href="https://wa.me/34614296965?text=Hola%2C%20me%20gustar%C3%ADa%20reservar%20las%20gafas%20Tarian%20Pont%20Saint-Michel%20(Marr%C3%B3n%20y%20azul)%20para%20probarlas%20en%20vuestra%20tienda.%20%C2%BFCu%C3%A1ndo%20puedo%20pasarme%3F" target="_blank" rel="noopener noreferrer" aria-label="Reservar Tarian Pont Saint-Michel Marrón y azul por WhatsApp">Reservar para probármelas</a>
-          </li>
-          <li class="tr-model">
-            <h3 class="tr-model__name">Montsouris</h3>
-            <span class="tr-model__price">400 €</span>
-            <p class="tr-model__meta">Chocolate y beige · Acetato de alta densidad · 54-18-145</p>
-            <a class="tr-model__reserve" href="https://wa.me/34614296965?text=Hola%2C%20me%20gustar%C3%ADa%20reservar%20las%20gafas%20Tarian%20Montsouris%20(Chocolate%20y%20beige)%20para%20probarlas%20en%20vuestra%20tienda.%20%C2%BFCu%C3%A1ndo%20puedo%20pasarme%3F" target="_blank" rel="noopener noreferrer" aria-label="Reservar Tarian Montsouris Chocolate y beige por WhatsApp">Reservar para probármelas</a>
-          </li>
-          <li class="tr-model">
-            <h3 class="tr-model__name">Pont de l'Alma Mirabeau</h3>
-            <span class="tr-model__price">400 €</span>
-            <p class="tr-model__meta">Negro y mostaza · Acetato · 46-19-145</p>
-            <a class="tr-model__reserve" href="https://wa.me/34614296965?text=Hola%2C%20me%20gustar%C3%ADa%20reservar%20las%20gafas%20Tarian%20Pont%20de%20l'Alma%20Mirabeau%20(Negro%20y%20mostaza)%20para%20probarlas%20en%20vuestra%20tienda.%20%C2%BFCu%C3%A1ndo%20puedo%20pasarme%3F" target="_blank" rel="noopener noreferrer" aria-label="Reservar Tarian Pont de l'Alma Mirabeau Negro y mostaza por WhatsApp">Reservar para probármelas</a>
-          </li>
-          <li class="tr-model">
-            <h3 class="tr-model__name">Grenelle</h3>
-            <span class="tr-model__price">440 €</span>
-            <p class="tr-model__meta">Mármol y amarillo · Acetato · 53-19-145</p>
-            <a class="tr-model__reserve" href="https://wa.me/34614296965?text=Hola%2C%20me%20gustar%C3%ADa%20reservar%20las%20gafas%20Tarian%20Grenelle%20(M%C3%A1rmol%20y%20amarillo)%20para%20probarlas%20en%20vuestra%20tienda.%20%C2%BFCu%C3%A1ndo%20puedo%20pasarme%3F" target="_blank" rel="noopener noreferrer" aria-label="Reservar Tarian Grenelle Mármol y amarillo por WhatsApp">Reservar para probármelas</a>
-          </li>
-          <li class="tr-model">
-            <h3 class="tr-model__name">Sorbonne</h3>
-            <span class="tr-model__price">400 €</span>
-            <p class="tr-model__meta">Marrón y azul · Acetato de alta densidad · 44-22-145</p>
-            <a class="tr-model__reserve" href="https://wa.me/34614296965?text=Hola%2C%20me%20gustar%C3%ADa%20reservar%20las%20gafas%20Tarian%20Sorbonne%20(Marr%C3%B3n%20y%20azul)%20para%20probarlas%20en%20vuestra%20tienda.%20%C2%BFCu%C3%A1ndo%20puedo%20pasarme%3F" target="_blank" rel="noopener noreferrer" aria-label="Reservar Tarian Sorbonne Marrón y azul por WhatsApp">Reservar para probármelas</a>
-          </li>
-          <li class="tr-model">
-            <h3 class="tr-model__name">Rue Saint-Claude</h3>
-            <span class="tr-model__price">460 €</span>
-            <p class="tr-model__meta">Carey burdeos y verde · Acetato · 54-17-145</p>
-            <a class="tr-model__reserve" href="https://wa.me/34614296965?text=Hola%2C%20me%20gustar%C3%ADa%20reservar%20las%20gafas%20Tarian%20Rue%20Saint-Claude%20(Carey%20burdeos%20y%20verde)%20para%20probarlas%20en%20vuestra%20tienda.%20%C2%BFCu%C3%A1ndo%20puedo%20pasarme%3F" target="_blank" rel="noopener noreferrer" aria-label="Reservar Tarian Rue Saint-Claude Carey burdeos y verde por WhatsApp">Reservar para probármelas</a>
-          </li>
-          <li class="tr-model">
-            <h3 class="tr-model__name">Bourdelle</h3>
-            <span class="tr-model__price">500 €</span>
-            <p class="tr-model__meta">Verde transparente · Acetato · 53-17-143</p>
-            <a class="tr-model__reserve" href="https://wa.me/34614296965?text=Hola%2C%20me%20gustar%C3%ADa%20reservar%20las%20gafas%20Tarian%20Bourdelle%20(Verde%20transparente)%20para%20probarlas%20en%20vuestra%20tienda.%20%C2%BFCu%C3%A1ndo%20puedo%20pasarme%3F" target="_blank" rel="noopener noreferrer" aria-label="Reservar Tarian Bourdelle Verde transparente por WhatsApp">Reservar para probármelas</a>
-          </li>
-          <li class="tr-model">
-            <h3 class="tr-model__name">Morland</h3>
-            <span class="tr-model__price">460 €</span>
-            <p class="tr-model__meta">Negro y pistacho · Titanio y acetato · 45-23-145</p>
-            <a class="tr-model__reserve" href="https://wa.me/34614296965?text=Hola%2C%20me%20gustar%C3%ADa%20reservar%20las%20gafas%20Tarian%20Morland%20(Negro%20y%20pistacho)%20para%20probarlas%20en%20vuestra%20tienda.%20%C2%BFCu%C3%A1ndo%20puedo%20pasarme%3F" target="_blank" rel="noopener noreferrer" aria-label="Reservar Tarian Morland Negro y pistacho por WhatsApp">Reservar para probármelas</a>
-          </li>
-          <li class="tr-model">
-            <h3 class="tr-model__name">Nouvel</h3>
-            <span class="tr-model__price">460 €</span>
-            <p class="tr-model__meta">Negro y mostaza · Titanio y acetato · 47-21-150</p>
-            <a class="tr-model__reserve" href="https://wa.me/34614296965?text=Hola%2C%20me%20gustar%C3%ADa%20reservar%20las%20gafas%20Tarian%20Nouvel%20(Negro%20y%20mostaza)%20para%20probarlas%20en%20vuestra%20tienda.%20%C2%BFCu%C3%A1ndo%20puedo%20pasarme%3F" target="_blank" rel="noopener noreferrer" aria-label="Reservar Tarian Nouvel Negro y mostaza por WhatsApp">Reservar para probármelas</a>
-          </li>
-          <li class="tr-model">
-            <h3 class="tr-model__name">Nouvel</h3>
-            <span class="tr-model__price">460 €</span>
-            <p class="tr-model__meta">Blanco roto degradado · Titanio y acetato · 47-21-150</p>
-            <a class="tr-model__reserve" href="https://wa.me/34614296965?text=Hola%2C%20me%20gustar%C3%ADa%20reservar%20las%20gafas%20Tarian%20Nouvel%20(Blanco%20roto%20degradado)%20para%20probarlas%20en%20vuestra%20tienda.%20%C2%BFCu%C3%A1ndo%20puedo%20pasarme%3F" target="_blank" rel="noopener noreferrer" aria-label="Reservar Tarian Nouvel Blanco roto degradado por WhatsApp">Reservar para probármelas</a>
-          </li>
-          <li class="tr-model">
-            <h3 class="tr-model__name">Jussieu</h3>
-            <span class="tr-model__price">460 €</span>
-            <p class="tr-model__meta">Negro a rayas · Titanio y acetato · 53-19-145</p>
-            <a class="tr-model__reserve" href="https://wa.me/34614296965?text=Hola%2C%20me%20gustar%C3%ADa%20reservar%20las%20gafas%20Tarian%20Jussieu%20(Negro%20a%20rayas)%20para%20probarlas%20en%20vuestra%20tienda.%20%C2%BFCu%C3%A1ndo%20puedo%20pasarme%3F" target="_blank" rel="noopener noreferrer" aria-label="Reservar Tarian Jussieu Negro a rayas por WhatsApp">Reservar para probármelas</a>
-          </li>
-          <li class="tr-model">
-            <h3 class="tr-model__name">Rue Charlot</h3>
-            <span class="tr-model__price">460 €</span>
-            <p class="tr-model__meta">Negro y blanco · Acetato · 52-19-145</p>
-            <a class="tr-model__reserve" href="https://wa.me/34614296965?text=Hola%2C%20me%20gustar%C3%ADa%20reservar%20las%20gafas%20Tarian%20Rue%20Charlot%20(Negro%20y%20blanco)%20para%20probarlas%20en%20vuestra%20tienda.%20%C2%BFCu%C3%A1ndo%20puedo%20pasarme%3F" target="_blank" rel="noopener noreferrer" aria-label="Reservar Tarian Rue Charlot Negro y blanco por WhatsApp">Reservar para probármelas</a>
-          </li>
-        </ul>
-        <p class="tr-models__note">Todas son monturas graduadas: las montamos con tu graduación, también en <a href="lentes-progresivas-lugo.html">progresivo</a>. Medidas en milímetros: calibre, puente y varilla (por ejemplo, 52-20-145). Pronto tendrán su ficha con fotos en el <a href="catalogo.html">catálogo</a>; mientras, reserva la que te guste y pruébatela en la tienda.</p>
+        <div class="brand-catalog__grid" id="tarian-catalog-grid" role="list" aria-label="Gafas Tarian">
+        </div>
+        <p class="tr-models__note">Todas son monturas graduadas: las montamos con tu graduación, también en <a href="lentes-progresivas-lugo.html">progresivo</a>. Cada ficha tiene las medidas y más fotos. Reserva la que te guste y pruébatela en la tienda, o mira todo el <a href="catalogo.html?marca=tarian">catálogo de Tarian</a>.</p>
       </div>
     </section>
 

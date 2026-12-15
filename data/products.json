@@ -3887,5 +3887,309 @@
       "varilla": "145 mm",
       "genero": "Unisex"
     }
+  },
+  {
+    "id": "tarian-pont-saint-michel-marron-azul",
+    "name": "Pont Saint-Michel",
+    "brand": "Tarian",
+    "brand_slug": "tarian",
+    "type": "graduadas",
+    "is_new": true,
+    "price": 440,
+    "variant": "Marrón y azul",
+    "image": "assets/img/products/tarian/tarian-pont-saint-michel-marron-azul-1.jpg",
+    "gallery": [
+      "assets/img/products/tarian/tarian-pont-saint-michel-marron-azul-1.jpg",
+      "assets/img/products/tarian/tarian-pont-saint-michel-marron-azul-2.jpg",
+      "assets/img/products/tarian/tarian-pont-saint-michel-marron-azul-3.jpg"
+    ],
+    "description": "Montura rectangular amplia de acetato grueso, en marrón con azul. Es de Le Vestiaire, la línea más cotidiana de Tarian, y lleva el nombre de un puente del Sena. Diseñada en París y fabricada en Italia.",
+    "specs": {
+      "material": "Acetato",
+      "calibre": "52 mm",
+      "puente": "20 mm",
+      "varilla": "145 mm",
+      "genero": "Unisex"
+    }
+  },
+  {
+    "id": "tarian-montsouris-chocolate-beige",
+    "name": "Montsouris",
+    "brand": "Tarian",
+    "brand_slug": "tarian",
+    "type": "graduadas",
+    "is_new": true,
+    "price": 400,
+    "variant": "Chocolate y beige",
+    "image": "assets/img/products/tarian/tarian-montsouris-chocolate-beige-1.jpg",
+    "gallery": [
+      "assets/img/products/tarian/tarian-montsouris-chocolate-beige-1.jpg",
+      "assets/img/products/tarian/tarian-montsouris-chocolate-beige-2.jpg",
+      "assets/img/products/tarian/tarian-montsouris-chocolate-beige-3.jpg"
+    ],
+    "description": "Rectangular de líneas rectas en acetato de alta densidad, en chocolate y beige, con el color trabajado en capas dentro del material. Lleva AXIS, la bisagra flexible sin tornillos de Tarian. Diseñada en París y fabricada en Italia.",
+    "specs": {
+      "material": "Acetato de alta densidad",
+      "calibre": "54 mm",
+      "puente": "18 mm",
+      "varilla": "145 mm",
+      "genero": "Unisex"
+    }
+  },
+  {
+    "id": "tarian-pont-de-lalma-mirabeau-negro-mostaza",
+    "name": "Pont de l'Alma Mirabeau",
+    "brand": "Tarian",
+    "brand_slug": "tarian",
+    "type": "graduadas",
+    "is_new": true,
+    "price": 400,
+    "variant": "Negro y mostaza",
+    "image": "assets/img/products/tarian/tarian-pont-de-lalma-mirabeau-negro-mostaza-1.jpg",
+    "gallery": [
+      "assets/img/products/tarian/tarian-pont-de-lalma-mirabeau-negro-mostaza-1.jpg",
+      "assets/img/products/tarian/tarian-pont-de-lalma-mirabeau-negro-mostaza-2.jpg",
+      "assets/img/products/tarian/tarian-pont-de-lalma-mirabeau-negro-mostaza-3.jpg"
+    ],
+    "description": "Cuadrada y de tamaño pequeño, en acetato negro con mostaza. Un clásico de Le Vestiaire, la línea más cotidiana de Tarian. Diseñada en París y fabricada en Italia.",
+    "specs": {
+      "material": "Acetato",
+      "calibre": "46 mm",
+      "puente": "19 mm",
+      "varilla": "145 mm",
+      "genero": "Unisex"
+    }
+  },
+  {
+    "id": "tarian-grenelle-marmol-amarillo",
+    "name": "Grenelle",
+    "brand": "Tarian",
+    "brand_slug": "tarian",
+    "type": "graduadas",
+    "is_new": true,
+    "price": 440,
+    "variant": "Mármol y amarillo",
+    "image": "assets/img/products/tarian/tarian-grenelle-marmol-amarillo-1.jpg",
+    "gallery": [
+      "assets/img/products/tarian/tarian-grenelle-marmol-amarillo-1.jpg",
+      "assets/img/products/tarian/tarian-grenelle-marmol-amarillo-2.jpg",
+      "assets/img/products/tarian/tarian-grenelle-marmol-amarillo-3.jpg"
+    ],
+    "description": "Rectangular grande de ángulos suaves, en acetato mármol con amarillo. De La Signature, la línea de Tarian con acetatos ensamblados como una marquetería. Diseñada en París y fabricada en Italia.",
+    "specs": {
+      "material": "Acetato",
+      "calibre": "53 mm",
+      "puente": "19 mm",
+      "varilla": "145 mm",
+      "genero": "Unisex"
+    }
+  },
+  {
+    "id": "tarian-sorbonne-marron-azul",
+    "name": "Sorbonne",
+    "brand": "Tarian",
+    "brand_slug": "tarian",
+    "type": "graduadas",
+    "is_new": true,
+    "price": 400,
+    "variant": "Marrón y azul",
+    "image": "assets/img/products/tarian/tarian-sorbonne-marron-azul-1.jpg",
+    "gallery": [
+      "assets/img/products/tarian/tarian-sorbonne-marron-azul-1.jpg",
+      "assets/img/products/tarian/tarian-sorbonne-marron-azul-2.jpg",
+      "assets/img/products/tarian/tarian-sorbonne-marron-azul-3.jpg"
+    ],
+    "description": "Redonda y pequeña, en acetato de alta densidad marrón con azul. Lleva AXIS, la bisagra flexible sin tornillos de Tarian. Diseñada en París y fabricada en Italia.",
+    "specs": {
+      "material": "Acetato de alta densidad",
+      "calibre": "44 mm",
+      "puente": "22 mm",
+      "varilla": "145 mm",
+      "genero": "Unisex"
+    }
+  },
+  {
+    "id": "tarian-rue-saint-claude-carey-burdeos-verde",
+    "name": "Rue Saint-Claude",
+    "brand": "Tarian",
+    "brand_slug": "tarian",
+    "type": "graduadas",
+    "is_new": true,
+    "price": 460,
+    "variant": "Carey burdeos y verde",
+    "image": "assets/img/products/tarian/tarian-rue-saint-claude-carey-burdeos-verde-1.jpg",
+    "gallery": [
+      "assets/img/products/tarian/tarian-rue-saint-claude-carey-burdeos-verde-1.jpg",
+      "assets/img/products/tarian/tarian-rue-saint-claude-carey-burdeos-verde-2.jpg",
+      "assets/img/products/tarian/tarian-rue-saint-claude-carey-burdeos-verde-3.jpg"
+    ],
+    "description": "Montura geométrica de volumen generoso, en acetato carey burdeos con verde. De La Signature, la línea de Tarian con acetatos ensamblados como una marquetería. Diseñada en París y fabricada en Italia.",
+    "specs": {
+      "material": "Acetato",
+      "calibre": "54 mm",
+      "puente": "17 mm",
+      "varilla": "145 mm",
+      "genero": "Unisex"
+    }
+  },
+  {
+    "id": "tarian-bourdelle-verde-transparente",
+    "name": "Bourdelle",
+    "brand": "Tarian",
+    "brand_slug": "tarian",
+    "type": "graduadas",
+    "is_new": true,
+    "price": 500,
+    "variant": "Verde transparente",
+    "image": "assets/img/products/tarian/tarian-bourdelle-verde-transparente-1.jpg",
+    "gallery": [
+      "assets/img/products/tarian/tarian-bourdelle-verde-transparente-1.jpg",
+      "assets/img/products/tarian/tarian-bourdelle-verde-transparente-2.jpg",
+      "assets/img/products/tarian/tarian-bourdelle-verde-transparente-3.jpg"
+    ],
+    "description": "Rectangular de mucho volumen, en acetato verde transparente. De La Signature, la línea de Tarian con acetatos ensamblados como una marquetería. Diseñada en París y fabricada en Italia.",
+    "specs": {
+      "material": "Acetato",
+      "calibre": "53 mm",
+      "puente": "17 mm",
+      "varilla": "143 mm",
+      "genero": "Unisex"
+    }
+  },
+  {
+    "id": "tarian-morland-negro-pistacho",
+    "name": "Morland",
+    "brand": "Tarian",
+    "brand_slug": "tarian",
+    "type": "graduadas",
+    "is_new": true,
+    "price": 460,
+    "variant": "Negro y pistacho",
+    "image": "assets/img/products/tarian/tarian-morland-negro-pistacho-1.jpg",
+    "gallery": [
+      "assets/img/products/tarian/tarian-morland-negro-pistacho-1.jpg",
+      "assets/img/products/tarian/tarian-morland-negro-pistacho-2.jpg",
+      "assets/img/products/tarian/tarian-morland-negro-pistacho-3.jpg"
+    ],
+    "description": "Redonda, en titanio con piezas laterales de acetato negro y pistacho: ligera y con color. Diseñada en París y fabricada en Italia.",
+    "specs": {
+      "material": "Titanio y acetato",
+      "calibre": "45 mm",
+      "puente": "23 mm",
+      "varilla": "145 mm",
+      "genero": "Unisex"
+    }
+  },
+  {
+    "id": "tarian-nouvel-negro-mostaza",
+    "name": "Nouvel",
+    "brand": "Tarian",
+    "brand_slug": "tarian",
+    "type": "graduadas",
+    "is_new": true,
+    "price": 460,
+    "variant": "Negro y mostaza",
+    "image": "assets/img/products/tarian/tarian-nouvel-negro-mostaza-1.jpg",
+    "gallery": [
+      "assets/img/products/tarian/tarian-nouvel-negro-mostaza-1.jpg",
+      "assets/img/products/tarian/tarian-nouvel-negro-mostaza-2.jpg",
+      "assets/img/products/tarian/tarian-nouvel-negro-mostaza-3.jpg"
+    ],
+    "description": "Cuadrada y pequeña, en titanio con piezas laterales de acetato, en negro con mostaza. Ligera y con color. Diseñada en París y fabricada en Italia.",
+    "specs": {
+      "material": "Titanio y acetato",
+      "calibre": "47 mm",
+      "puente": "21 mm",
+      "varilla": "150 mm",
+      "genero": "Unisex"
+    },
+    "color_swatch": "#1f1d1a",
+    "variants": [
+      {
+        "id": "tarian-nouvel-blanco-roto-degradado",
+        "color": "#ece6da",
+        "label": "Blanco roto degradado"
+      }
+    ]
+  },
+  {
+    "id": "tarian-nouvel-blanco-roto-degradado",
+    "name": "Nouvel",
+    "brand": "Tarian",
+    "brand_slug": "tarian",
+    "type": "graduadas",
+    "is_new": true,
+    "price": 460,
+    "variant": "Blanco roto degradado",
+    "image": "assets/img/products/tarian/tarian-nouvel-blanco-roto-degradado-1.jpg",
+    "gallery": [
+      "assets/img/products/tarian/tarian-nouvel-blanco-roto-degradado-1.jpg",
+      "assets/img/products/tarian/tarian-nouvel-blanco-roto-degradado-2.jpg",
+      "assets/img/products/tarian/tarian-nouvel-blanco-roto-degradado-3.jpg"
+    ],
+    "description": "Cuadrada y pequeña, en titanio con piezas laterales de acetato en blanco roto degradado. Ligera y luminosa. Diseñada en París y fabricada en Italia.",
+    "specs": {
+      "material": "Titanio y acetato",
+      "calibre": "47 mm",
+      "puente": "21 mm",
+      "varilla": "150 mm",
+      "genero": "Unisex"
+    },
+    "color_swatch": "#ece6da",
+    "variants": [
+      {
+        "id": "tarian-nouvel-negro-mostaza",
+        "color": "#1f1d1a",
+        "label": "Negro y mostaza"
+      }
+    ]
+  },
+  {
+    "id": "tarian-jussieu-negro-rayas",
+    "name": "Jussieu",
+    "brand": "Tarian",
+    "brand_slug": "tarian",
+    "type": "graduadas",
+    "is_new": true,
+    "price": 460,
+    "variant": "Negro a rayas",
+    "image": "assets/img/products/tarian/tarian-jussieu-negro-rayas-1.jpg",
+    "gallery": [
+      "assets/img/products/tarian/tarian-jussieu-negro-rayas-1.jpg",
+      "assets/img/products/tarian/tarian-jussieu-negro-rayas-2.jpg",
+      "assets/img/products/tarian/tarian-jussieu-negro-rayas-3.jpg"
+    ],
+    "description": "Rectangular grande y envolvente, en titanio con piezas laterales de acetato negro a rayas. Diseñada en París y fabricada en Italia.",
+    "specs": {
+      "material": "Titanio y acetato",
+      "calibre": "53 mm",
+      "puente": "19 mm",
+      "varilla": "145 mm",
+      "genero": "Unisex"
+    }
+  },
+  {
+    "id": "tarian-rue-charlot-negro-blanco",
+    "name": "Rue Charlot",
+    "brand": "Tarian",
+    "brand_slug": "tarian",
+    "type": "graduadas",
+    "is_new": true,
+    "price": 460,
+    "variant": "Negro y blanco",
+    "image": "assets/img/products/tarian/tarian-rue-charlot-negro-blanco-1.jpg",
+    "gallery": [
+      "assets/img/products/tarian/tarian-rue-charlot-negro-blanco-1.jpg",
+      "assets/img/products/tarian/tarian-rue-charlot-negro-blanco-2.jpg",
+      "assets/img/products/tarian/tarian-rue-charlot-negro-blanco-3.jpg"
+    ],
+    "description": "Montura geométrica de curvas suaves, en acetato negro con blanco. De La Signature, la línea de Tarian con acetatos ensamblados como una marquetería. Diseñada en París y fabricada en Italia.",
+    "specs": {
+      "material": "Acetato",
+      "calibre": "52 mm",
+      "puente": "19 mm",
+      "varilla": "145 mm",
+      "genero": "Unisex"
+    }
   }
 ]
