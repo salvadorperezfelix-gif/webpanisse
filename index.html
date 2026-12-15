@@ -742,55 +742,108 @@
 
     /* ── Sección intro H1 ── */
     .home-intro {
-      padding: 72px 0 64px;
+      padding: 80px 0 72px;
       background: #fff;
       border-bottom: 1px solid #e8e8e2;
       text-align: center;
     }
     .home-intro__h1 {
-      font-family: 'Lato', sans-serif;
-      font-size: clamp(24px, 3vw, 34px);
-      font-weight: 300;
-      color: #333333;
-      letter-spacing: 0.03em;
-      margin-bottom: 18px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(32px, 3.8vw, 46px);
+      font-weight: 400;
+      color: #1a1a1a;
+      line-height: 1.1;
+      margin-bottom: 20px;
     }
     .home-intro__desc {
       font-size: 15px;
       color: #707070;
-      max-width: 640px;
+      max-width: 600px;
       margin: 0 auto;
-      line-height: 1.75;
+      line-height: 1.8;
     }
-    .home-intro__bloques {
-      max-width: 760px;
-      margin: 40px auto 0;
-      text-align: left;
+    @media (max-width: 600px) {
+      .home-intro { padding: 56px 0 48px; }
+    }
+
+    /* ── Conócenos: quiénes, dónde, qué y por qué (texto para buscadores e IA) ── */
+    .home-about {
+      padding: 96px 0 104px;
+      background: #f5f5f3;
+      border-top: 1px solid #e8e8e2;
+    }
+    .home-about__header { text-align: center; margin-bottom: 56px; }
+    .home-about__label {
+      display: block;
+      font-size: 0.5625rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #707070;
+      margin-bottom: 12px;
+    }
+    .home-about__title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(28px, 3.5vw, 40px);
+      font-weight: 400;
+      color: #1a1a1a;
+      line-height: 1.15;
+      margin: 0;
+    }
+    .home-about__title em { font-style: italic; color: #8aafa9; }
+    .home-about__grid {
+      max-width: 1040px;
+      margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 32px 48px;
+      gap: 28px;
     }
-    .home-intro__h2 {
-      font-family: 'Lato', sans-serif;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      color: #636360;
+    .home-about__card {
+      background: #fff;
+      border: 1px solid #e8e8e2;
+      padding: 44px 44px 40px;
+      display: flex;
+      flex-direction: column;
+    }
+    .home-about__num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 15px;
+      font-style: italic;
+      color: #8aafa9;
       margin-bottom: 10px;
     }
-    .home-intro__bloque p,
-    .home-intro__bloque li {
-      font-size: 15px;
-      color: #555555;
-      line-height: 1.7;
+    .home-about__h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 26px;
+      font-weight: 400;
+      color: #1a1a1a;
+      line-height: 1.2;
+      margin-bottom: 16px;
     }
-    .home-intro__bloque ul { padding-left: 1.1em; list-style: disc; }
-    .home-intro__bloque li + li { margin-top: 6px; }
-    .home-intro__bloque a { text-decoration: underline; text-underline-offset: 3px; }
-    .home-intro__cta { margin-top: 36px; }
-    @media (max-width: 700px) {
-      .home-intro__bloques { grid-template-columns: 1fr; gap: 28px; }
+    .home-about__card p {
+      font-size: 14.5px;
+      color: #636360;
+      line-height: 1.8;
+    }
+    .home-about__card p + p { margin-top: 10px; }
+    .home-about__card p a { color: #1a1a1a; }
+    .home-about__link {
+      align-self: flex-start;
+      margin-top: auto;
+      padding-top: 22px;
+      font-size: 0.625rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #1a1a1a;
+    }
+    .home-about__link::after { content: ' →'; }
+    .home-about__link:hover { color: #8aafa9; }
+    @media (max-width: 760px) {
+      .home-about { padding: 64px 0 72px; }
+      .home-about__header { margin-bottom: 36px; }
+      .home-about__grid { grid-template-columns: 1fr; gap: 16px; }
+      .home-about__card { padding: 32px 26px 30px; }
     }
 
     /* ── Servicios en Lugo ── */
@@ -1429,37 +1482,7 @@
     <section class="home-intro">
       <div class="container">
         <h1 class="home-intro__h1">Óptica en Lugo</h1>
-        <p class="home-intro__desc">Panisse Óptica es una óptica independiente en el centro histórico de Lugo, dentro de la Muralla, abierta en febrero de 2026. Centro ZEISS Vision Expert, con revisión visual completa, gafas graduadas y progresivas, y gafas de diseño y de autor en exclusiva en Lugo.</p>
-        <div class="home-intro__bloques">
-          <div class="home-intro__bloque">
-            <h2 class="home-intro__h2">Quiénes somos</h2>
-            <p>La dirige Félix Salvador Pérez, Graduado en Óptica y Optometría (colegiado nº 27374) y Graduado en Farmacia (colegiado nº 1422), junto a Damla Can Asan, cofundadora y asesora de imagen. Detrás hay tres generaciones de ópticos y una etapa anterior en Castroverde. <a href="nosotros.html">Conoce al equipo</a>.</p>
-          </div>
-          <div class="home-intro__bloque">
-            <h2 class="home-intro__h2">Dónde estamos</h2>
-            <p>Rúa do Teatro, Bajo 2, 27001 Lugo. De lunes a viernes, de 10:00 a 13:30 y de 16:30 a 20:30; sábados, de 10:30 a 13:30. Teléfono <a href="tel:+34982301193">982 30 11 93</a>. Si vienes en coche, tienes cerca los parkings de Anxel Fole y Santo Domingo: <a href="contacto.html#como-llegar">cómo llegar y dónde aparcar</a>.</p>
-          </div>
-          <div class="home-intro__bloque">
-            <h2 class="home-intro__h2">Qué hacemos</h2>
-            <ul>
-              <li><a href="revision-visual-lugo.html">Revisión visual completa</a> con tecnología ZEISS: incluye fondo de ojo con oftalmoscopio y lámpara de hendidura, y toma de tensión ocular. Si vemos señales de alerta, te derivamos al oftalmólogo.</li>
-              <li><a href="gafas-graduadas-lugo.html">Gafas graduadas</a> y <a href="lentes-progresivas-lugo.html">progresivas</a>, con lentes ZEISS, Tokai, Varilux y otras.</li>
-              <li><a href="gafas-de-sol-lugo.html">Gafas de sol graduadas</a>, también en progresivo.</li>
-              <li>Control de miopía (MiyoSmart).</li>
-              <li><a href="lentes-de-contacto-lugo.html">Lentes de contacto</a>.</li>
-            </ul>
-          </div>
-          <div class="home-intro__bloque">
-            <h2 class="home-intro__h2">Por qué elegirnos</h2>
-            <ul>
-              <li>Somos <a href="lentes-zeiss-lugo.html">Centro ZEISS Vision Expert</a>.</li>
-              <li><a href="gafas-de-diseno-lugo.html">Gafas de diseño y de autor</a>: ic! berlin, Einstoffen y GLARE en exclusiva en Lugo; somos el único distribuidor de Antica Occhialeria en Galicia, y tenemos nuestra propia Colección Panisse.</li>
-              <li>Más de 400 modelos en la tienda, y somos distribuidor oficial de todas las marcas que vendemos.</li>
-              <li>5,0 en Google con <span id="intro-review-count">59 reseñas</span>.</li>
-            </ul>
-          </div>
-        </div>
-        <a href="https://citas.panisse.es/panisse/estudio-visual" class="btn btn--secondary home-intro__cta">Pedir cita</a>
+        <p class="home-intro__desc">Una óptica independiente en el centro histórico de Lugo, dentro de la Muralla. Centro ZEISS Vision Expert, con revisión visual completa y gafas de diseño y de autor en exclusiva en Lugo.</p>
       </div>
     </section>
 
@@ -1729,6 +1752,46 @@
           </a>
         </div>
 
+      </div>
+    </section>
+
+    <!-- CONÓCENOS — quiénes somos, dónde estamos, qué hacemos y por qué elegirnos -->
+    <section class="home-about" aria-labelledby="home-about-heading">
+      <div class="container">
+        <header class="home-about__header">
+          <span class="home-about__label">Conócenos</span>
+          <h2 class="home-about__title" id="home-about-heading">Panisse Óptica,<br><em>dentro de la Muralla</em></h2>
+        </header>
+        <div class="home-about__grid">
+          <article class="home-about__card">
+            <span class="home-about__num" aria-hidden="true">01</span>
+            <h3 class="home-about__h3">Quiénes somos</h3>
+            <p>Una óptica independiente, abierta en febrero de 2026. La dirige Félix Salvador Pérez, Graduado en Óptica y Optometría (colegiado nº 27374) y Graduado en Farmacia (colegiado nº 1422), junto a Damla Can Asan, cofundadora y asesora de imagen.</p>
+            <p>Detrás hay tres generaciones de ópticos y una etapa anterior en Castroverde.</p>
+            <a href="nosotros.html" class="home-about__link">Conoce al equipo</a>
+          </article>
+          <article class="home-about__card">
+            <span class="home-about__num" aria-hidden="true">02</span>
+            <h3 class="home-about__h3">Dónde estamos</h3>
+            <p>Rúa do Teatro, Bajo 2, 27001 Lugo, en el centro histórico. De lunes a viernes, de 10:00 a 13:30 y de 16:30 a 20:30; sábados, de 10:30 a 13:30. Teléfono <a href="tel:+34982301193">982 30 11 93</a>.</p>
+            <p>Si vienes en coche, tienes cerca los parkings de Anxel Fole y Santo Domingo.</p>
+            <a href="contacto.html#como-llegar" class="home-about__link">Cómo llegar y dónde aparcar</a>
+          </article>
+          <article class="home-about__card">
+            <span class="home-about__num" aria-hidden="true">03</span>
+            <h3 class="home-about__h3">Qué hacemos</h3>
+            <p>Revisión visual completa con tecnología ZEISS, con fondo de ojo (oftalmoscopio y lámpara de hendidura) y toma de tensión ocular. Si vemos señales de alerta, te derivamos al oftalmólogo.</p>
+            <p>Gafas graduadas y progresivas con lentes ZEISS, Tokai, Varilux y otras; gafas de sol graduadas, también en progresivo; control de miopía (MiyoSmart) y lentes de contacto.</p>
+            <a href="revision-visual-lugo.html" class="home-about__link">La revisión visual</a>
+          </article>
+          <article class="home-about__card">
+            <span class="home-about__num" aria-hidden="true">04</span>
+            <h3 class="home-about__h3">Por qué elegirnos</h3>
+            <p>Somos Centro ZEISS Vision Expert. Tenemos ic! berlin, Einstoffen y GLARE en exclusiva en Lugo, somos el único distribuidor de Antica Occhialeria en Galicia y tenemos nuestra propia Colección Panisse.</p>
+            <p>Más de 400 modelos en la tienda, y somos distribuidor oficial de todas las marcas que vendemos. 5,0 en Google con <span id="intro-review-count">59 reseñas</span>.</p>
+            <a href="gafas-de-diseno-lugo.html" class="home-about__link">Gafas de diseño y de autor</a>
+          </article>
+        </div>
       </div>
     </section>
 

@@ -351,6 +351,58 @@
             window.panisseCargaDiferida(function(){t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);});
         })(window, document, "clarity", "script", "xx267v5tt4");
     </script>
+  <style>
+  /* Gafas de diseño: cabecera con foto, bloques editoriales y tarjetas de marca con foto */
+  .gd-hero{position:relative;height:78svh;min-height:520px;max-height:820px;overflow:hidden;background:#0e0e0e;margin-top:72px}
+  .gd-hero__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%}
+  .gd-hero__overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,.86) 0%,rgba(10,10,10,.5) 50%,rgba(10,10,10,.2) 100%);z-index:1}
+  .gd-hero__content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--container-pad) clamp(48px,8vh,96px);max-width:calc(var(--container-max) + var(--container-pad)*2);margin-inline:auto}
+  .gd-hero__crumbs{margin-bottom:28px}
+  .gd-hero .breadcrumb__link,.gd-hero .breadcrumb__current{color:rgba(255,255,255,.7)}
+  .gd-hero .breadcrumb__link:hover{color:#fff}
+  .gd-hero .breadcrumb__sep{color:rgba(255,255,255,.35)}
+  .gd-hero__eyebrow{display:block;font-size:.5625rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.75);margin-bottom:20px}
+  .gd-hero__title{font-family:var(--font-display);font-weight:400;color:#fff;line-height:1;font-size:clamp(44px,6.4vw,88px);margin-bottom:22px}
+  .gd-hero__title em{font-style:italic;font-weight:600;color:var(--color-accent)}
+  .gd-hero__subtitle{font-size:clamp(.9375rem,1.4vw,1.0625rem);font-weight:300;font-style:italic;color:rgba(255,255,255,.85);line-height:1.6;margin-bottom:36px;max-width:460px}
+  .gd-hero__actions{display:flex;gap:14px;flex-wrap:wrap}
+  .gd-editorial{display:grid;grid-template-columns:1fr 1fr;min-height:560px;border-top:1px solid var(--color-border)}
+  .gd-editorial__content{display:flex;flex-direction:column;justify-content:center;padding:clamp(48px,7vw,104px) clamp(28px,6vw,96px);background:var(--color-surface)}
+  .gd-editorial--reverse .gd-editorial__content{order:2;background:#fff}
+  .gd-editorial__eyebrow,.gd-brands__eyebrow{display:block;font-size:.5625rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--color-muted);margin-bottom:16px}
+  .gd-editorial__title{font-family:var(--font-display);font-size:clamp(32px,3.6vw,48px);font-weight:400;color:var(--color-text);line-height:1.1;margin-bottom:28px}
+  .gd-editorial__title em,.gd-brands__title em,.gd-catalog__title em{font-style:italic;font-weight:600;color:var(--color-accent-dk)}
+  .gd-editorial__body{max-width:520px}
+  .gd-editorial__body p{font-size:15px;color:var(--color-muted);line-height:1.8}
+  .gd-editorial__body p+p{margin-top:14px}
+  .gd-editorial__body strong{color:var(--color-text);font-weight:700}
+  .gd-editorial__body a,.gd-brands__more a{color:var(--color-text);border-bottom:1px solid var(--color-accent-dk)}
+  .gd-editorial__btn{align-self:flex-start;margin-top:32px}
+  .gd-editorial__img{position:relative;overflow:hidden;background:#e9e6e0;min-height:420px}
+  .gd-editorial__img--dark{background:#0e0e0e}
+  .gd-editorial__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .gd-brands{padding:clamp(72px,9vw,120px) 0;background:#fff;border-top:1px solid var(--color-border)}
+  .gd-brands__header{text-align:center;margin-bottom:56px}
+  .gd-brands__title,.gd-catalog__title{font-family:var(--font-display);font-size:clamp(30px,3.6vw,46px);font-weight:400;color:var(--color-text);line-height:1.1}
+  .gd-brands__grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px}
+  .gd-brand{display:flex;flex-direction:column;color:inherit}
+  .gd-brand__img{aspect-ratio:4/5;overflow:hidden;background:#f0ede8;margin-bottom:20px}
+  .gd-brand__img img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.25,.46,.45,.94)}
+  .gd-brand:hover .gd-brand__img img{transform:scale(1.04)}
+  .gd-brand__name{font-family:var(--font-display);font-size:24px;font-weight:400;color:var(--color-text);line-height:1.15;margin-bottom:8px}
+  .gd-brand__desc{font-size:13.5px;color:var(--color-muted);line-height:1.7;margin-bottom:14px}
+  .gd-brand__link{margin-top:auto;font-size:.5625rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--color-text)}
+  .gd-brand__link::after{content:'\00a0→'}
+  .gd-brand:hover .gd-brand__link{color:var(--color-accent-dk)}
+  .gd-brands__more{max-width:640px;margin:56px auto 0;text-align:center;font-size:14px;color:var(--color-muted);line-height:1.8}
+  .gd-catalog{padding:clamp(72px,9vw,112px) 0;background:#fff;border-top:1px solid var(--color-border);text-align:center}
+  .gd-catalog__title{margin-bottom:20px}
+  .gd-catalog__desc{max-width:560px;margin:0 auto 36px;font-size:15px;color:var(--color-muted);line-height:1.8}
+  @media(max-width:1100px){.gd-brands__grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(max-width:860px){.gd-editorial{grid-template-columns:1fr;min-height:0}.gd-editorial__img{order:-1;min-height:0;aspect-ratio:4/3}.gd-editorial--reverse .gd-editorial__content{order:0}}
+  @media(max-width:700px){.gd-brands__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}.gd-brand:last-child{grid-column:1/-1}.gd-brand:last-child .gd-brand__img{aspect-ratio:16/10}.gd-brand__name{font-size:21px}.gd-brand__desc{font-size:13px}}
+  @media(max-width:600px){.gd-hero{margin-top:60px;height:80svh;min-height:540px;max-height:none}.gd-hero__crumbs{display:none}.gd-hero__eyebrow{letter-spacing:.2em;line-height:1.8}.gd-brand__link{letter-spacing:.14em}}
+  </style>
 </head>
 
 <body class="interior-page">
@@ -603,118 +655,134 @@
   <!-- MAIN -->
   <main id="main-content">
 
-    <!-- Cabecera de página -->
-    <div class="page-hero page-hero--dark">
-      <div class="container">
-        <nav class="breadcrumb" aria-label="Ruta de navegación">
+    <!-- Cabecera de página con foto de la tienda -->
+    <section class="gd-hero" aria-label="Gafas de diseño y de autor en Lugo">
+      <img class="gd-hero__img" src="assets/img/nosotros/tienda.webp"
+           alt="Interior de Panisse Óptica en Lugo con monturas de diseño y de autor"
+           width="1200" height="800" fetchpriority="high" />
+      <div class="gd-hero__overlay" aria-hidden="true"></div>
+      <div class="gd-hero__content">
+        <nav class="breadcrumb gd-hero__crumbs" aria-label="Ruta de navegación">
           <a href="/" class="breadcrumb__link">Inicio</a>
           <span class="breadcrumb__sep" aria-hidden="true">›</span>
           <span class="breadcrumb__current" aria-current="page">Gafas de diseño y de autor en Lugo</span>
         </nav>
-        <h1 class="page-hero__title">Gafas de diseño y de autor<br><em>en Lugo</em></h1>
-        <p class="page-hero__desc">ic! berlin, Einstoffen, GLARE, Antica Occhialeria y Colección Panisse · Rúa do Teatro, Bajo 2</p>
+        <span class="gd-hero__eyebrow">ic! berlin · Einstoffen · GLARE · Antica Occhialeria · Colección Panisse</span>
+        <h1 class="gd-hero__title">Gafas de diseño<br><em>y de autor en Lugo</em></h1>
+        <p class="gd-hero__subtitle">Monturas de estudios y talleres independientes, en el centro histórico de Lugo. Rúa do Teatro, Bajo 2.</p>
+        <div class="gd-hero__actions">
+          <a href="#marcas" class="btn btn--primary">Ver las marcas</a>
+          <a href="https://citas.panisse.es/panisse/estudio-visual" class="btn btn--ghost">Pedir cita</a>
+        </div>
       </div>
-    </div>
+    </section>
 
     <!-- Respuesta directa -->
-    <section class="servicio-section">
-      <div class="servicio-section__inner container">
-        <div class="servicio-section__img-col">
-          <div class="servicio-section__img-wrap">
-            <img src="assets/img/nosotros/tienda.webp"
-                 alt="Interior de Panisse Óptica en Lugo con monturas de diseño y de autor"
-                 loading="lazy" />
-          </div>
-        </div>
-        <div class="servicio-section__content">
+    <section class="gd-editorial" aria-labelledby="gd-intro-title">
+      <div class="gd-editorial__content">
+        <span class="gd-editorial__eyebrow">Óptica de autor</span>
+        <h2 class="gd-editorial__title" id="gd-intro-title">Marcas independientes,<br><em>elegidas una a una</em></h2>
+        <div class="gd-editorial__body">
           <p><strong>En Panisse Óptica, en el centro histórico de Lugo (Rúa do Teatro, Bajo 2), encontrarás gafas de diseño y de autor de marcas independientes:</strong> ic! berlin, Einstoffen y GLARE en exclusiva en Lugo, Antica Occhialeria (somos el único distribuidor en Galicia) y nuestra colección propia. Más de 400 modelos en tienda. Te asesora un óptico-optometrista colegiado.</p>
           <p>Las llamamos de autor porque detrás de cada marca hay un estudio o un taller con una idea propia de la montura: materiales, bisagras, formas y colores que se salen de lo habitual. Somos distribuidor oficial de todas las marcas que vendemos.</p>
           <p>Todas estas monturas se pueden graduar, también en progresivo, y también como gafas de sol. Somos <a href="lentes-zeiss-lugo.html">Centro ZEISS Vision Expert</a> y trabajamos además con lentes Tokai, Varilux y otras marcas.</p>
-          <a href="https://citas.panisse.es/panisse/estudio-visual" class="btn btn--secondary" style="align-self:flex-start">Pedir cita</a>
         </div>
+      </div>
+      <div class="gd-editorial__img">
+        <img src="assets/img/brands/antica-hero.jpg"
+             alt="Montura de acetato de Antica Occhialeria en el taller, con herramientas de ajuste"
+             width="940" height="788" loading="lazy" />
       </div>
     </section>
 
     <!-- Marcas -->
-    <section class="servicio-section servicio-section--alt">
+    <section class="gd-brands" id="marcas" aria-labelledby="gd-brands-title">
       <div class="container">
-        <header class="section-header">
-          <p class="section-header__label">Nuestras marcas de autor</p>
-          <h2 class="section-header__title">Marcas de diseño<br><em>que tenemos en Lugo</em></h2>
+        <header class="gd-brands__header">
+          <span class="gd-brands__eyebrow">Nuestras marcas de autor</span>
+          <h2 class="gd-brands__title" id="gd-brands-title">Marcas de diseño<br><em>que tenemos en Lugo</em></h2>
         </header>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin:2rem 0">
-          <div class="servicio-extra-card">
-            <div class="servicio-extra-card__num">01</div>
-            <h3 class="servicio-extra-card__title"><a href="ic-berlin-lugo.html">ic! berlin</a></h3>
-            <p>Monturas sin tornillos ni bisagras, fabricadas en Berlín en acero quirúrgico. En exclusiva en Lugo.</p>
-            <p><a href="ic-berlin-lugo.html" style="text-decoration:underline">Ver ic! berlin en Lugo →</a></p>
-          </div>
-          <div class="servicio-extra-card">
-            <div class="servicio-extra-card__num">02</div>
-            <h3 class="servicio-extra-card__title"><a href="einstoffen-lugo.html">Einstoffen</a></h3>
-            <p>Diseño suizo en acetato y metal, fabricado en Alemania y Japón. En exclusiva en Lugo.</p>
-            <p><a href="einstoffen-lugo.html" style="text-decoration:underline">Ver Einstoffen en Lugo →</a></p>
-          </div>
-          <div class="servicio-extra-card">
-            <div class="servicio-extra-card__num">03</div>
-            <h3 class="servicio-extra-card__title"><a href="glare-lugo.html">GLARE</a></h3>
-            <p>Gafas artesanales italianas en acetato Mazzucchelli, con formas originales y colores únicos. En exclusiva en Lugo.</p>
-            <p><a href="glare-lugo.html" style="text-decoration:underline">Ver GLARE en Lugo →</a></p>
-          </div>
-          <div class="servicio-extra-card">
-            <div class="servicio-extra-card__num">04</div>
-            <h3 class="servicio-extra-card__title"><a href="antica-occhialeria-lugo.html">Antica Occhialeria</a></h3>
-            <p>Acetato artesanal italiano hecho a mano en Florencia. Somos el único distribuidor en Galicia.</p>
-            <p><a href="antica-occhialeria-lugo.html" style="text-decoration:underline">Ver Antica Occhialeria →</a></p>
-          </div>
-          <div class="servicio-extra-card">
-            <div class="servicio-extra-card__num">05</div>
-            <h3 class="servicio-extra-card__title"><a href="panisse-lugo.html">Colección Panisse</a></h3>
-            <p>Nuestra marca propia: monturas de diseño con nombres de lugares mediterráneos. Solo en nuestra tienda.</p>
-            <p><a href="panisse-lugo.html" style="text-decoration:underline">Ver la Colección Panisse →</a></p>
-          </div>
+        <div class="gd-brands__grid">
+          <a class="gd-brand" href="ic-berlin-lugo.html">
+            <div class="gd-brand__img"><img src="assets/img/brands/ic-berlin-editorial.webp" alt="Gafas ic! berlin de acero, sin tornillos" width="836" height="974" loading="lazy" /></div>
+            <h3 class="gd-brand__name">ic! berlin</h3>
+            <p class="gd-brand__desc">Monturas sin tornillos ni bisagras, fabricadas en Berlín en acero quirúrgico. En exclusiva en Lugo.</p>
+            <span class="gd-brand__link">Ver ic! berlin en Lugo</span>
+          </a>
+          <a class="gd-brand" href="einstoffen-lugo.html">
+            <div class="gd-brand__img"><img src="assets/img/brands/einstoffen-editorial.jpg" alt="Gafas de sol Einstoffen de acetato y metal" width="1600" height="1600" loading="lazy" /></div>
+            <h3 class="gd-brand__name">Einstoffen</h3>
+            <p class="gd-brand__desc">Diseño suizo en acetato y metal, fabricado en Alemania y Japón. En exclusiva en Lugo.</p>
+            <span class="gd-brand__link">Ver Einstoffen en Lugo</span>
+          </a>
+          <a class="gd-brand" href="glare-lugo.html">
+            <div class="gd-brand__img"><img src="assets/img/brands/glare-editorial.jpg" alt="Montura GLARE de acetato azul hecha a mano en Italia" width="1200" height="1499" loading="lazy" /></div>
+            <h3 class="gd-brand__name">GLARE</h3>
+            <p class="gd-brand__desc">Gafas artesanales italianas en acetato Mazzucchelli, con formas originales y colores únicos. En exclusiva en Lugo.</p>
+            <span class="gd-brand__link">Ver GLARE en Lugo</span>
+          </a>
+          <a class="gd-brand" href="antica-occhialeria-lugo.html">
+            <div class="gd-brand__img"><img src="assets/img/brands/antica-heritage.webp" alt="Taller de óptica histórico, origen artesanal de Antica Occhialeria" width="1500" height="1500" loading="lazy" /></div>
+            <h3 class="gd-brand__name">Antica Occhialeria</h3>
+            <p class="gd-brand__desc">Acetato artesanal italiano hecho a mano en Florencia. Somos el único distribuidor en Galicia.</p>
+            <span class="gd-brand__link">Ver Antica Occhialeria</span>
+          </a>
+          <a class="gd-brand" href="panisse-lugo.html">
+            <div class="gd-brand__img"><img src="assets/img/brands/panisse-boutique-editorial.webp" alt="Gafas de sol de la Colección Panisse sobre un busto clásico" width="1400" height="1295" loading="lazy" /></div>
+            <h3 class="gd-brand__name">Colección Panisse</h3>
+            <p class="gd-brand__desc">Nuestra marca propia: monturas de diseño con nombres de lugares mediterráneos. Solo en nuestra tienda.</p>
+            <span class="gd-brand__link">Ver la Colección Panisse</span>
+          </a>
         </div>
-        <p style="max-width:760px;margin:0 auto;text-align:center">En la tienda tenemos también otras marcas, como Ray-Ban, Emporio Armani, Michael Kors o Swarovski. <a href="marcas.html" style="text-decoration:underline">Ver todas las marcas</a>.</p>
+        <p class="gd-brands__more">En la tienda tenemos también otras marcas, como Ray-Ban, Emporio Armani, Michael Kors o Swarovski. <a href="marcas.html">Ver todas las marcas</a></p>
       </div>
     </section>
 
     <!-- Cómo elegir -->
-    <section class="servicio-section">
-      <div class="servicio-section__inner container">
-        <div class="servicio-section__content" style="max-width:760px;margin:0 auto;">
-          <span class="servicio-section__num">Cómo elegir</span>
-          <h2 class="servicio-section__title">Cómo elegir una montura<br><em>de diseño según tu rostro</em></h2>
+    <section class="gd-editorial gd-editorial--reverse" aria-labelledby="gd-elegir-title">
+      <div class="gd-editorial__content">
+        <span class="gd-editorial__eyebrow">Cómo elegir</span>
+        <h2 class="gd-editorial__title" id="gd-elegir-title">Cómo elegir una montura<br><em>de diseño según tu rostro</em></h2>
+        <div class="gd-editorial__body">
           <p><strong>Proporción.</strong> La montura acompaña la forma y el tamaño de tu cara: el ancho de la gafa debería parecerse al de tu cara, y la línea superior de la montura quedar cerca de las cejas.</p>
           <p><strong>Material.</strong> El acetato da color y presencia (GLARE y Antica Occhialeria lo trabajan a mano); el acero y el metal dan ligereza y líneas finas (ic! berlin). Einstoffen combina los dos.</p>
           <p><strong>Graduación.</strong> Si tu graduación es alta o llevas progresivos, el tamaño y la altura del aro importan. Lo miramos contigo antes de decidir.</p>
           <p><strong>Estilo.</strong> Damla Can Asan, cofundadora y asesora de imagen, te ayuda a probar formas y colores en la tienda. Si no puedes venir, tienes la <a href="asesoria-montura-online.html">asesoría de montura online</a> por videollamada. Y si quieres leer más antes, mira nuestra <a href="blog/guia-gafas-diseno-lugo.html">guía de gafas de diseño</a> y <a href="blog/gafas-autor-vs-fabricacion-serie.html">gafas de autor frente a fabricación en serie</a>.</p>
         </div>
       </div>
+      <div class="gd-editorial__img">
+        <img src="assets/img/servicios/asesoria.webp"
+             alt="Cliente probándose unas gafas redondas frente al espejo"
+             width="1200" height="960" loading="lazy" />
+      </div>
     </section>
 
     <!-- Graduar monturas de diseño -->
-    <section class="servicio-section servicio-section--alt">
-      <div class="servicio-section__inner container">
-        <div class="servicio-section__content" style="max-width:760px;margin:0 auto;">
-          <span class="servicio-section__num">Graduadas</span>
-          <h2 class="servicio-section__title">Graduar monturas de diseño,<br><em>también en progresivo</em></h2>
+    <section class="gd-editorial" aria-labelledby="gd-graduar-title">
+      <div class="gd-editorial__content">
+        <span class="gd-editorial__eyebrow">Graduadas</span>
+        <h2 class="gd-editorial__title" id="gd-graduar-title">Graduar monturas de diseño,<br><em>también en progresivo</em></h2>
+        <div class="gd-editorial__body">
           <p>Las monturas de diseño se gradúan igual que cualquier otra: con lentes monofocales o <a href="lentes-progresivas-lugo.html">progresivas</a>, de ZEISS, Tokai, Varilux u otras marcas. Somos <a href="lentes-zeiss-lugo.html">Centro ZEISS Vision Expert</a>.</p>
           <p>Antes de montar, Félix Salvador Pérez, óptico-optometrista colegiado, comprueba que la montura elegida encaja con tu graduación: el tamaño del aro, la curvatura y la altura a la que quedan tus ojos cuentan, sobre todo en progresivos. Si una montura no es la mejor opción para tu graduación, te lo decimos y buscamos otra que te guste igual.</p>
           <p>También graduamos <a href="gafas-de-sol-lugo.html">gafas de sol de diseño</a>, incluso en progresivo. Si necesitas saber tu graduación, hacemos una <a href="revision-visual-lugo.html">revisión visual completa</a>; si ya la tienes de otra óptica u oftalmólogo, puedes traerla.</p>
-          <a href="https://citas.panisse.es/panisse/estudio-visual" class="btn btn--secondary" style="align-self:flex-start">Pedir cita</a>
         </div>
+        <a href="https://citas.panisse.es/panisse/estudio-visual" class="btn btn--secondary gd-editorial__btn">Pedir cita</a>
+      </div>
+      <div class="gd-editorial__img gd-editorial__img--dark">
+        <img src="assets/img/servicios/progresivas-zeiss.jpg"
+             alt="Lente progresiva ZEISS diseñada a medida"
+             width="1600" height="1600" loading="lazy" />
       </div>
     </section>
 
     <!-- Catálogo -->
-    <section class="servicio-section">
-      <div class="servicio-section__inner container">
-        <div class="servicio-section__content" style="max-width:760px;margin:0 auto;">
-          <span class="servicio-section__num">Catálogo</span>
-          <h2 class="servicio-section__title">Reserva online,<br><em>recoge en Lugo</em></h2>
-          <p>En el catálogo online tienes una selección de nuestras monturas de diseño, cada una con su ficha. Puedes reservarla en la web y recogerla en la tienda de Rúa do Teatro: las gafas del catálogo no se envían. En la tienda hay más de 400 modelos.</p>
-          <a href="catalogo.html" class="btn btn--secondary" style="align-self:flex-start">Ver el catálogo</a>
-        </div>
+    <section class="gd-catalog" aria-labelledby="gd-catalog-title">
+      <div class="container">
+        <span class="gd-brands__eyebrow">Catálogo</span>
+        <h2 class="gd-catalog__title" id="gd-catalog-title">Reserva online,<br><em>recoge en Lugo</em></h2>
+        <p class="gd-catalog__desc">En el catálogo online tienes una selección de nuestras monturas de diseño, cada una con su ficha. Puedes reservarla en la web y recogerla en la tienda de Rúa do Teatro: las gafas del catálogo no se envían. En la tienda hay más de 400 modelos.</p>
+        <a href="catalogo.html" class="btn btn--secondary">Ver el catálogo</a>
       </div>
     </section>
 
