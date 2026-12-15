@@ -1101,6 +1101,8 @@ a {
   padding: 12px 20px;
   display: flex;
   justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px 28px;
 }
 
 .dropdown__all {

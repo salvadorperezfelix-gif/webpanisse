@@ -1,6 +1,6 @@
 # Panisse Óptica
 
-> Óptica en Lugo (Galicia, España), en Rúa do Teatro, Bajo 2, 27001 Lugo. Revisión visual completa con tecnología ZEISS, toma de tensión ocular, gafas graduadas y de sol, lentes progresivas y control de miopía. En exclusiva en Lugo: ic! berlin, Einstoffen y GLARE. Único distribuidor en Galicia de Antica Occhialeria. Cita previa en https://citas.panisse.es/panisse/estudio-visual
+> Óptica en Lugo (Galicia, España), en Rúa do Teatro, Bajo 2, 27001 Lugo. Centro ZEISS Vision Expert. Revisión visual completa con tecnología ZEISS, toma de tensión ocular, gafas graduadas y de sol, gafas de diseño y de autor, lentes progresivas, control de miopía y lentes de contacto. En exclusiva en Lugo: ic! berlin, Einstoffen y GLARE. Único distribuidor en Galicia de Antica Occhialeria. Cita previa en https://citas.panisse.es/panisse/estudio-visual
 
 ## Datos básicos
 
@@ -23,9 +23,10 @@
 
 ## Servicios
 
-- [Revisión visual completa](https://panisse.es/revision-visual-lugo.html): con tecnología ZEISS. Incluye fondo de ojo con oftalmoscopio y lámpara de hendidura, y toma de tensión ocular (tonometría). Si se detectan señales de alerta, se deriva al oftalmólogo: la óptica no diagnostica.
+- [Revisión visual completa](https://panisse.es/revision-visual-lugo.html): con tecnología ZEISS. Incluye fondo de ojo con oftalmoscopio y lámpara de hendidura, y toma de tensión ocular (tonometría). Incluye el diagnóstico optométrico (graduación, visión binocular, miopía). Las enfermedades del ojo no se diagnostican en la óptica: si se detectan señales de alerta, se deriva al oftalmólogo.
 - [Lentes progresivas](https://panisse.es/lentes-progresivas-lugo.html): gafas progresivas con lentes ZEISS, Tokai, Varilux y otras.
 - [Gafas graduadas](https://panisse.es/gafas-graduadas-lugo.html)
+- [Gafas de diseño y de autor](https://panisse.es/gafas-de-diseno-lugo.html): ic! berlin, Einstoffen y GLARE en exclusiva en Lugo, Antica Occhialeria (único distribuidor en Galicia) y Colección Panisse. Se gradúan, también en progresivo.
 - [Gafas de sol](https://panisse.es/gafas-de-sol-lugo.html): también graduadas, incluso en progresivo.
 - [Control de miopía](https://panisse.es/servicios.html#miopia): con lentes MiyoSmart.
 - [Lentes de contacto](https://panisse.es/lentes-de-contacto-lugo.html)
@@ -41,7 +42,8 @@
 - En exclusiva en Lugo: [ic! berlin](https://panisse.es/ic-berlin-lugo.html), [Einstoffen](https://panisse.es/einstoffen-lugo.html) y [GLARE](https://panisse.es/glare-lugo.html). ic! berlin y GLARE no publican precio: se consulta en la tienda.
 - Único distribuidor en Galicia: [Antica Occhialeria](https://panisse.es/antica-occhialeria-lugo.html).
 - Marca propia: [Colección Panisse](https://panisse.es/panisse-lugo.html).
-- Lentes: ZEISS, Tokai, Varilux y otras marcas ([lentes ZEISS](https://panisse.es/lentes-zeiss-lugo.html)).
+- Centro ZEISS Vision Expert ([lentes ZEISS](https://panisse.es/lentes-zeiss-lugo.html)).
+- Lentes: ZEISS, Tokai, Varilux y otras marcas.
 - [Todas las marcas](https://panisse.es/marcas.html)
 - [Catálogo](https://panisse.es/catalogo.html): 156 monturas graduadas y de sol con ficha propia (cada gafa en https://panisse.es/gafas-<id>.html). Es una selección: en la tienda hay más de 400 modelos.
 - Las gafas del catálogo no se envían: se reservan online y se recogen en la tienda de Lugo.

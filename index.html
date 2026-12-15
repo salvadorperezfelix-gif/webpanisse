@@ -258,6 +258,16 @@
       "gl",
       "en"
     ],
+    "hasCredential": {
+      "@type": "EducationalOccupationalCredential",
+      "credentialCategory": "certification",
+      "name": "Centro ZEISS Vision Expert",
+      "recognizedBy": {
+        "@type": "Organization",
+        "name": "ZEISS",
+        "url": "https://www.zeiss.com/"
+      }
+    },
     "brand": [
       {
         "@type": "Brand",
@@ -305,7 +315,7 @@
           "@type": "Service",
           "name": "Revisión visual completa",
           "url": "https://panisse.es/revision-visual-lugo.html",
-          "description": "Revisión visual con óptico-optometrista y tecnología ZEISS. Incluye fondo de ojo con oftalmoscopio y lámpara de hendidura. Si detecta señales de alerta, deriva al oftalmólogo: no diagnostica.",
+          "description": "Revisión visual con óptico-optometrista y tecnología ZEISS. Incluye fondo de ojo con oftalmoscopio y lámpara de hendidura. Incluye el diagnóstico optométrico (graduación, visión binocular, miopía). Las enfermedades del ojo no se diagnostican en la óptica: si hay señales de alerta, se deriva al oftalmólogo.",
           "provider": {
             "@id": "https://panisse.es/#business"
           }
@@ -546,6 +556,8 @@
       if (countEl && total) countEl.textContent = total + ' reseñas en Google';
       var heroCount = document.getElementById('hero-review-count');
       if (heroCount && total) heroCount.textContent = total + ' reseñas';
+      var introCount = document.getElementById('intro-review-count');
+      if (introCount && total) introCount.textContent = total + ' reseñas';
 
       if (!reviews.length) { renderStaticReviews(); return; }
 
@@ -749,6 +761,36 @@
       max-width: 640px;
       margin: 0 auto;
       line-height: 1.75;
+    }
+    .home-intro__bloques {
+      max-width: 760px;
+      margin: 40px auto 0;
+      text-align: left;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px 48px;
+    }
+    .home-intro__h2 {
+      font-family: 'Lato', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: #636360;
+      margin-bottom: 10px;
+    }
+    .home-intro__bloque p,
+    .home-intro__bloque li {
+      font-size: 15px;
+      color: #555555;
+      line-height: 1.7;
+    }
+    .home-intro__bloque ul { padding-left: 1.1em; list-style: disc; }
+    .home-intro__bloque li + li { margin-top: 6px; }
+    .home-intro__bloque a { text-decoration: underline; text-underline-offset: 3px; }
+    .home-intro__cta { margin-top: 36px; }
+    @media (max-width: 700px) {
+      .home-intro__bloques { grid-template-columns: 1fr; gap: 28px; }
     }
 
     /* ── Servicios en Lugo ── */
@@ -1120,7 +1162,7 @@
                 <a href="ic-berlin-lugo.html" class="dropdown__link" role="menuitem">ic! berlin</a>
               </div>
               <div class="dropdown__footer-bar">
-                <a href="catalogo.html" class="dropdown__all">Ver todas las marcas →</a>
+                <a href="gafas-de-diseno-lugo.html" class="dropdown__all">Gafas de diseño en Lugo →</a><a href="catalogo.html" class="dropdown__all">Ver todas las marcas →</a>
               </div>
             </div>
           </li>
@@ -1236,6 +1278,7 @@
             <li><a href="marcas.html#mr-boho" class="mobile-sublink">Mr. Boho</a></li>
             <li><a href="einstoffen-lugo.html" class="mobile-sublink">Einstoffen</a></li>
             <li><a href="ic-berlin-lugo.html" class="mobile-sublink">ic! berlin</a></li>
+            <li><a href="gafas-de-diseno-lugo.html" class="mobile-sublink">Gafas de diseño en Lugo</a></li>
             <li><a href="catalogo.html" class="mobile-sublink mobile-sublink--all">Ver todas las marcas →</a></li>
           </ul>
         </li>
@@ -1386,7 +1429,37 @@
     <section class="home-intro">
       <div class="container">
         <h1 class="home-intro__h1">Óptica en Lugo</h1>
-        <p class="home-intro__desc">Panisse Óptica es una óptica boutique independiente en el centro histórico de Lugo, dentro de la Muralla. Centro ZEISS Vision Expert, con revisión visual por óptico-optometrista, gafas progresivas personalizadas y lentes de contacto. En exclusiva en Lugo: ic! berlin, Einstoffen y GLARE; únicos en Galicia con Antica Occhialeria; y nuestra colección propia Panisse. Si vienes en coche, tienes cerca los parkings de Anxel Fole y Santo Domingo: <a href="contacto.html#como-llegar" style="text-decoration:underline;text-underline-offset:3px">cómo llegar y dónde aparcar</a>.</p>
+        <p class="home-intro__desc">Panisse Óptica es una óptica independiente en el centro histórico de Lugo, dentro de la Muralla, abierta en febrero de 2026. Centro ZEISS Vision Expert, con revisión visual completa, gafas graduadas y progresivas, y gafas de diseño y de autor en exclusiva en Lugo.</p>
+        <div class="home-intro__bloques">
+          <div class="home-intro__bloque">
+            <h2 class="home-intro__h2">Quiénes somos</h2>
+            <p>La dirige Félix Salvador Pérez, Graduado en Óptica y Optometría (colegiado nº 27374) y Graduado en Farmacia (colegiado nº 1422), junto a Damla Can Asan, cofundadora y asesora de imagen. Detrás hay tres generaciones de ópticos y una etapa anterior en Castroverde. <a href="nosotros.html">Conoce al equipo</a>.</p>
+          </div>
+          <div class="home-intro__bloque">
+            <h2 class="home-intro__h2">Dónde estamos</h2>
+            <p>Rúa do Teatro, Bajo 2, 27001 Lugo. De lunes a viernes, de 10:00 a 13:30 y de 16:30 a 20:30; sábados, de 10:30 a 13:30. Teléfono <a href="tel:+34982301193">982 30 11 93</a>. Si vienes en coche, tienes cerca los parkings de Anxel Fole y Santo Domingo: <a href="contacto.html#como-llegar">cómo llegar y dónde aparcar</a>.</p>
+          </div>
+          <div class="home-intro__bloque">
+            <h2 class="home-intro__h2">Qué hacemos</h2>
+            <ul>
+              <li><a href="revision-visual-lugo.html">Revisión visual completa</a> con tecnología ZEISS: incluye fondo de ojo con oftalmoscopio y lámpara de hendidura, y toma de tensión ocular. Si vemos señales de alerta, te derivamos al oftalmólogo.</li>
+              <li><a href="gafas-graduadas-lugo.html">Gafas graduadas</a> y <a href="lentes-progresivas-lugo.html">progresivas</a>, con lentes ZEISS, Tokai, Varilux y otras.</li>
+              <li><a href="gafas-de-sol-lugo.html">Gafas de sol graduadas</a>, también en progresivo.</li>
+              <li>Control de miopía (MiyoSmart).</li>
+              <li><a href="lentes-de-contacto-lugo.html">Lentes de contacto</a>.</li>
+            </ul>
+          </div>
+          <div class="home-intro__bloque">
+            <h2 class="home-intro__h2">Por qué elegirnos</h2>
+            <ul>
+              <li>Somos <a href="lentes-zeiss-lugo.html">Centro ZEISS Vision Expert</a>.</li>
+              <li><a href="gafas-de-diseno-lugo.html">Gafas de diseño y de autor</a>: ic! berlin, Einstoffen y GLARE en exclusiva en Lugo; somos el único distribuidor de Antica Occhialeria en Galicia, y tenemos nuestra propia Colección Panisse.</li>
+              <li>Más de 400 modelos en la tienda, y somos distribuidor oficial de todas las marcas que vendemos.</li>
+              <li>5,0 en Google con <span id="intro-review-count">59 reseñas</span>.</li>
+            </ul>
+          </div>
+        </div>
+        <a href="https://citas.panisse.es/panisse/estudio-visual" class="btn btn--secondary home-intro__cta">Pedir cita</a>
       </div>
     </section>
 
@@ -1561,6 +1634,8 @@
           <li><a href="optometria-infantil-lugo.html">Optometría Infantil en Lugo <span aria-hidden="true">→</span></a></li>
           <li><a href="gafas-de-sol-lugo.html">Gafas de Sol en Lugo <span aria-hidden="true">→</span></a></li>
           <li><a href="vista-cansada-lugo.html">Vista Cansada en Lugo <span aria-hidden="true">→</span></a></li>
+          <li><a href="gafas-de-diseno-lugo.html">Gafas de Diseño y de Autor en Lugo <span aria-hidden="true">→</span></a></li>
+          <li><a href="asesoria-montura-online.html">Asesoría de Montura Online <span aria-hidden="true">→</span></a></li>
         </ul>
       </div>
     </section>
@@ -1744,6 +1819,7 @@
           <li><a href="revision-visual-lugo.html" class="footer__link">Revisión Visual</a></li>
           <li><a href="lentes-progresivas-lugo.html" class="footer__link">Lentes Progresivas</a></li>
           <li><a href="gafas-graduadas-lugo.html" class="footer__link">Gafas Graduadas</a></li>
+          <li><a href="gafas-de-diseno-lugo.html" class="footer__link">Gafas de Diseño</a></li>
           <li><a href="lentes-de-contacto-lugo.html" class="footer__link">Lentes de Contacto</a></li>
           <li><a href="vista-cansada-lugo.html" class="footer__link">Vista Cansada</a></li>
           <li><a href="baja-vision-lugo.html" class="footer__link">Baja Visión</a></li>
