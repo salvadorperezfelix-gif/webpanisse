@@ -6,6 +6,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { addImageDims } from './medidas-imagenes.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, '_site');
@@ -356,6 +357,16 @@ let cierresSchema = 0;
   }
 }
 
+// ── 3c. width/height reales en los <img> que no los llevan (evita saltos al cargar) ──
+// SIN_MEDIDAS=1 lo desactiva (para comparar el antes y el después).
+let imgDims = 0;
+if (!process.env.SIN_MEDIDAS) {
+  for (const f of walk(OUT).filter(f => f.endsWith('.html'))) {
+    const r = addImageDims(read(f), f, OUT);
+    if (r.added) { write(f, r.html); imgDims += r.added; }
+  }
+}
+
 // ── 4. Versionado de assets por hash de contenido ──
 const hashOf = f => crypto.createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0, 10);
 const jsonHash = hashOf(path.join(OUT, 'data/products.json'));
@@ -432,4 +443,4 @@ ${[...pageBlocks, ...productBlocks].join('\n')}
 </urlset>
 `);
 
-console.log(`OK: ${htmlFiles.length} HTML (${products.length} fichas) · sitemap ${pages.length} URLs · imágenes ${pageBlocks.length + productBlocks.length} bloques · assets versionados ${Object.keys(assetHash).length} · cierres en ${cierresSchema} bloques de horario`);
+console.log(`OK: ${htmlFiles.length} HTML (${products.length} fichas) · sitemap ${pages.length} URLs · imágenes ${pageBlocks.length + productBlocks.length} bloques · assets versionados ${Object.keys(assetHash).length} · cierres en ${cierresSchema} bloques de horario · medidas en ${imgDims} imágenes`);

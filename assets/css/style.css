@@ -48,6 +48,7 @@ body {
 img {
   display: block;
   max-width: 100%;
+  height: auto; /* con width/height en el HTML: guarda la proporción y evita saltos al cargar */
 }
 
 a {
