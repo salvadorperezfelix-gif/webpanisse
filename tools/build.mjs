@@ -287,7 +287,7 @@ for (const p of products) {
 const productFiles = new Set(products.map(p => productUrl(p.id)));
 { // llms.txt: número de monturas siempre al día
   const f = path.join(OUT, "llms.txt");
-  write(f, read(f).replace(/d+ monturas graduadas y de sol/, `${products.length} monturas graduadas y de sol`));
+  write(f, read(f).replace(/\d+ monturas graduadas y de sol/, `${products.length} monturas graduadas y de sol`));
 }
 
 // ── 2. Páginas de producto ──

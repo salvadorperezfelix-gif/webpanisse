@@ -1,57 +1,62 @@
 # Panisse Óptica
 
-> Óptica boutique independiente en el centro histórico de Lugo (Galicia, España), en Rúa do Teatro, Bajo 2, 27001 Lugo. Centro ZEISS Vision Expert. Titular: Félix Salvador Pérez, óptico-optometrista colegiado nº 27374 y farmacéutico colegiado nº 1422. Gafas graduadas y de sol de autor, lentes progresivas, lentes de contacto y revisión visual con cita previa.
+> Óptica en Lugo (Galicia, España), en Rúa do Teatro, Bajo 2, 27001 Lugo. Revisión visual completa con tecnología ZEISS, toma de tensión ocular, gafas graduadas y de sol, lentes progresivas y control de miopía. En exclusiva en Lugo: ic! berlin, Einstoffen y GLARE. Único distribuidor en Galicia de Antica Occhialeria. Cita previa en https://citas.panisse.es/panisse/estudio-visual
 
-Datos básicos:
+## Datos básicos
 
-- Dirección: Rúa do Teatro, Bajo 2, 27001 Lugo (dentro de la Muralla romana)
-- Aparcamiento cercano: Parking Anxel Fole y Parking de Santo Domingo, a pocos minutos a pie
-- Coordenadas: 43.0121154, -7.5557607
-- Teléfono: +34 982 30 11 93 · WhatsApp: +34 614 296 965 · Email: info@panisse.es
-- Horario: lunes a viernes 10:00-13:30 y 16:30-20:30; sábados 10:30-13:30; domingos cerrado
-- Distribuidor oficial de todas las marcas que vende. En exclusiva en Lugo: ic! berlin, Einstoffen y GLARE. En exclusiva en Galicia: Antica Occhialeria. Marca propia: Panisse.
-- Las gafas del catálogo no se envían: se reservan online o por WhatsApp y se prueban y recogen en la tienda, con ajuste del óptico. Solo se envían a domicilio (toda España, envío incluido desde 150 €) las gafas compradas tras la asesoría de montura online por videollamada.
-- Tarjeta regalo digital: el código llega por email al instante, se canjea en tienda y no caduca.
-- Área de servicio: Lugo ciudad y provincia (Monforte de Lemos, Sarria, Vilalba, Viveiro, Chantada…), con cita previa.
-- Instagram: https://www.instagram.com/panisse_optica/
+- Nombre: Panisse Óptica
+- Dirección: Rúa do Teatro, Bajo 2, 27001 Lugo (España)
+- Teléfono: 982 30 11 93 (+34 982 301 193)
+- Email: info@panisse.es
+- Web: https://panisse.es
+- Pedir cita (enlace directo): https://citas.panisse.es/panisse/estudio-visual
+- Horario: lunes a viernes, de 10:00 a 13:30 y de 16:30 a 20:30; sábados, de 10:30 a 13:30; domingos, cerrado
+- Días cerrados: 24, 25 y 31 de diciembre de 2026, 1 de enero de 2027 y 6 de enero de 2027
+- La tienda de Lugo abrió en febrero de 2026. Detrás hay tres generaciones de ópticos y una etapa anterior en Castroverde (Lugo).
 - Ficha de Google: https://www.google.com/maps/place/?q=place_id:ChIJ6aHuLcjPMQ0R4QDgQ1YDaGI
-- Dejar una reseña en Google: https://search.google.com/local/writereview?placeid=ChIJ6aHuLcjPMQ0R4QDgQ1YDaGI
+- Instagram: https://www.instagram.com/panisse_optica/
+
+## Equipo
+
+- Félix Salvador Pérez: Graduado en Óptica y Optometría (colegiado nº 27374) y Graduado en Farmacia (colegiado nº 1422).
+- Damla Can Asan: cofundadora y asesora de imagen.
 
 ## Servicios
 
-- [Revisión visual en Lugo](https://panisse.es/revision-visual-lugo.html): examen visual con óptico-optometrista y reserva de cita online
-- [Lentes progresivas](https://panisse.es/lentes-progresivas-lugo.html): adaptación de progresivas con seguimiento
-- [Lentes ZEISS](https://panisse.es/lentes-zeiss-lugo.html): Centro ZEISS Vision Expert
-- [Gafas graduadas](https://panisse.es/gafas-graduadas-lugo.html): monofocales, progresivas y ocupacionales
-- [Lentes de contacto](https://panisse.es/lentes-de-contacto-lugo.html): adaptación y seguimiento
-- [Vista cansada en Lugo](https://panisse.es/vista-cansada-lugo.html): presbicia, síntomas y soluciones
-- [Baja visión en Lugo](https://panisse.es/baja-vision-lugo.html): ayudas ópticas y evaluación funcional
-- [Optometría infantil](https://panisse.es/optometria-infantil-lugo.html): revisión visual adaptada a la edad
-- [Gafas para boda](https://panisse.es/gafas-boda-lugo.html): montura, lentes y ajuste para novios y familias
-- [Asesoría de montura online](https://panisse.es/asesoria-montura-online.html): asesoría de gafas por videollamada con el óptico
+- [Revisión visual completa](https://panisse.es/revision-visual-lugo.html): con tecnología ZEISS. Incluye fondo de ojo con oftalmoscopio y lámpara de hendidura, y toma de tensión ocular (tonometría). Si se detectan señales de alerta, se deriva al oftalmólogo: la óptica no diagnostica.
+- [Lentes progresivas](https://panisse.es/lentes-progresivas-lugo.html): gafas progresivas con lentes ZEISS, Tokai, Varilux y otras.
+- [Gafas graduadas](https://panisse.es/gafas-graduadas-lugo.html)
+- [Gafas de sol](https://panisse.es/gafas-de-sol-lugo.html): también graduadas, incluso en progresivo.
+- [Control de miopía](https://panisse.es/servicios.html#miopia): con lentes MiyoSmart.
+- [Lentes de contacto](https://panisse.es/lentes-de-contacto-lugo.html)
+- [Baja visión](https://panisse.es/baja-vision-lugo.html)
+- [Asesoría de montura online](https://panisse.es/asesoria-montura-online.html): por videollamada, 50 €. Las gafas compradas tras la asesoría se envían a toda España, con envío incluido a partir de 150 €.
+- [Tarjeta regalo](https://panisse.es/tarjeta-regalo.html): el código llega por email al instante, se canjea en la tienda y no caduca.
+- Más páginas: [vista cansada](https://panisse.es/vista-cansada-lugo.html), [optometría infantil](https://panisse.es/optometria-infantil-lugo.html) y [gafas para boda](https://panisse.es/gafas-boda-lugo.html)
 - [Todos los servicios](https://panisse.es/servicios.html)
 
 ## Marcas y catálogo
 
-- [Marcas](https://panisse.es/marcas.html): Ray-Ban, Swarovski, Emporio Armani, Michael Kors, Polaroid, Mr. Boho y las exclusivas
-- [ic! berlin en Lugo](https://panisse.es/ic-berlin-lugo.html): gafas de Berlín sin tornillos, en exclusiva en Lugo
-- [Einstoffen en Lugo](https://panisse.es/einstoffen-lugo.html): diseño suizo, fabricadas en Alemania y Japón, en exclusiva en Lugo
-- [GLARE en Lugo](https://panisse.es/glare-lugo.html): gafas italianas hechas a mano en acetato Mazzucchelli, en exclusiva en Lugo
-- [Antica Occhialeria en Lugo](https://panisse.es/antica-occhialeria-lugo.html): acetato hecho a mano en Florencia, distribuidor exclusivo en Galicia
-- [Colección Panisse](https://panisse.es/panisse-lugo.html): monturas de la marca propia, solo en la tienda de Lugo
-- [Panisse, historia de la marca](https://panisse.es/panisse-marca.html)
-- [Catálogo](https://panisse.es/catalogo.html): 148 monturas graduadas y de sol con ficha propia (cada gafa en https://panisse.es/gafas-<id>.html); en tienda hay más de 400 modelos
+- Distribuidor oficial de todas las marcas que vende.
+- En exclusiva en Lugo: [ic! berlin](https://panisse.es/ic-berlin-lugo.html), [Einstoffen](https://panisse.es/einstoffen-lugo.html) y [GLARE](https://panisse.es/glare-lugo.html). ic! berlin y GLARE no publican precio: se consulta en la tienda.
+- Único distribuidor en Galicia: [Antica Occhialeria](https://panisse.es/antica-occhialeria-lugo.html).
+- Marca propia: [Colección Panisse](https://panisse.es/panisse-lugo.html).
+- Lentes: ZEISS, Tokai, Varilux y otras marcas ([lentes ZEISS](https://panisse.es/lentes-zeiss-lugo.html)).
+- [Todas las marcas](https://panisse.es/marcas.html)
+- [Catálogo](https://panisse.es/catalogo.html): 156 monturas graduadas y de sol con ficha propia (cada gafa en https://panisse.es/gafas-<id>.html). Es una selección: en la tienda hay más de 400 modelos.
+- Las gafas del catálogo no se envían: se reservan online y se recogen en la tienda de Lugo.
 
 ## Sobre nosotros y contacto
 
-- [Nosotros](https://panisse.es/nosotros.html): quiénes somos
-- [Contacto y cita](https://panisse.es/contacto.html): reserva, teléfono, WhatsApp y cómo llegar
-- [Tarjeta regalo](https://panisse.es/tarjeta-regalo.html)
+- [Nosotros](https://panisse.es/nosotros.html)
+- [Historia de la marca Panisse](https://panisse.es/panisse-marca.html)
+- [Contacto y cita](https://panisse.es/contacto.html)
+- [Dejar una reseña en Google](https://search.google.com/local/writereview?placeid=ChIJ6aHuLcjPMQ0R4QDgQ1YDaGI)
 
 ## Blog
 
-- [Lentillas: tipos y errores de uso](https://panisse.es/blog/lentillas-tipos-errores-lugo.html): diarias, mensuales, tóricas, progresivas, rígidas y de color; riesgos de dormir con ellas y del agua
-- [DMAE y baja visión](https://panisse.es/blog/dmae-degeneracion-macular-baja-vision.html): degeneración macular, síntomas y ayudas ópticas
+- [Lentillas: tipos y errores de uso](https://panisse.es/blog/lentillas-tipos-errores-lugo.html)
+- [DMAE y baja visión](https://panisse.es/blog/dmae-degeneracion-macular-baja-vision.html)
 - [Ojo seco](https://panisse.es/blog/ojo-seco-lugo.html)
 - [Lentes progresivas ZEISS](https://panisse.es/blog/lentes-progresivas-zeiss-lugo.html)
 - [Cada cuánto revisarse la vista](https://panisse.es/blog/frecuencia-revision-visual-lugo.html)

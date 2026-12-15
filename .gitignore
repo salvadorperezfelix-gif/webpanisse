@@ -49,3 +49,6 @@ Equipo de agentes/
 *.p12
 *clave*.txt
 backups/
+
+# Borradores de textos pendientes de aprobar (no se publican)
+borradores/
