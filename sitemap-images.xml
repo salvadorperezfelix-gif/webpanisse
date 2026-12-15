@@ -663,4 +663,14 @@
     </image:image>
   </url>
 
+  <!-- Tarian -->
+  <url>
+    <loc>https://panisse.es/tarian-lugo.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image>
+      <image:loc>https://panisse.es/assets/img/brands/tarian-tienda-lugo.webp</image:loc>
+      <image:title>Expositor de monturas en Panisse Óptica, Lugo: gafas Tarian diseñadas en París</image:title>
+    </image:image>
+  </url>
+
 </urlset>

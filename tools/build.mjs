@@ -101,7 +101,7 @@ function catalogOrder(products) {
 // Página de cada marca: landing propia o su sección en marcas.html
 const BRAND_PAGE = {
   'ic-berlin': 'ic-berlin-lugo.html', einstoffen: 'einstoffen-lugo.html', 'antica-occhialeria': 'antica-occhialeria-lugo.html',
-  glare: 'glare-lugo.html', panisse: 'panisse-lugo.html',
+  glare: 'glare-lugo.html', panisse: 'panisse-lugo.html', tarian: 'tarian-lugo.html',
 };
 const brandPage = slug => BRAND_PAGE[slug] || `marcas.html#${slug}`;
 
