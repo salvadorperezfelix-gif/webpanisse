@@ -403,6 +403,8 @@
   @media(max-width:700px){.gd-brands__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}.gd-brand:last-child:nth-child(odd){grid-column:1/-1}.gd-brand:last-child:nth-child(odd) .gd-brand__img{aspect-ratio:16/10}.gd-brand__name{font-size:21px}.gd-brand__desc{font-size:13px}}
   @media(max-width:600px){.gd-hero{margin-top:60px;height:80svh;min-height:540px;max-height:none}.gd-hero__crumbs{display:none}.gd-hero__eyebrow{letter-spacing:.2em;line-height:1.8}.gd-brand__link{letter-spacing:.14em}}
   </style>
+  <!-- Botón "Añadir a favoritos" de Google -->
+  <script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
 </head>
 
 <body class="interior-page">
@@ -956,6 +958,7 @@
     <div class="footer__bottom">
       <div class="container footer__bottom-inner">
         <p class="footer__copy">© <span id="footer-year"></span> Panisse Óptica · Todos los derechos reservados</p>
+        <div class="footer__fav"><div google-favorites-btn data-lang="es" data-theme="dark"></div></div>
       </div>
     </div>
   </footer>
