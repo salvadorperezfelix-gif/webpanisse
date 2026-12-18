@@ -5961,7 +5961,28 @@ img[loading="lazy"].is-loaded {
   gap: 14px 28px;
 }
 .blog-fav__text { flex: 1 1 280px; font-size: 0.875rem; line-height: 1.6; color: var(--color-muted); }
-.blog-fav > [google-favorites-btn] { min-height: 40px; }
+.fav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 18px 0 14px;
+  border: 1px solid #747775;
+  border-radius: 20px;
+  background: #fff;
+  color: #1f1f1f;
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition: background-color .2s, border-color .2s;
+}
+.fav-btn:hover { background: #f2f2f2; }
+.fav-btn:focus-visible { outline: 2px solid #8aafa9; outline-offset: 2px; }
+.fav-btn__g { flex-shrink: 0; }
+.fav-btn--dark { background: #131314; border-color: #8e918f; color: #e3e3e3; }
+.fav-btn--dark:hover { background: #2a2a2b; }
 
 /* ── Vídeo de YouTube en páginas de servicio (18-12-2026) ──── */
 .pv-video {
@@ -6017,7 +6038,9 @@ img[loading="lazy"].is-loaded {
   box-shadow: var(--shadow-md);
 }
 .pv-video__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.pv-video--articulo { background: transparent; border-top: 0; padding-block: 48px 0; }
+.pv-video--articulo .pv-video__inner { max-width: 720px; padding-inline: 0; grid-template-columns: minmax(0, 1fr) minmax(0, 280px); gap: 40px; }
 @media (max-width: 760px) {
-  .pv-video__inner { grid-template-columns: 1fr; }
+  .pv-video__inner, .pv-video--articulo .pv-video__inner { grid-template-columns: 1fr; }
   .pv-video__frame { max-width: 320px; margin-inline: auto; }
 }
