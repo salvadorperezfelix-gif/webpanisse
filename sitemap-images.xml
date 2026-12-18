@@ -693,4 +693,32 @@
     </image:image>
   </url>
 
+  <!-- Lentillas multifocales (18-12-2026) -->
+  <url>
+    <loc>https://panisse.es/lentillas-multifocales-lugo.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <image:image>
+      <image:loc>https://panisse.es/assets/img/servicios/lentes-contacto.jpg</image:loc>
+      <image:title>Lentillas multifocales en Lugo, Panisse Óptica</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://panisse.es/assets/img/servicios/lente-de-contacto-hero.jpg</image:loc>
+      <image:title>Lentilla sobre la yema del dedo</image:title>
+    </image:image>
+  </url>
+
+  <!-- Taller y reparación de gafas (18-12-2026) -->
+  <url>
+    <loc>https://panisse.es/reparacion-gafas-lugo.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <image:image>
+      <image:loc>https://panisse.es/assets/img/blog/taller-gafas.jpg</image:loc>
+      <image:title>Taller y reparación de gafas en Lugo, Panisse Óptica</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://panisse.es/assets/img/blog/acetato-artesanal.webp</image:loc>
+      <image:title>Pulido de monturas de acetato</image:title>
+    </image:image>
+  </url>
+
 </urlset>
