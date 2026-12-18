@@ -230,7 +230,10 @@ function buildProductPage(template, p, products) {
   h = setInner(h, 'breadcrumb-product', esc(p.name));
   h = setInner(h, 'prod-brand', esc(p.brand));
   h = setAttr(h, 'prod-brand', 'href', brandPage(p.brand_slug));
-  h = setInner(h, 'prod-title', `<span class="visually-hidden" style="position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">${esc(p.brand)} </span>${esc(p.name)}`);
+  // Si hay otro color del mismo modelo, el color va en el H1 (oculto: ya se ve en el subtítulo) para que no se repita el H1
+  const hid = s => `<span class="visually-hidden" style="position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">${s}</span>`;
+  const sameName = products.some(x => x.id !== p.id && x.brand === p.brand && x.name === p.name);
+  h = setInner(h, 'prod-title', `${hid(`${esc(p.brand)} `)}${esc(p.name)}${sameName ? hid(` ${esc(p.variant)}`) : ''}`);
   h = setInner(h, 'prod-subtitle', `${typeLong(p)} · ${esc(p.variant)}`);
   h = setInner(h, 'prod-price', priceText(p));
   h = setInner(h, 'color-label', esc(p.variant));
@@ -245,7 +248,7 @@ function buildProductPage(template, p, products) {
   if (sibs.length) {
     const sw = x => x.color_swatch || '#cccccc';
     h = setInner(h, 'prod-colors', [p, ...sibs].map(x => x.id === p.id
-      ? `<span class="product-color is-active" style="background:${esc(sw(x))}" title="${esc(x.variant)}" aria-label="${esc(x.variant)} (seleccionado)"></span>`
+      ? `<span class="product-color is-active" role="img" style="background:${esc(sw(x))}" title="${esc(x.variant)}" aria-label="${esc(x.variant)} (seleccionado)"></span>`
       : `<a href="${productUrl(x.id)}" class="product-color" style="background:${esc(sw(x))}" title="${esc(x.variant)}" aria-label="Ver ${esc(x.name)} en ${esc(x.variant)}"></a>`).join(''));
     h = h.replace(/(<div class="product-colors" id="prod-colors") hidden>/, '$1>');
   }
