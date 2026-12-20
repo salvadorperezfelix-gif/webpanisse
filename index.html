@@ -795,6 +795,47 @@
       .home-intro { padding: 56px 0 48px; }
     }
 
+    /* ── Reseñas subidas justo después de la intro (20-12-2026) ── */
+    @media (max-width: 600px) {
+      .home-intro + .resenas { padding-top: 48px; padding-bottom: 56px; }
+    }
+
+    /* ── Nuevo: Tarian, de París (foto de Jérémy Miklitarian y logo, de tarian.paris) ── */
+    .home-tarian { background: #1d1314; color: #fff; padding: 96px 0; }
+    .home-tarian__inner {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: clamp(32px, 6vw, 88px);
+      align-items: center;
+      max-width: 1080px;
+    }
+    .home-tarian__fig { margin: 0; }
+    .home-tarian__media { position: relative; display: block; }
+    .home-tarian__foto { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+    .home-tarian__badge { position: absolute; left: 0; bottom: 0; background: #763335; padding: 14px 20px; }
+    .home-tarian__badge img { width: 104px; height: auto; }
+    .home-tarian__fig figcaption { margin-top: 12px; font-size: 0.75rem; letter-spacing: 0.06em; color: rgba(255,255,255,0.62); }
+    .home-tarian__label {
+      display: block; margin-bottom: 16px;
+      font-size: 0.625rem; font-weight: 700; letter-spacing: 0.26em; text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+    }
+    .home-tarian__title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 400; font-size: clamp(38px, 4.6vw, 60px); line-height: 1.05;
+      margin-bottom: 24px;
+    }
+    .home-tarian__title em { font-style: italic; }
+    .home-tarian__desc { font-size: 15px; line-height: 1.8; color: rgba(255,255,255,0.82); max-width: 480px; margin-bottom: 14px; }
+    .home-tarian .btn--primary { margin-top: 16px; }
+    @media (max-width: 760px) {
+      .home-tarian { padding: 56px 0 64px; }
+      .home-tarian__inner { grid-template-columns: 1fr; gap: 28px; }
+      .home-tarian__foto { aspect-ratio: 1 / 1; object-position: center 22%; }
+      .home-tarian__badge { padding: 12px 16px; }
+      .home-tarian__badge img { width: 88px; }
+    }
+
     /* ── Conócenos: quiénes, dónde, qué y por qué (texto para buscadores e IA) ── */
     .home-about {
       padding: 96px 0 104px;
@@ -1523,6 +1564,117 @@
       </div>
     </section>
 
+    <!-- RESEÑAS -->
+    <section class="resenas" aria-labelledby="resenas-heading">
+      <div class="container">
+
+        <div class="resenas__top">
+          <div class="resenas__score-block">
+            <span class="resenas__score-number" id="resenas-score">5.0</span>
+            <div class="resenas__score-meta">
+              <span class="resenas__stars" id="resenas-stars" aria-label="5 estrellas sobre 5">★★★★★</span>
+              <p class="resenas__count" id="resenas-count">59 reseñas en Google</p>
+            </div>
+          </div>
+          <div class="resenas__heading-col">
+            <span class="resenas__eyebrow">Nuestros clientes</span>
+            <h2 id="resenas-heading" class="resenas__title">Lo que dicen de nosotros</h2>
+          </div>
+          <div class="resenas__nav">
+            <button class="resenas__arrow" id="resenas-prev" aria-label="Reseña anterior" disabled>
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"/>
+              </svg>
+            </button>
+            <button class="resenas__arrow" id="resenas-next" aria-label="Siguiente reseña">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="resenas-carousel__viewport" id="resenas-carousel-wrap">
+          <div class="resenas-carousel__track" id="resenas-grid" role="list" aria-label="Reseñas de clientes">
+            <div class="resena-card" role="listitem">
+              <header class="resena-card__header">
+                <div class="resena-card__avatar" style="background:#c7dbd6;position:relative"><span>LO</span></div>
+                <div class="resena-card__meta"><strong class="resena-card__name">Lionel Oliveira</strong></div>
+              </header>
+              <div class="resena-card__stars" aria-label="5 estrellas">★★★★★</div>
+              <p class="resena-card__text">“Recomiendo mucho Panisse Óptica de Lugo. El personal fue muy amable y profesional. El servicio fue rápido y todo se hizo con mucha atención al cliente. Me sentí muy bien atendido y aconsejado durante todo el proceso. ¡Volveré sin duda!”</p>
+            </div>
+            <div class="resena-card" role="listitem">
+              <header class="resena-card__header">
+                <div class="resena-card__avatar" style="background:#e8d4c0;position:relative"><span>AG</span></div>
+                <div class="resena-card__meta"><strong class="resena-card__name">Amparo Grandío Rodríguez</strong></div>
+              </header>
+              <div class="resena-card__stars" aria-label="5 estrellas">★★★★★</div>
+              <p class="resena-card__text">“Tiene gafas preciosas y de marca propia!! Yo me compré unas de sol chulísimas. Unos diseños increíbles! A parte está súper formado y muy actualizado tecnológicamente. 100% RECOMENDABLE!”</p>
+            </div>
+            <div class="resena-card" role="listitem">
+              <header class="resena-card__header">
+                <div class="resena-card__avatar" style="background:#d4dce8;position:relative"><span>JC</span></div>
+                <div class="resena-card__meta"><strong class="resena-card__name">Julio Cesar Arroyave</strong></div>
+              </header>
+              <div class="resena-card__stars" aria-label="5 estrellas">★★★★★</div>
+              <p class="resena-card__text">“Muy buena atención y productos de calidad. Me llevé unas gafas de sol y la verdad es son cómodas, ligeras y con una protección solar, te explican bien las opciones sin intentar venderte lo más caro. Sin duda volveré.”</p>
+            </div>
+            <div class="resena-card" role="listitem">
+              <header class="resena-card__header">
+                <div class="resena-card__avatar" style="background:#e0d4e8;position:relative"><span>CO</span></div>
+                <div class="resena-card__meta"><strong class="resena-card__name">Carmen Ouro Núñez</strong></div>
+              </header>
+              <div class="resena-card__stars" aria-label="5 estrellas">★★★★★</div>
+              <p class="resena-card__text">“En graduación para gafas y lentillas en Panisse son profesionales, además el cariño y amabilidad del trato es excepcional. Tienen monturas para todos los bolsillos y en gafas de sol muchos modelos. Está céntrico y económicos... lo recomiendo.”</p>
+            </div>
+            <div class="resena-card" role="listitem">
+              <header class="resena-card__header">
+                <div class="resena-card__avatar" style="background:#d4e8d8;position:relative"><span>JV</span></div>
+                <div class="resena-card__meta"><strong class="resena-card__name">José Manuel Vázquez</strong></div>
+              </header>
+              <div class="resena-card__stars" aria-label="5 estrellas">★★★★★</div>
+              <p class="resena-card__text">“Satisfacción total. Salí encantado. La recomendaré a familia y amigos. Os deseo una feliz trayectoria en vuestra óptica. Un abrazo y gracias.”</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="resenas__footer">
+          <div class="resenas-carousel__dots" id="resenas-dots" role="tablist" aria-label="Páginas de reseñas"></div>
+          <a href="https://search.google.com/local/writereview?placeid=ChIJ6aHuLcjPMQ0R4QDgQ1YDaGI" class="resenas__cta-link"
+             target="_blank" rel="noopener noreferrer">
+            Dejar reseña en Google
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>
+            </svg>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- NUEVO: TARIAN, DE PARÍS (foto de Jérémy y logo: tarian.paris) -->
+    <section class="home-tarian" aria-labelledby="home-tarian-heading">
+      <div class="container home-tarian__inner">
+        <figure class="home-tarian__fig">
+          <a href="tarian-lugo.html" class="home-tarian__media" tabindex="-1">
+            <img class="home-tarian__foto" src="assets/img/brands/tarian/tarian-jeremy-miklitarian-retrato.webp" alt="Jérémy Miklitarian, fundador de Tarian, en su estudio de París" width="600" height="750" loading="lazy" decoding="async" />
+            <span class="home-tarian__badge"><img src="assets/img/brands/tarian/tarian-logo-blanco.webp" alt="Tarian Paris" width="361" height="149" loading="lazy" decoding="async" /></span>
+          </a>
+          <figcaption>Jérémy Miklitarian, fundador de Tarian</figcaption>
+        </figure>
+        <div class="home-tarian__content">
+          <span class="home-tarian__label">Nuevo en Panisse · Diseñadas en París</span>
+          <h2 class="home-tarian__title" id="home-tarian-heading">Tarian, <em>de París</em></h2>
+          <p class="home-tarian__desc">Gafas francesas de autor que dibuja Jérémy Miklitarian en su estudio del Marais. Se fabrican en Italia, en acetato y en titanio, y cada modelo sale en una edición numerada de 500 piezas.</p>
+          <p class="home-tarian__desc">Somos distribuidor oficial de Tarian en Lugo. Ven a probártelas, sin cita.</p>
+          <a href="tarian-lugo.html" class="btn btn--primary">Descubrir Tarian</a>
+        </div>
+      </div>
+    </section>
 
     <!-- PRODUCTOS DESTACADOS -->
     <section class="lp-products" id="productos" aria-labelledby="lp-products-heading">
@@ -1701,98 +1853,6 @@
           <li><a href="reparacion-gafas-lugo.html">Taller y Reparación de Gafas en Lugo <span aria-hidden="true">→</span></a></li>
           <li><a href="asesoria-montura-online.html">Asesoría de Montura Online <span aria-hidden="true">→</span></a></li>
         </ul>
-      </div>
-    </section>
-
-    <!-- RESEÑAS -->
-    <section class="resenas" aria-labelledby="resenas-heading">
-      <div class="container">
-
-        <div class="resenas__top">
-          <div class="resenas__score-block">
-            <span class="resenas__score-number" id="resenas-score">5.0</span>
-            <div class="resenas__score-meta">
-              <span class="resenas__stars" id="resenas-stars" aria-label="5 estrellas sobre 5">★★★★★</span>
-              <p class="resenas__count" id="resenas-count">59 reseñas en Google</p>
-            </div>
-          </div>
-          <div class="resenas__heading-col">
-            <span class="resenas__eyebrow">Nuestros clientes</span>
-            <h2 id="resenas-heading" class="resenas__title">Lo que dicen de nosotros</h2>
-          </div>
-          <div class="resenas__nav">
-            <button class="resenas__arrow" id="resenas-prev" aria-label="Reseña anterior" disabled>
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                   stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="15 18 9 12 15 6"/>
-              </svg>
-            </button>
-            <button class="resenas__arrow" id="resenas-next" aria-label="Siguiente reseña">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                   stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="9 18 15 12 9 6"/>
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <div class="resenas-carousel__viewport" id="resenas-carousel-wrap">
-          <div class="resenas-carousel__track" id="resenas-grid" role="list" aria-label="Reseñas de clientes">
-            <div class="resena-card" role="listitem">
-              <header class="resena-card__header">
-                <div class="resena-card__avatar" style="background:#c7dbd6;position:relative"><span>LO</span></div>
-                <div class="resena-card__meta"><strong class="resena-card__name">Lionel Oliveira</strong></div>
-              </header>
-              <div class="resena-card__stars" aria-label="5 estrellas">★★★★★</div>
-              <p class="resena-card__text">“Recomiendo mucho Panisse Óptica de Lugo. El personal fue muy amable y profesional. El servicio fue rápido y todo se hizo con mucha atención al cliente. Me sentí muy bien atendido y aconsejado durante todo el proceso. ¡Volveré sin duda!”</p>
-            </div>
-            <div class="resena-card" role="listitem">
-              <header class="resena-card__header">
-                <div class="resena-card__avatar" style="background:#e8d4c0;position:relative"><span>AG</span></div>
-                <div class="resena-card__meta"><strong class="resena-card__name">Amparo Grandío Rodríguez</strong></div>
-              </header>
-              <div class="resena-card__stars" aria-label="5 estrellas">★★★★★</div>
-              <p class="resena-card__text">“Tiene gafas preciosas y de marca propia!! Yo me compré unas de sol chulísimas. Unos diseños increíbles! A parte está súper formado y muy actualizado tecnológicamente. 100% RECOMENDABLE!”</p>
-            </div>
-            <div class="resena-card" role="listitem">
-              <header class="resena-card__header">
-                <div class="resena-card__avatar" style="background:#d4dce8;position:relative"><span>JC</span></div>
-                <div class="resena-card__meta"><strong class="resena-card__name">Julio Cesar Arroyave</strong></div>
-              </header>
-              <div class="resena-card__stars" aria-label="5 estrellas">★★★★★</div>
-              <p class="resena-card__text">“Muy buena atención y productos de calidad. Me llevé unas gafas de sol y la verdad es son cómodas, ligeras y con una protección solar, te explican bien las opciones sin intentar venderte lo más caro. Sin duda volveré.”</p>
-            </div>
-            <div class="resena-card" role="listitem">
-              <header class="resena-card__header">
-                <div class="resena-card__avatar" style="background:#e0d4e8;position:relative"><span>CO</span></div>
-                <div class="resena-card__meta"><strong class="resena-card__name">Carmen Ouro Núñez</strong></div>
-              </header>
-              <div class="resena-card__stars" aria-label="5 estrellas">★★★★★</div>
-              <p class="resena-card__text">“En graduación para gafas y lentillas en Panisse son profesionales, además el cariño y amabilidad del trato es excepcional. Tienen monturas para todos los bolsillos y en gafas de sol muchos modelos. Está céntrico y económicos... lo recomiendo.”</p>
-            </div>
-            <div class="resena-card" role="listitem">
-              <header class="resena-card__header">
-                <div class="resena-card__avatar" style="background:#d4e8d8;position:relative"><span>JV</span></div>
-                <div class="resena-card__meta"><strong class="resena-card__name">José Manuel Vázquez</strong></div>
-              </header>
-              <div class="resena-card__stars" aria-label="5 estrellas">★★★★★</div>
-              <p class="resena-card__text">“Satisfacción total. Salí encantado. La recomendaré a familia y amigos. Os deseo una feliz trayectoria en vuestra óptica. Un abrazo y gracias.”</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="resenas__footer">
-          <div class="resenas-carousel__dots" id="resenas-dots" role="tablist" aria-label="Páginas de reseñas"></div>
-          <a href="https://search.google.com/local/writereview?placeid=ChIJ6aHuLcjPMQ0R4QDgQ1YDaGI" class="resenas__cta-link"
-             target="_blank" rel="noopener noreferrer">
-            Dejar reseña en Google
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>
-            </svg>
-          </a>
-        </div>
-
       </div>
     </section>
 

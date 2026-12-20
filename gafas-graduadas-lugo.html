@@ -450,7 +450,7 @@
         </nav>
         <div class="header__actions">
 
-        <a href="contacto.html" class="header__cta-link">Cita Previa</a>
+        <a href="#reservar" class="header__cta-link">Cita Previa</a>
         <button id="lang-toggle-btn" class="lang-flag-btn"
                 onclick="panisseLangToggle()"
                 aria-label="Switch language / Cambiar idioma">&#x1F1EC;&#x1F1E7;</button>
@@ -578,7 +578,7 @@
     </nav>
 
     <div class="mobile-menu__footer">
-      <a href="contacto.html" class="btn btn--secondary" style="width:100%;text-align:center;display:block;">
+      <a href="#reservar" class="btn btn--secondary" style="width:100%;text-align:center;display:block;">
         Pedir Cita Previa
       </a>
       <div class="mobile-menu__lang">
@@ -613,6 +613,7 @@
         </nav>
         <h1 class="page-hero__title">Gafas Graduadas<br><em>en Lugo</em></h1>
         <p class="page-hero__desc">Monofocales, progresivos y lentes de calidad en el centro histórico de Lugo</p>
+        <div class="page-hero__actions"><a href="#reservar" class="btn btn--primary">Reservar cita</a></div>
       </div>
     </div>
 
@@ -727,14 +728,14 @@
     </section>
 
     <!-- CTA -->
-    <section class="servicios-cta">
+    <section class="servicios-cta servicios-cta--cita" id="reservar" aria-labelledby="reservar-heading">
       <div class="container servicios-cta__inner">
-        <h2 class="servicios-cta__title">¿Necesitas gafas<br><em>graduadas en Lugo?</em></h2>
-        <p class="servicios-cta__desc">Solicita tu cita y te atendemos sin esperas en Rúa do Teatro, Bajo 2, centro de Lugo.</p>
-        <div class="servicios-cta__actions">
-          <a href="contacto.html" class="btn btn--primary">Solicitar cita</a>
-          <a href="tel:+34982301193" class="btn btn--outline servicios-cta__phone">982 30 11 93</a>
+        <h2 class="servicios-cta__title" id="reservar-heading">¿Necesitas gafas<br><em>graduadas en Lugo?</em></h2>
+        <p class="servicios-cta__desc">Elige el día y la hora en el calendario y te atendemos sin esperas en Rúa do Teatro, Bajo 2, centro de Lugo.</p>
+        <div class="cita-inline">
+          <div id="cal-inline"><p class="cita-inline__cargando">Cargando el calendario… Si no aparece, <a href="https://citas.panisse.es/panisse/estudio-visual">abre aquí la reserva</a>.</p></div>
         </div>
+        <p class="cita-inline__alt">¿Prefieres llamar? <a href="tel:+34982301193">982 30 11 93</a></p>
       </div>
     </section>
 
@@ -901,6 +902,53 @@
     <span class="whatsapp-float__tooltip">WhatsApp</span>
   </a>
   <script src="assets/js/main.min.js?v=14" defer></script>
+  <!-- ── Calendario de citas Cal.com dentro de la página (#reservar) ── -->
+  <script>
+    (function () {
+      var caja = document.getElementById("cal-inline");
+      if (!caja) return;
+      var ETIQUETA = "Reserva desde gafas graduadas";
+      // Los enlaces a #reservar del menú móvil cierran el menú antes de bajar al calendario.
+      document.querySelectorAll('.mobile-menu a[href="#reservar"]').forEach(function (a) {
+        a.addEventListener("click", function () { var b = document.getElementById("mobile-close-btn"); if (b) b.click(); });
+      });
+      var cargado = false;
+      function cargarCal() {
+        if (cargado) return;
+        cargado = true;
+        (function(C,A,L){let p=function(a,ar){a.q.push(ar);};let d=C.document;C.Cal=C.Cal||function(){let cal=C.Cal;let ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true;}if(ar[0]===L){const api=function(){p(api,arguments);};const ns=ar[1];api.q=[];if(typeof ns==="string"){cal.ns[ns]=api;p(api,ar);p(cal,["initNamespace",ns]);}else p(cal,ar);return;}p(cal,ar);};})(window,"https://citas.panisse.es/embed/embed.js","init");
+        Cal("init", {origin:"https://citas.panisse.es"});
+        Cal("inline", { elementOrSelector: "#cal-inline", config: {"layout":"month_view"}, calLink: "panisse/estudio-visual" });
+        // Sin la ficha del evento: en el móvil los días salen nada más llegar al calendario.
+        Cal("ui", {"hideEventTypeDetails":true,"layout":"month_view"});
+        Cal("on", { action: "linkReady", callback: function () { var m = caja.querySelector(".cita-inline__cargando"); if (m) m.remove(); } });
+        // Misma medición que en contacto.html y revisión visual: la reserva tiene su propio evento, distinto de los clics de WhatsApp
+        var citaMedida = false;
+        Cal("on", {
+          action: "bookingSuccessful",
+          callback: function(e) {
+            if (citaMedida) return;
+            citaMedida = true;
+            if (typeof window.fbq === "function") {
+              window.fbq("track", "Lead", { content_name: "Reserva de Cita Previa (Cal.com)", status: "success" });
+              window.fbq("track", "Schedule", { content_name: "Revisión visual (Cal.com)" });
+            }
+            if (typeof window.gtag === "function") {
+              window.gtag("event", "cita_reservada", { event_category: "Cita", event_label: ETIQUETA });
+              window.gtag("event", "conversion", { send_to: "AW-18003465740/2ymQCKqYvKQdEIys3IhD" });
+            }
+          }
+        });
+      }
+      // Se carga al acercarse al calendario (o al pulsar un botón de cita), para no frenar la página.
+      document.querySelectorAll('a[href="#reservar"]').forEach(function (a) { a.addEventListener("click", cargarCal); });
+      if (location.hash === "#reservar" || !("IntersectionObserver" in window)) { cargarCal(); return; }
+      var io = new IntersectionObserver(function (ents) {
+        if (ents.some(function (x) { return x.isIntersecting; })) { io.disconnect(); cargarCal(); }
+      }, { rootMargin: "900px 0px" });
+      io.observe(caja);
+    })();
+  </script>
 
   <!-- ── Google Translate ── -->
   <style>
