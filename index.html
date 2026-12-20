@@ -8,8 +8,8 @@
   <style>@font-face{font-family:'Parisienne Fallback';src:local('Comic Sans MS');size-adjust:65.43%;ascent-override:139.92%;descent-override:68.28%;line-gap-override:0%}@font-face{font-family:'Parisienne';font-style:normal;font-weight:400;font-display:swap;src:url('assets/fonts/parisienne-400-normal.woff2') format('woff2')}@font-face{font-family:'CG Fallback';src:local('Georgia');size-adjust:80.18%;ascent-override:115.25%;descent-override:35.80%;line-gap-override:0%}@font-face{font-family:'Lato Fallback';src:local('Arial');size-adjust:97.68%;ascent-override:82.42%;descent-override:19.96%;line-gap-override:20.48%}@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:600;font-display:swap;src:url('assets/fonts/cormorant-garamond-600-italic.woff2') format('woff2')}@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url('assets/fonts/cormorant-garamond-600-normal.woff2') format('woff2')}@font-face{font-family:'Lato';font-style:normal;font-weight:400;font-display:swap;src:url('assets/fonts/lato-400-normal.woff2') format('woff2')}*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-font-smoothing:antialiased}body{font-family:'Lato','Lato Fallback',sans-serif;font-weight:400;color:#1a1a1a;background-color:#fafaf8;overflow-x:hidden}img{display:block;max-width:100%}a{color:inherit;text-decoration:none}:root{--color-black:#0d0d0d;--color-white:#ffffff;--color-bg:#ffffff;--color-surface:#f5f5f3;--color-border:#e8e8e2;--color-text:#1a1a1a;--color-muted:#636360;--color-accent:#c7dbd6;--color-accent-dk:#8aafa9;--font-display:'Cormorant Garamond','CG Fallback',Georgia,serif;--font-body:'Lato','Lato Fallback',system-ui,sans-serif;--radius-sm:4px;--radius-md:8px;--radius-lg:16px;--shadow-sm:0 1px 4px rgba(0,0,0,.06);--shadow-md:0 4px 20px rgba(0,0,0,.08);--shadow-lg:0 12px 40px rgba(0,0,0,.12);--transition:.32s cubic-bezier(.25,.46,.45,.94);--container-max:1200px;--container-pad:clamp(20px,5vw,64px)}.container{max-width:var(--container-max);margin-inline:auto;padding-inline:var(--container-pad)}.btn{display:inline-block;font-family:var(--font-body);font-size:.6875rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:14px 40px;border:1px solid transparent;cursor:pointer;white-space:nowrap}.btn--primary{background:var(--color-white);color:var(--color-black);border-color:var(--color-white)}.btn--ghost{display:inline-block;font-family:var(--font-body);font-size:.6875rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:14px 28px;border:1px solid rgba(255,255,255,.55);color:var(--color-white);background:transparent}.hero{position:relative;width:100%;height:100svh;min-height:560px;overflow:hidden;background-color:#1a1a18;}.hero__overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,.72) 0%,rgba(10,10,10,.28) 55%,rgba(10,10,10,.1) 100%);z-index:1}.hero__content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--container-pad) clamp(48px,8vh,100px);max-width:calc(var(--container-max) + var(--container-pad)*2);margin-inline:auto}.hero__title{font-family:var(--font-display);font-style:italic;font-weight:600;color:var(--color-white);line-height:.88;font-size:clamp(72px,11vw,148px);margin-bottom:24px;letter-spacing:-.01em}.hero__subtitle{font-size:clamp(.9375rem,1.5vw,1.0625rem);font-weight:300;font-style:italic;color:rgba(255,255,255,.85);line-height:1.55;margin-bottom:40px;max-width:400px}.hero__actions{display:flex;gap:14px;flex-wrap:wrap}.header{position:fixed;inset-block-start:0;inset-inline:0;z-index:900;height:72px;display:flex;align-items:center;background:transparent;color:var(--color-white);transition:background var(--transition),box-shadow var(--transition),color var(--transition)}.header.is-scrolled{background:rgba(250,250,248,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(0,0,0,.07);color:var(--color-text)}.header__inner{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:24px}.header__logo{grid-column:2;justify-self:center;padding-inline:72px;font-family:'Parisienne','Parisienne Fallback',cursive;font-size:clamp(22px,2vw,26px);color:inherit;white-space:nowrap}.header__logo em{font-style:normal;font-weight:normal}.header__nav-main{grid-column:1}.header__nav-main .header__nav-list{justify-content:flex-end}.header__nav-list{list-style:none;display:flex;align-items:center;gap:4px}.header__right{grid-column:3;display:flex;align-items:center;gap:4px}.header__nav-right{display:flex;align-items:center}.nav-link{display:flex;align-items:center;gap:5px;background:none;border:none;cursor:pointer;font-family:var(--font-body);font-size:.6875rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:inherit;padding:6px 10px;border-radius:var(--radius-sm);white-space:nowrap}.header__actions{display:flex;align-items:center;justify-content:flex-end;gap:4px}.header__cta-link{font-family:var(--font-body);font-size:.6875rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:inherit;padding:7px 14px;border:1px solid currentColor;border-radius:var(--radius-sm);white-space:nowrap;margin-inline-end:6px}.header__icon-btn{display:flex;align-items:center;justify-content:center;background:none;border:none;cursor:pointer;color:inherit;padding:8px;border-radius:var(--radius-sm)}.header__hamburger{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;background:none;border:none;cursor:pointer;padding:8px;color:inherit;width:36px;height:36px}@media(max-width:1024px){.header__nav-main,.header__nav-right{display:none}.header__inner{grid-template-columns:auto 1fr auto}.header__hamburger{display:flex}.header__logo{grid-column:2;justify-self:center}.header__right{grid-column:3}}@media(max-width:600px){.header{height:60px}.header__logo{padding-inline:8px}}.dropdown{position:absolute;opacity:0;visibility:hidden;pointer-events:none}.mobile-menu{position:fixed;transform:translateX(100%)}.mobile-overlay{opacity:0;pointer-events:none}</style>
   <link rel="preload" href="assets/css/style.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="assets/css/style.min.css"></noscript>
-  <link rel="preload" href="assets/img/hero-icberlin-gafas-1024.webp" as="image" type="image/webp" media="(max-width: 767px)" fetchpriority="high">
-  <link rel="preload" href="assets/img/hero-icberlin-gafas-1920.webp" as="image" type="image/webp" media="(min-width: 768px)" fetchpriority="high">
+  <link rel="preload" href="assets/img/hero-tarian-rue-charlot-720.webp" as="image" type="image/webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
+  <link rel="preload" href="assets/img/hero-tarian-rue-charlot-1920.webp" as="image" type="image/webp" media="(min-aspect-ratio: 1001/1000)" fetchpriority="high">
   <link rel="preload" href="assets/fonts/cormorant-garamond-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/cormorant-garamond-600-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/lato-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -705,22 +705,54 @@
       .visit-strip__item:nth-child(4) { border-left: 1px solid rgba(255,255,255,0.14) !important; }
     }
 
-    /* ── Hero: gafas graduadas ── */
+    /* ── Hero: campaña de Tarian (Rue Charlot; foto de tarian.paris, recortes en scripts/hero-tarian-2026-12-20.py) ──
+       Pantalla vertical (móvil, tableta de pie): cara arriba, fundido a oscuro abajo y texto blanco.
+       Pantalla apaisada (ordenador): ella a la derecha y texto oscuro sobre el fondo de estudio (más abajo). */
     .hero {
-      background-image: url('assets/img/hero-icberlin-gafas-1920.webp');
-      background-color: #c42800;
-      background-position: center center;
-    }
-    @media (max-width: 767px) {
-      .hero { background-image: url('assets/img/hero-icberlin-gafas-1024.webp'); }
+      background-image: url('assets/img/hero-tarian-rue-charlot-720.webp');
+      background-color: #1e1713;
+      background-position: center top;
     }
     .hero__overlay {
       background: linear-gradient(
         to top,
-        rgba(5, 5, 5, 0.80) 0%,
-        rgba(5, 5, 5, 0.20) 55%,
-        rgba(5, 5, 5, 0.04) 100%
+        rgba(8, 6, 5, 0.72) 0%,
+        rgba(8, 6, 5, 0.22) 50%,
+        rgba(8, 6, 5, 0) 72%
       );
+    }
+    /* Enlace discreto a la página de Tarian */
+    .hero__nuevo {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding: 5px 14px 5px 5px;
+      border: 1px solid rgba(255,255,255,0.42);
+      border-radius: 999px;
+      background: rgba(10,8,6,0.28);
+      color: #fff;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      line-height: 1.3;
+      text-decoration: none;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    .hero__nuevo:hover { background: rgba(10,8,6,0.5); border-color: #fff; }
+    .hero__nuevo-tag {
+      background: #fff;
+      color: #1d1a17;
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 0.5625rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    @media (max-width: 600px) {
+      /* En el móvil el enlace a Tarian ocupa el sitio de «Óptica Boutique · Lugo», para no tapar la cara */
+      .hero__eyebrow { display: none; }
     }
     .hero__eyebrow {
       color: rgba(255,255,255,0.82);
@@ -769,6 +801,34 @@
       .hero__status { margin: -10px 0 22px; font-size: 0.6875rem; padding: 6px 12px 6px 10px; }
     }
 
+    /* Hero en pantalla apaisada: foto ancha y texto oscuro (el fondo de estudio es claro) */
+    @media (min-aspect-ratio: 1001/1000) {
+      .hero {
+        background-image: url('assets/img/hero-tarian-rue-charlot-1920.webp');
+        background-color: #cdc8c2;
+        background-position: 100% 30%;
+      }
+      .hero__overlay {
+        background: linear-gradient(
+          to right,
+          rgba(238, 234, 229, 0.55) 0%,
+          rgba(238, 234, 229, 0.28) 38%,
+          rgba(238, 234, 229, 0) 58%
+        );
+      }
+      .hero__eyebrow, .hero__trust { color: #4a443f; }
+      .hero__title { color: #1d1a17; text-shadow: none; }
+      .hero__subtitle { color: #3b3632; }
+      .hero__status { background: rgba(29,26,23,0.86); border-color: rgba(29,26,23,0.86); }
+      .hero .btn--primary { background: #1d1a17; color: #fff; border-color: #1d1a17; }
+      .hero .btn--primary:hover { background: transparent; color: #1d1a17; border-color: #1d1a17; }
+      .hero .btn--ghost { color: #1d1a17; border-color: rgba(29,26,23,0.55); }
+      .hero .btn--ghost:hover { border-color: #1d1a17; background: rgba(255,255,255,0.35); }
+      .hero__nuevo { color: #1d1a17; border-color: rgba(29,26,23,0.3); background: rgba(255,255,255,0.38); }
+      .hero__nuevo:hover { background: rgba(255,255,255,0.7); border-color: #1d1a17; }
+      .hero__nuevo-tag { background: #1d1a17; color: #fff; }
+    }
+
     /* ── Sección intro H1 ── */
     .home-intro {
       padding: 80px 0 72px;
@@ -800,40 +860,43 @@
       .home-intro + .resenas { padding-top: 48px; padding-bottom: 56px; }
     }
 
-    /* ── Nuevo: Tarian, de París (foto de Jérémy Miklitarian y logo, de tarian.paris) ── */
-    .home-tarian { background: #1d1314; color: #fff; padding: 96px 0; }
-    .home-tarian__inner {
+    /* ── Swarovski: bloque oscuro con foto de producto (SK2017, de nuestra ficha) ── */
+    .home-swarovski { background: #17171a; color: #fff; padding: 96px 0; }
+    .home-swarovski__inner {
       display: grid;
       grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
       gap: clamp(32px, 6vw, 88px);
       align-items: center;
       max-width: 1080px;
     }
-    .home-tarian__fig { margin: 0; }
-    .home-tarian__media { position: relative; display: block; }
-    .home-tarian__foto { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
-    .home-tarian__badge { position: absolute; left: 0; bottom: 0; background: #763335; padding: 14px 20px; }
-    .home-tarian__badge img { width: 104px; height: auto; }
-    .home-tarian__fig figcaption { margin-top: 12px; font-size: 0.75rem; letter-spacing: 0.06em; color: rgba(255,255,255,0.62); }
-    .home-tarian__label {
+    .home-swarovski__fig { margin: 0; }
+    .home-swarovski__media {
+      display: flex; align-items: center; justify-content: center;
+      aspect-ratio: 1 / 1; padding: 8%;
+      background: radial-gradient(circle at 50% 42%, #fbf8f4 0%, #efe9e2 72%, #e6dfd6 100%);
+    }
+    .home-swarovski__media img { width: 100%; height: auto; mix-blend-mode: multiply; transition: transform 0.6s ease; }
+    .home-swarovski__media:hover img { transform: scale(1.03); }
+    .home-swarovski__fig figcaption { margin-top: 12px; font-size: 0.75rem; letter-spacing: 0.06em; color: rgba(255,255,255,0.62); }
+    .home-swarovski__label {
       display: block; margin-bottom: 16px;
       font-size: 0.625rem; font-weight: 700; letter-spacing: 0.26em; text-transform: uppercase;
       color: rgba(255,255,255,0.7);
     }
-    .home-tarian__title {
+    .home-swarovski__title {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-weight: 400; font-size: clamp(38px, 4.6vw, 60px); line-height: 1.05;
       margin-bottom: 24px;
     }
-    .home-tarian__title em { font-style: italic; }
-    .home-tarian__desc { font-size: 15px; line-height: 1.8; color: rgba(255,255,255,0.82); max-width: 480px; margin-bottom: 14px; }
-    .home-tarian .btn--primary { margin-top: 16px; }
+    .home-swarovski__title em { font-style: italic; }
+    .home-swarovski__desc { font-size: 15px; line-height: 1.8; color: rgba(255,255,255,0.82); max-width: 480px; margin-bottom: 14px; }
+    .home-swarovski__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 30px; }
+    .home-swarovski__more { color: rgba(255,255,255,0.82); font-size: 0.8125rem; letter-spacing: 0.04em; text-underline-offset: 4px; }
+    .home-swarovski__more:hover { color: #fff; }
     @media (max-width: 760px) {
-      .home-tarian { padding: 56px 0 64px; }
-      .home-tarian__inner { grid-template-columns: 1fr; gap: 28px; }
-      .home-tarian__foto { aspect-ratio: 1 / 1; object-position: center 22%; }
-      .home-tarian__badge { padding: 12px 16px; }
-      .home-tarian__badge img { width: 88px; }
+      .home-swarovski { padding: 56px 0 64px; }
+      .home-swarovski__inner { grid-template-columns: 1fr; gap: 28px; }
+      .home-swarovski__media { aspect-ratio: 5 / 4; padding: 6%; }
     }
 
     /* ── Conócenos: quiénes, dónde, qué y por qué (texto para buscadores e IA) ── */
@@ -1226,14 +1289,17 @@
       }
     }
     @media (max-width: 768px) {
+      /* Móvil: gafas de 2 en 2 */
       .lp-products__grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 12px;
+        row-gap: 12px;
         border-left: none;
       }
-      .lp-product {
-        border-right: none;
-        border-left: none;
-      }
+      .lp-product__info { padding: 12px 12px 14px; }
+      .lp-product__name { font-size: 13.5px; margin-bottom: 4px; }
+      .lp-product__price { font-size: 12.5px; }
+      .lp-product__badge { top: 8px; left: 8px; padding: 4px 8px; }
       .home-brand {
         grid-template-columns: 1fr;
         min-height: auto;
@@ -1479,6 +1545,7 @@
     <section class="hero" aria-label="Sección principal">
             <div class="hero__overlay" aria-hidden="true"></div>
       <div class="container hero__content">
+        <a class="hero__nuevo" href="tarian-lugo.html"><span class="hero__nuevo-tag">Nuevo</span><span>Tarian, de París</span><span aria-hidden="true">→</span></a>
         <span class="hero__eyebrow">Óptica Boutique · Lugo</span>
         <p class="hero__title">Gafas que<br><em>te definen</em></p>
         <p class="hero__subtitle">Selección curada de marcas independientes.<br>Ópticos certificados. Atención sin prisas.</p>
@@ -1656,26 +1723,6 @@
       </div>
     </section>
 
-    <!-- NUEVO: TARIAN, DE PARÍS (foto de Jérémy y logo: tarian.paris) -->
-    <section class="home-tarian" aria-labelledby="home-tarian-heading">
-      <div class="container home-tarian__inner">
-        <figure class="home-tarian__fig">
-          <a href="tarian-lugo.html" class="home-tarian__media" tabindex="-1">
-            <img class="home-tarian__foto" src="assets/img/brands/tarian/tarian-jeremy-miklitarian-retrato.webp" alt="Jérémy Miklitarian, fundador de Tarian, en su estudio de París" width="600" height="750" loading="lazy" decoding="async" />
-            <span class="home-tarian__badge"><img src="assets/img/brands/tarian/tarian-logo-blanco.webp" alt="Tarian Paris" width="361" height="149" loading="lazy" decoding="async" /></span>
-          </a>
-          <figcaption>Jérémy Miklitarian, fundador de Tarian</figcaption>
-        </figure>
-        <div class="home-tarian__content">
-          <span class="home-tarian__label">Nuevo en Panisse · Diseñadas en París</span>
-          <h2 class="home-tarian__title" id="home-tarian-heading">Tarian, <em>de París</em></h2>
-          <p class="home-tarian__desc">Gafas francesas de autor que dibuja Jérémy Miklitarian en su estudio del Marais. Se fabrican en Italia, en acetato y en titanio, y cada modelo sale en una edición numerada de 500 piezas.</p>
-          <p class="home-tarian__desc">Somos distribuidor oficial de Tarian en Lugo. Ven a probártelas, sin cita.</p>
-          <a href="tarian-lugo.html" class="btn btn--primary">Descubrir Tarian</a>
-        </div>
-      </div>
-    </section>
-
     <!-- PRODUCTOS DESTACADOS -->
     <section class="lp-products" id="productos" aria-labelledby="lp-products-heading">
       <div class="lp-products__header container">
@@ -1752,28 +1799,25 @@
       </div>
     </section>
 
-    <!-- EDITORIAL MARCA 4: Swarovski -->
-    <section class="home-brand home-brand--reverse" aria-label="Swarovski en Lugo">
-      <div class="home-brand__img">
-        <picture>
-          <source
-            srcset="assets/img/brands/swarovski-editorial-720.webp 720w, assets/img/brands/swarovski-editorial-1040.webp 1040w, assets/img/brands/swarovski-editorial.webp 1097w"
-            sizes="(max-width: 900px) calc(100vw - 2px), 50vw"
-            type="image/webp">
-          <img
-            src="assets/img/brands/swarovski-editorial.jpg"
-            alt="Swarovski en Panisse Óptica Lugo"
-            width="1097" height="1032"
-            loading="eager"
-            class="is-loaded"
-          />
-        </picture>
-      </div>
-      <div class="home-brand__content">
-        <span class="home-brand__label">Elegancia y Brillo</span>
-        <h2 class="home-brand__title">Swarovski</h2>
-        <p class="home-brand__desc">Cada montura Swarovski es una joya en sí misma. Cristales auténticos, líneas impecables y una sofisticación que transforma cualquier look en algo memorable.</p>
-        <a href="marcas.html#swarovski" class="btn btn--outline">Ver Swarovski</a>
+    <!-- SWAROVSKI (foto de producto de nuestra ficha SK2017) -->
+    <section class="home-swarovski" aria-labelledby="home-swarovski-heading">
+      <div class="container home-swarovski__inner">
+        <figure class="home-swarovski__fig">
+          <a href="gafas-swarovski-sk2017.html" class="home-swarovski__media" tabindex="-1">
+            <img src="assets/img/products/swarovski/swarovski-sk2017-2.jpg" alt="Gafas graduadas Swarovski SK2017, frontal burdeos y varillas doradas" width="600" height="480" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>Swarovski SK2017, en burdeos y dorado</figcaption>
+        </figure>
+        <div class="home-swarovski__content">
+          <span class="home-swarovski__label">Wattens, Austria · Desde 1895</span>
+          <h2 class="home-swarovski__title" id="home-swarovski-heading">Swarovski, <em>el brillo del cristal</em></h2>
+          <p class="home-swarovski__desc">Formas limpias con detalles en cristal que atrapan la luz sin estridencia. No son gafas que griten, son gafas que brillan.</p>
+          <p class="home-swarovski__desc">Las tenemos graduadas y de sol. Somos distribuidor oficial de Swarovski en Lugo.</p>
+          <div class="home-swarovski__actions">
+            <a href="catalogo.html?marca=swarovski" class="btn btn--primary">Ver los modelos</a>
+            <a href="marcas.html#swarovski" class="home-swarovski__more">Su historia</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -2059,12 +2103,12 @@
   <script>
     (function() {
       var featured = [
-        {"id":"antica-occhialeria-rhys","name":"Rhys","brand":"Antica Occhialeria","price":185,"image":"assets/img/products/antica-occhialeria/antica-occhialeria-rhys/antica-occhialeria-rhys-1.jpg"},
-        {"id":"einstoffen-aesoris-dark-brown","name":"Æsoris","brand":"Einstoffen","price":375,"image":"assets/img/products/einstoffen/aesoris-dark-brown-f.jpg","is_new":true},
-        {"id":"antica-occhialeria-miller-morado","name":"Miller","brand":"Antica Occhialeria","price":185,"image":"assets/img/products/antica-occhialeria/antica-occhialeria-miller-morado/antica-occhialeria-miller-morado-1.jpg"},
-        {"id":"emporio-armani-ea2172d","name":"EA2172D","brand":"Emporio Armani","price":147,"image":"assets/img/products/emporio-armani/emporio-armani-ea2172d-1.jpg"},
-        {"id":"ic-berlin-inko-mondrian-blue","name":"Inko","brand":"ic! berlin","price":null,"image":"assets/img/products/ic-berlin/ic-berlin-inko-mondrian-blue-f.jpg","is_new":true},
-        {"id":"glare-marzio-teal","name":"Marzio","brand":"GLARE","price":null,"image":"assets/img/products/glare/glare-marzio-teal-1.jpg","is_new":true}
+        {"id":"tarian-rue-charlot-negro-blanco","name":"Rue Charlot","brand":"Tarian","price":460,"image":"assets/img/products/tarian/tarian-rue-charlot-negro-blanco-1.jpg","is_new":true},
+        {"id":"tarian-grenelle-marmol-amarillo","name":"Grenelle","brand":"Tarian","price":440,"image":"assets/img/products/tarian/tarian-grenelle-marmol-amarillo-1.jpg","is_new":true},
+        {"id":"glare-rosetta-fucsia","name":"Rosetta","brand":"GLARE","price":null,"image":"assets/img/products/glare/glare-rosetta-fucsia-1.jpg","is_new":true},
+        {"id":"einstoffen-marquis-cranberry","name":"Marquis","brand":"Einstoffen","price":295,"image":"assets/img/products/einstoffen/marquis-cranberry-f.jpg","is_new":true},
+        {"id":"swarovski-sk2017","name":"SK2017","brand":"Swarovski","price":189,"image":"assets/img/products/swarovski/swarovski-sk2017-1.jpg"},
+        {"id":"michael-kors-mk3097-hidden-hills","name":"MK3097 Hidden Hills","brand":"Michael Kors","price":215,"image":"assets/img/products/michael-kors/michael-kors-mk3097-1908-1.jpg","is_new":true}
       ];
 
       var grid = document.getElementById('products-grid');
