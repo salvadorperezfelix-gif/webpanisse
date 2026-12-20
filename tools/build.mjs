@@ -26,6 +26,8 @@ const BRAND_GRIDS = {
   'tarian-lugo.html': ['tarian-catalog-grid', 'tarian'],
   'panisse-lugo.html': ['panisse-catalog-grid', 'panisse'],
 };
+// Páginas de marca que llevan además una ItemList (JSON-LD) con sus fichas
+const BRAND_ITEMLIST = new Set(['tarian-lugo.html']);
 
 const read = p => fs.readFileSync(p, 'utf8');
 const write = (p, s) => { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, s, 'utf8'); };
@@ -311,7 +313,20 @@ for (const [file, [gridId, slug]] of Object.entries(BRAND_GRIDS)) {
   const f = path.join(OUT, file);
   const list = products.filter(p => p.brand_slug === slug);
   if (!list.length) throw new Error(`${file}: sin productos para ${slug}`);
-  write(f, setInner(read(f), gridId, list.map(p => renderCard(p, { listitem: true })).join('') + '\n        '));
+  let h = setInner(read(f), gridId, list.map(p => renderCard(p, { listitem: true })).join('') + '\n        ');
+  // ItemList con las fichas de la rejilla, en el mismo orden (sale de products.json: nunca se desfasa)
+  if (BRAND_ITEMLIST.has(file)) h = must(h, /(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/, (_, o, json, c) => {
+    const parsed = JSON.parse(json);
+    const graph = (parsed['@graph'] || [].concat(parsed)).filter(x => x['@type'] !== 'ItemList');
+    graph.push({
+      '@type': 'ItemList', '@id': `${SITE}/${file}#modelos`,
+      name: `Gafas ${list[0].brand} en Panisse Óptica`,
+      numberOfItems: list.length,
+      itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/${productUrl(p.id)}`, name: `${p.brand} ${p.name} ${p.variant}` })),
+    });
+    return o + '\n' + JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2) + '\n' + c;
+  }, `JSON-LD de ${file}`);
+  write(f, h);
 }
 
 // Página de gafas de sol: selección de 12 modelos de sol alternando marcas
