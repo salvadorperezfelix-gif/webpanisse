@@ -28,6 +28,8 @@ const BRAND_GRIDS = {
 };
 // Páginas de marca que llevan además una ItemList (JSON-LD) con sus fichas
 const BRAND_ITEMLIST = new Set(['tarian-lugo.html']);
+// Marcas que se prueban en tienda sin cita (Félix, 20-12-2026): solo Tarian
+const SIN_CITA = new Set(['tarian']);
 
 const read = p => fs.readFileSync(p, 'utf8');
 const write = (p, s) => { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, s, 'utf8'); };
@@ -259,6 +261,9 @@ function buildProductPage(template, p, products) {
   const specs = [['Calibre', s.calibre], ['Puente', s.puente], ['Varillas', s.varilla], ['Material', s.material], ['Tipo', typeLabel(p)], ['Género', s.genero]]
     .filter(([, v]) => v).map(([k, v]) => `<li><span>${k}</span><span>${esc(v)}</span></li>`).join('');
   h = setInner(h, 'prod-specs', specs);
+  // Marcas que se prueban sin cita (datos-negocio.md): el botón principal lo dice así
+  if (SIN_CITA.has(p.brand_slug))
+    h = must(h, /(class="product-cta-main">[\s\S]*?<\/svg>\s*)Pedir cita para probar en tienda/, '$1Ven a probártelas, sin cita', 'botón principal de la ficha');
 
   const gallery = p.gallery?.length ? p.gallery : [p.image || p.placeholder];
   h = setInner(h, 'prod-thumbs', gallery.map((img, i) =>
