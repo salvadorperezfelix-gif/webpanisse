@@ -705,7 +705,7 @@
       .visit-strip__item:nth-child(4) { border-left: 1px solid rgba(255,255,255,0.14) !important; }
     }
 
-    /* ── Hero: campaña de Tarian (Rue Charlot; foto de tarian.paris, recortes en scripts/hero-tarian-2026-12-20.py) ──
+    /* ── Hero: campaña de Tarian (Rue Charlot; foto de tarian.paris) ──
        Pantalla vertical (móvil, tableta de pie): cara arriba, fundido a oscuro abajo y texto blanco.
        Pantalla apaisada (ordenador): ella a la derecha y texto oscuro sobre el fondo de estudio (más abajo). */
     .hero {
@@ -860,44 +860,49 @@
       .home-intro + .resenas { padding-top: 48px; padding-bottom: 56px; }
     }
 
-    /* ── Swarovski: bloque oscuro con foto de producto (SK2017, de nuestra ficha) ── */
-    .home-swarovski { background: #17171a; color: #fff; padding: 96px 0; }
-    .home-swarovski__inner {
+    /* ── Tarian: bloque oscuro con foto de campaña (Montsouris; foto de tarian.paris) ── */
+    .home-tarian { background: #17171a; color: #fff; padding: 96px 0; }
+    .home-tarian__inner {
       display: grid;
       grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
       gap: clamp(32px, 6vw, 88px);
       align-items: center;
       max-width: 1080px;
     }
-    .home-swarovski__fig { margin: 0; }
-    .home-swarovski__media {
-      display: flex; align-items: center; justify-content: center;
-      aspect-ratio: 1 / 1; padding: 8%;
-      background: radial-gradient(circle at 50% 42%, #fbf8f4 0%, #efe9e2 72%, #e6dfd6 100%);
+    .home-tarian__fig { margin: 0; }
+    .home-tarian__media {
+      display: block; overflow: hidden;
+      aspect-ratio: 4 / 5;
+      background: #c9c5bf;
     }
-    .home-swarovski__media img { width: 100%; height: auto; mix-blend-mode: multiply; transition: transform 0.6s ease; }
-    .home-swarovski__media:hover img { transform: scale(1.03); }
-    .home-swarovski__fig figcaption { margin-top: 12px; font-size: 0.75rem; letter-spacing: 0.06em; color: rgba(255,255,255,0.62); }
-    .home-swarovski__label {
+    .home-tarian__media picture { display: block; height: 100%; }
+    .home-tarian__media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .home-tarian__media:hover img { transform: scale(1.03); }
+    .home-tarian__fig figcaption { margin-top: 12px; font-size: 0.75rem; letter-spacing: 0.06em; color: rgba(255,255,255,0.62); }
+    .home-tarian__label {
       display: block; margin-bottom: 16px;
       font-size: 0.625rem; font-weight: 700; letter-spacing: 0.26em; text-transform: uppercase;
       color: rgba(255,255,255,0.7);
     }
-    .home-swarovski__title {
+    .home-tarian__title {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-weight: 400; font-size: clamp(38px, 4.6vw, 60px); line-height: 1.05;
       margin-bottom: 24px;
     }
-    .home-swarovski__title em { font-style: italic; }
-    .home-swarovski__desc { font-size: 15px; line-height: 1.8; color: rgba(255,255,255,0.82); max-width: 480px; margin-bottom: 14px; }
-    .home-swarovski__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 30px; }
-    .home-swarovski__more { color: rgba(255,255,255,0.82); font-size: 0.8125rem; letter-spacing: 0.04em; text-underline-offset: 4px; }
-    .home-swarovski__more:hover { color: #fff; }
+    .home-tarian__title em { font-style: italic; }
+    .home-tarian__desc { font-size: 15px; line-height: 1.8; color: rgba(255,255,255,0.82); max-width: 480px; margin-bottom: 14px; }
+    .home-tarian__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 30px; }
+    .home-tarian__more { color: rgba(255,255,255,0.82); font-size: 0.8125rem; letter-spacing: 0.04em; text-underline-offset: 4px; }
+    .home-tarian__more:hover { color: #fff; }
     @media (max-width: 760px) {
-      .home-swarovski { padding: 56px 0 64px; }
-      .home-swarovski__inner { grid-template-columns: 1fr; gap: 28px; }
-      .home-swarovski__media { aspect-ratio: 5 / 4; padding: 6%; }
+      .home-tarian { padding: 56px 0 64px; }
+      .home-tarian__inner { grid-template-columns: 1fr; gap: 28px; }
+      .home-tarian__media { aspect-ratio: 5 / 4; }
     }
+
+    /* Einstoffen: foto de campaña con recorte propio para móvil (cuadrado) y escritorio (apaisado) */
+    #einstoffen-editorial .home-brand__img picture { display: block; height: 100%; }
+    #einstoffen-editorial .home-brand__img img { object-position: center 38%; }
 
     /* ── Conócenos: quiénes, dónde, qué y por qué (texto para buscadores e IA) ── */
     .home-about {
@@ -1783,13 +1788,16 @@
     <!-- EDITORIAL MARCA 3: Einstoffen -->
     <section class="home-brand" aria-label="Einstoffen en Lugo" id="einstoffen-editorial">
       <div class="home-brand__img">
-        <img
-          src="https://img.youtube.com/vi/tku5731yjY8/maxresdefault.jpg"
-          alt="Einstoffen — Colección de Autor"
-          width="1280" height="720"
-          loading="lazy"
-          onerror="this.src='https://placehold.co/900x700/1a1a1a/c8b46c?text=Einstoffen'"
-        />
+        <picture>
+          <source media="(max-width: 768px)" srcset="assets/img/brands/einstoffen-aw26-portada-movil.webp" width="720" height="720" />
+          <img
+            src="assets/img/brands/einstoffen-aw26-portada-escritorio.webp"
+            alt="Mujer con gafas Einstoffen doradas de lentes tintadas, sentada en una escalera roja: campaña de Einstoffen"
+            width="1200" height="800"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
       </div>
       <div class="home-brand__content">
         <span class="home-brand__label">Diseño Suizo · Hecho en Alemania y Japón</span>
@@ -1799,23 +1807,26 @@
       </div>
     </section>
 
-    <!-- SWAROVSKI (foto de producto de nuestra ficha SK2017) -->
-    <section class="home-swarovski" aria-labelledby="home-swarovski-heading">
-      <div class="container home-swarovski__inner">
-        <figure class="home-swarovski__fig">
-          <a href="gafas-swarovski-sk2017.html" class="home-swarovski__media" tabindex="-1">
-            <img src="assets/img/products/swarovski/swarovski-sk2017-2.jpg" alt="Gafas graduadas Swarovski SK2017, frontal burdeos y varillas doradas" width="600" height="480" loading="lazy" decoding="async" />
+    <!-- TARIAN (foto de campaña de tarian.paris: Montsouris en chocolate y beige) -->
+    <section class="home-tarian" aria-labelledby="home-tarian-heading">
+      <div class="container home-tarian__inner">
+        <figure class="home-tarian__fig">
+          <a href="gafas-tarian-montsouris-chocolate-beige.html" class="home-tarian__media" tabindex="-1">
+            <picture>
+              <source media="(max-width: 760px)" srcset="assets/img/brands/tarian/tarian-montsouris-portada-movil.webp" width="720" height="576" />
+              <img src="assets/img/brands/tarian/tarian-montsouris-portada-escritorio.webp" alt="Mujer con gafas Tarian Montsouris en chocolate y beige, foto de campaña de Tarian" width="740" height="925" loading="lazy" decoding="async" />
+            </picture>
           </a>
-          <figcaption>Swarovski SK2017, en burdeos y dorado</figcaption>
+          <figcaption>Tarian Montsouris, en chocolate y beige</figcaption>
         </figure>
-        <div class="home-swarovski__content">
-          <span class="home-swarovski__label">Wattens, Austria · Desde 1895</span>
-          <h2 class="home-swarovski__title" id="home-swarovski-heading">Swarovski, <em>el brillo del cristal</em></h2>
-          <p class="home-swarovski__desc">Formas limpias con detalles en cristal que atrapan la luz sin estridencia. No son gafas que griten, son gafas que brillan.</p>
-          <p class="home-swarovski__desc">Las tenemos graduadas y de sol. Somos distribuidor oficial de Swarovski en Lugo.</p>
-          <div class="home-swarovski__actions">
-            <a href="catalogo.html?marca=swarovski" class="btn btn--primary">Ver los modelos</a>
-            <a href="marcas.html#swarovski" class="home-swarovski__more">Su historia</a>
+        <div class="home-tarian__content">
+          <span class="home-tarian__label">París · Desde 2011</span>
+          <h2 class="home-tarian__title" id="home-tarian-heading">Tarian, <em>París en 500 piezas</em></h2>
+          <p class="home-tarian__desc">Jérémy Miklitarian dibuja cada modelo en su estudio del Marais, y cada uno se fabrica en Italia en una edición numerada de 500 piezas. El color va dentro del acetato, no en la superficie, y muchos llevan el nombre de una calle o un puente de París.</p>
+          <p class="home-tarian__desc">Somos distribuidor oficial de Tarian en Lugo.</p>
+          <div class="home-tarian__actions">
+            <a href="tarian-lugo.html#modelos" class="btn btn--primary">Ver los modelos</a>
+            <a href="tarian-lugo.html" class="home-tarian__more">Su historia</a>
           </div>
         </div>
       </div>
@@ -2189,32 +2200,6 @@
       });
     })();
   </script>
-  <!-- Einstoffen editorial: vídeo YouTube al pasar el ratón -->
-  <script>
-    (function() {
-      var section = document.getElementById('einstoffen-editorial');
-      if (!section) return;
-      var imgWrap = section.querySelector('.home-brand__img');
-      var VID = 'tku5731yjY8';
-      var iframe = null;
-
-      imgWrap.addEventListener('mouseenter', function() {
-        if (iframe) return;
-        iframe = document.createElement('iframe');
-        iframe.src = 'https://www.youtube-nocookie.com/embed/' + VID +
-          '?autoplay=1&mute=1&loop=1&playlist=' + VID +
-          '&controls=0&rel=0&modestbranding=1&playsinline=1';
-        iframe.allow = 'autoplay; encrypted-media';
-        iframe.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;border:0;';
-        imgWrap.appendChild(iframe);
-      });
-
-      imgWrap.addEventListener('mouseleave', function() {
-        if (iframe) { iframe.remove(); iframe = null; }
-      });
-    })();
-  </script>
-
   <script>if(document.cookie.indexOf('googtrans=/es/en')!==-1){window.addEventListener('load',function(){var s=document.createElement('script');s.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';document.head.appendChild(s);},{once:true});}</script>
 </body>
 
