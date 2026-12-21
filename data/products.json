@@ -2225,6 +2225,158 @@
     }
   },
   {
+    "id": "ray-ban-meta-wayfarer-rw4011-601ssb",
+    "name": "Meta Wayfarer (Gen 3)",
+    "brand": "Ray-Ban",
+    "brand_slug": "ray-ban",
+    "type": "graduadas",
+    "is_new": true,
+    "price": 449,
+    "variant": "Negro Mate / Transparente",
+    "image": "assets/img/products/ray-ban/ray-ban-meta-wayfarer-rw4011-601ssb-1.jpg",
+    "gallery": [
+      "assets/img/products/ray-ban/ray-ban-meta-wayfarer-rw4011-601ssb-1.jpg",
+      "assets/img/products/ray-ban/ray-ban-meta-wayfarer-rw4011-601ssb-2.jpg",
+      "assets/img/products/ray-ban/ray-ban-meta-wayfarer-rw4011-601ssb-3.jpg"
+    ],
+    "description": "La Wayfarer de siempre, en versión Ray-Ban Meta (Gen 3): montura negra mate con lentes transparentes. Lleva una cámara de 12 MP en el frontal, altavoces de oído abierto, panel táctil en la varilla y el asistente Meta AI, que se usa con la voz.",
+    "specs": {
+      "material": "Inyectado",
+      "calibre": "50 mm",
+      "puente": "22 mm",
+      "varilla": "150 mm",
+      "genero": "Unisex"
+    },
+    "color_swatch": "linear-gradient(135deg,#1c1c1c 50%,#e6e6e2 50%)",
+    "variants": [
+      {
+        "id": "ray-ban-meta-wayfarer-rw4011-601s87",
+        "color": "linear-gradient(135deg,#1c1c1c 50%,#4a4a4a 50%)",
+        "label": "Negro Mate / Gris"
+      },
+      {
+        "id": "ray-ban-meta-wayfarer-rw4011-69211z",
+        "color": "linear-gradient(135deg,#3e5868 50%,#9aa6ae 50%)",
+        "label": "Azul Océano Transparente / Transitions Gris"
+      }
+    ],
+    "coleccion": "ray-ban-meta",
+    "ean": "8056266191008",
+    "mpn": "RW4011 601SSB 50-22"
+  },
+  {
+    "id": "ray-ban-meta-wayfarer-rw4011-69211z",
+    "name": "Meta Wayfarer (Gen 3)",
+    "brand": "Ray-Ban",
+    "brand_slug": "ray-ban",
+    "type": "sol",
+    "is_new": true,
+    "price": 529,
+    "variant": "Azul Océano Transparente / Transitions Gris",
+    "image": "assets/img/products/ray-ban/ray-ban-meta-wayfarer-rw4011-69211z-1.jpg",
+    "gallery": [
+      "assets/img/products/ray-ban/ray-ban-meta-wayfarer-rw4011-69211z-1.jpg",
+      "assets/img/products/ray-ban/ray-ban-meta-wayfarer-rw4011-69211z-2.jpg",
+      "assets/img/products/ray-ban/ray-ban-meta-wayfarer-rw4011-69211z-3.jpg"
+    ],
+    "description": "Ray-Ban Meta Wayfarer (Gen 3) en azul océano transparente mate, en la talla 53. Sus lentes Transitions® son claras en interior y se oscurecen al sol hasta un gris. Cámara de 12 MP, altavoces de oído abierto y asistente Meta AI.",
+    "specs": {
+      "material": "Inyectado",
+      "calibre": "53 mm",
+      "puente": "22 mm",
+      "varilla": "155 mm",
+      "tecnologia": "Transitions®",
+      "genero": "Unisex"
+    },
+    "color_swatch": "linear-gradient(135deg,#3e5868 50%,#9aa6ae 50%)",
+    "variants": [
+      {
+        "id": "ray-ban-meta-wayfarer-rw4011-601ssb",
+        "color": "linear-gradient(135deg,#1c1c1c 50%,#e6e6e2 50%)",
+        "label": "Negro Mate / Transparente"
+      },
+      {
+        "id": "ray-ban-meta-wayfarer-rw4011-601s87",
+        "color": "linear-gradient(135deg,#1c1c1c 50%,#4a4a4a 50%)",
+        "label": "Negro Mate / Gris"
+      }
+    ],
+    "transitions": {
+      "claro": "assets/img/products/ray-ban/ray-ban-meta-wayfarer-rw4011-69211z-2.jpg",
+      "sol": "assets/img/products/ray-ban/ray-ban-meta-wayfarer-rw4011-69211z-sol.jpg"
+    },
+    "coleccion": "ray-ban-meta",
+    "ean": "8056262992593",
+    "mpn": "RW4011 69211Z 53-22"
+  },
+  {
+    "id": "ray-ban-meta-wayfarer-rw4011-601s87",
+    "name": "Meta Wayfarer (Gen 3)",
+    "brand": "Ray-Ban",
+    "brand_slug": "ray-ban",
+    "type": "sol",
+    "is_new": true,
+    "price": 449,
+    "variant": "Negro Mate / Gris",
+    "image": "assets/img/products/ray-ban/ray-ban-meta-wayfarer-rw4011-601s87-1.jpg",
+    "gallery": [
+      "assets/img/products/ray-ban/ray-ban-meta-wayfarer-rw4011-601s87-1.jpg",
+      "assets/img/products/ray-ban/ray-ban-meta-wayfarer-rw4011-601s87-2.jpg",
+      "assets/img/products/ray-ban/ray-ban-meta-wayfarer-rw4011-601s87-3.jpg"
+    ],
+    "description": "La Ray-Ban Meta Wayfarer (Gen 3) en versión de sol: montura negra mate y lentes grises. Hace fotos de 12 MP y vídeo 3K sin sacar el móvil, tiene altavoces de oído abierto y responde con el asistente Meta AI.",
+    "specs": {
+      "material": "Inyectado",
+      "calibre": "50 mm",
+      "puente": "22 mm",
+      "varilla": "150 mm",
+      "genero": "Unisex"
+    },
+    "color_swatch": "linear-gradient(135deg,#1c1c1c 50%,#4a4a4a 50%)",
+    "variants": [
+      {
+        "id": "ray-ban-meta-wayfarer-rw4011-601ssb",
+        "color": "linear-gradient(135deg,#1c1c1c 50%,#e6e6e2 50%)",
+        "label": "Negro Mate / Transparente"
+      },
+      {
+        "id": "ray-ban-meta-wayfarer-rw4011-69211z",
+        "color": "linear-gradient(135deg,#3e5868 50%,#9aa6ae 50%)",
+        "label": "Azul Océano Transparente / Transitions Gris"
+      }
+    ],
+    "coleccion": "ray-ban-meta",
+    "ean": "8056262992661",
+    "mpn": "RW4011 601S87 50-22"
+  },
+  {
+    "id": "ray-ban-meta-aviator-rw4016-690573",
+    "name": "Meta Aviator (Gen 3)",
+    "brand": "Ray-Ban",
+    "brand_slug": "ray-ban",
+    "type": "sol",
+    "is_new": true,
+    "price": 449,
+    "variant": "Havana / Marrón Oscuro",
+    "image": "assets/img/products/ray-ban/ray-ban-meta-aviator-rw4016-690573-1.jpg",
+    "gallery": [
+      "assets/img/products/ray-ban/ray-ban-meta-aviator-rw4016-690573-1.jpg",
+      "assets/img/products/ray-ban/ray-ban-meta-aviator-rw4016-690573-2.jpg",
+      "assets/img/products/ray-ban/ray-ban-meta-aviator-rw4016-690573-3.jpg"
+    ],
+    "description": "La forma Aviator, en Ray-Ban Meta (Gen 3): montura havana brillante con lentes marrón oscuro. Lleva cámara de 12 MP en el frontal, altavoces de oído abierto y el asistente Meta AI, y se maneja con la voz o con el panel táctil de la varilla.",
+    "specs": {
+      "material": "Inyectado",
+      "calibre": "54 mm",
+      "puente": "18 mm",
+      "varilla": "150 mm",
+      "genero": "Unisex"
+    },
+    "coleccion": "ray-ban-meta",
+    "ean": "8056262981351",
+    "mpn": "RW4016 690573 54-18"
+  },
+  {
     "id": "panisse-oval-plata-verde",
     "name": "Camargue",
     "brand": "Panisse",

@@ -25,9 +25,14 @@ const BRAND_GRIDS = {
   'glare-lugo.html': ['glare-catalog-grid', 'glare'],
   'tarian-lugo.html': ['tarian-catalog-grid', 'tarian'],
   'panisse-lugo.html': ['panisse-catalog-grid', 'panisse'],
+  'ray-ban-meta-lugo.html': ['rbmeta-catalog-grid', 'ray-ban-meta'],
 };
 // Páginas de marca que llevan además una ItemList (JSON-LD) con sus fichas
-const BRAND_ITEMLIST = new Set(['tarian-lugo.html']);
+const BRAND_ITEMLIST = new Set(['tarian-lugo.html', 'ray-ban-meta-lugo.html']);
+// Colecciones con página propia dentro de una marca (campo "coleccion" de products.json):
+// su rejilla, la miga de pan de sus fichas y el nombre de su ItemList.
+const COLECCION = { 'ray-ban-meta': { name: 'Ray-Ban Meta', page: 'ray-ban-meta-lugo.html' } };
+const inGrid = (p, slug) => p.brand_slug === slug || p.coleccion === slug;
 // Marcas que se prueban en tienda sin cita (Félix, 20-12-2026): solo Tarian
 const SIN_CITA = new Set(['tarian']);
 
@@ -109,6 +114,8 @@ const BRAND_PAGE = {
   glare: 'glare-lugo.html', panisse: 'panisse-lugo.html', tarian: 'tarian-lugo.html',
 };
 const brandPage = slug => BRAND_PAGE[slug] || `marcas.html#${slug}`;
+// Miga de pan de una ficha: su colección, si tiene página propia; si no, la marca
+const crumbOf = p => COLECCION[p.coleccion] || { name: p.brand, page: brandPage(p.brand_slug) };
 
 // Mismo modelo en otros colores: misma marca y nombre, más los "variants" declarados
 function siblingsOf(p, products) {
@@ -148,7 +155,7 @@ function productJsonLd(p) {
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE}/` },
       { '@type': 'ListItem', position: 2, name: 'Catálogo', item: `${SITE}/catalogo.html` },
-      { '@type': 'ListItem', position: 3, name: p.brand, item: `${SITE}/${brandPage(p.brand_slug)}` },
+      { '@type': 'ListItem', position: 3, name: crumbOf(p).name, item: `${SITE}/${crumbOf(p).page}` },
       { '@type': 'ListItem', position: 4, name: `${p.name} ${p.variant}`, item: url },
     ],
   };
@@ -158,6 +165,9 @@ function productJsonLd(p) {
     name: `${p.brand} ${p.name}`,
     ...(p.description ? { description: p.description } : {}),
     image: images, sku: p.id, color: p.variant,
+    // EAN de la caja y referencia del fabricante, si constan en products.json
+    ...(p.ean ? { gtin13: p.ean } : {}),
+    ...(p.mpn ? { mpn: p.mpn } : {}),
     brand: { '@type': 'Brand', name: p.brand },
     url,
     offers: {
@@ -229,8 +239,8 @@ function buildProductPage(template, p, products) {
 
   h = setInner(h, 'breadcrumb-type', p.type === 'sol' ? 'De Sol' : 'Graduadas');
   h = setAttr(h, 'breadcrumb-type', 'href', `catalogo.html?tipo=${p.type}`);
-  h = setInner(h, 'breadcrumb-brand', esc(p.brand));
-  h = setAttr(h, 'breadcrumb-brand', 'href', brandPage(p.brand_slug));
+  h = setInner(h, 'breadcrumb-brand', esc(crumbOf(p).name));
+  h = setAttr(h, 'breadcrumb-brand', 'href', crumbOf(p).page);
   h = setInner(h, 'breadcrumb-product', esc(p.name));
   h = setInner(h, 'prod-brand', esc(p.brand));
   h = setAttr(h, 'prod-brand', 'href', brandPage(p.brand_slug));
@@ -274,7 +284,8 @@ function buildProductPage(template, p, products) {
   h = setInner(h, 'brand-more', same.length ? `
           <p class="brand-more__title">Más gafas ${esc(p.brand)} en Panisse Óptica Lugo</p>
           <ul class="brand-more__list">${same.map(x => `<li><a href="${productUrl(x.id)}">${esc(x.name)} · ${esc(x.variant)}</a></li>`).join('')}</ul>
-          <a href="${brandPage(p.brand_slug)}" class="brand-more__all">Ver la marca ${esc(p.brand)} →</a>
+          ${COLECCION[p.coleccion] ? `<a href="${COLECCION[p.coleccion].page}" class="brand-more__all">Ver ${esc(COLECCION[p.coleccion].name)} en Lugo →</a>
+          ` : ''}<a href="${brandPage(p.brand_slug)}" class="brand-more__all">Ver la marca ${esc(p.brand)} →</a>
         ` : '');
   return h;
 }
@@ -316,7 +327,7 @@ for (const p of products) write(path.join(OUT, productUrl(p.id)), buildProductPa
 }
 for (const [file, [gridId, slug]] of Object.entries(BRAND_GRIDS)) {
   const f = path.join(OUT, file);
-  const list = products.filter(p => p.brand_slug === slug);
+  const list = products.filter(p => inGrid(p, slug));
   if (!list.length) throw new Error(`${file}: sin productos para ${slug}`);
   let h = setInner(read(f), gridId, list.map(p => renderCard(p, { listitem: true })).join('') + '\n        ');
   // ItemList con las fichas de la rejilla, en el mismo orden (sale de products.json: nunca se desfasa)
@@ -325,7 +336,7 @@ for (const [file, [gridId, slug]] of Object.entries(BRAND_GRIDS)) {
     const graph = (parsed['@graph'] || [].concat(parsed)).filter(x => x['@type'] !== 'ItemList');
     graph.push({
       '@type': 'ItemList', '@id': `${SITE}/${file}#modelos`,
-      name: `Gafas ${list[0].brand} en Panisse Óptica`,
+      name: `Gafas ${COLECCION[slug]?.name || list[0].brand} en Panisse Óptica`,
       numberOfItems: list.length,
       itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/${productUrl(p.id)}`, name: `${p.brand} ${p.name} ${p.variant}` })),
     });
