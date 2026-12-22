@@ -6,6 +6,35 @@
 const yearEl = document.getElementById('footer-year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+/* ── Origen de la visita (utm_*) ─────────────────────────────
+   Si la visita llega con utm_* en la dirección, se añaden al enlace en el momento de pulsarlo:
+   a los de pedir cita (citas.panisse.es) y a los de nuestras páginas, para que lleguen a la reserva.
+   Solo utm_*, nada de gclid ni fbclid. No se guarda nada en el navegador y el HTML queda sin utm_*. */
+const ORIGEN = [...new URLSearchParams(window.location.search)]
+  .filter(([k, v]) => v && /^utm_(source|medium|campaign|term|content)$/.test(k));
+
+function conOrigen(href) {
+  const url = new URL(href, document.baseURI);
+  if (!ORIGEN.length || !/^https?:$/.test(url.protocol)) return href;
+  const host = url.host.replace(/^www\./, '');
+  const nuestra = host === window.location.host.replace(/^www\./, '') && /(\/|\.html|\/[^/.]+)$/.test(url.pathname);
+  if (!nuestra && host !== 'citas.panisse.es') return href;
+  // Un enlace que ya lleva su propio origen se respeta
+  if ([...url.searchParams.keys()].some(k => k.startsWith('utm_'))) return href;
+  ORIGEN.forEach(([k, v]) => url.searchParams.set(k, v));
+  return url.href;
+}
+
+if (ORIGEN.length) {
+  // pointerdown y contextmenu cubren «abrir en otra pestaña»; click, el teclado
+  ['pointerdown', 'contextmenu', 'click'].forEach(tipo => document.addEventListener(tipo, e => {
+    const a = e.target.closest?.('a[href]');
+    if (!a || a.getAttribute('href').startsWith('#')) return;
+    const href = conOrigen(a.href);
+    if (href !== a.href) a.href = href;
+  }, true));
+}
+
 /* ── Header: scroll detection ───────────────────────────── */
 const siteHeader = document.getElementById('site-header');
 
@@ -732,7 +761,7 @@ async function initProductPage() {
 
   // producto.html?id= es la URL antigua: en producción se redirige a la ficha estática
   if (!staticId && /(^|\.)panisse\.es$/.test(location.hostname)) {
-    location.replace(`gafas-${encodeURIComponent(productId)}.html`);
+    location.replace(conOrigen(`gafas-${encodeURIComponent(productId)}.html`));
     return;
   }
 
