@@ -1075,8 +1075,12 @@
   <script>
     (function(C,A,L){let p=function(a,ar){a.q.push(ar);};let d=C.document;C.Cal=C.Cal||function(){let cal=C.Cal;let ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true;}if(ar[0]===L){const api=function(){p(api,arguments);};const ns=ar[1];api.q=[];if(typeof ns==="string"){cal.ns[ns]=api;p(api,ar);p(cal,["initNamespace",ns]);}else p(cal,ar);return;}p(cal,ar);};})(window,"https://citas.panisse.es/embed/embed.js","init");
     Cal("init", {origin:"https://citas.panisse.es"});
+    // Origen de la visita (solo los utm_* del enlace) para que quede en la reserva. No se guarda nada en el navegador.
+    var calConfig = {"layout":"month_view"};
+    new URLSearchParams(location.search).forEach(function(v, k){ if (/^utm_(source|medium|campaign|term|content)$/.test(k)) calConfig[k] = v; });
     // Si Cal.com ha cargado, abre la ventana emergente; si no, el enlace lleva a contacto.html como siempre
     document.querySelectorAll(".js-cal-reserva").forEach(function(a){
+      a.dataset.calConfig = JSON.stringify(calConfig);
       a.addEventListener("click", function(ev){ if (window.Cal && window.Cal.loaded) ev.preventDefault(); });
     });
     // Misma medición que en contacto.html: la reserva tiene su propio evento, distinto de los clics de WhatsApp
