@@ -275,6 +275,169 @@
   }
 ]}
 </script>
+  <link rel="preload" as="image" type="image/avif" media="(max-width: 860px)" href="assets/img/nosotros/felix-damla-mostrador-movil.avif" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" media="(min-width: 861px)" href="assets/img/nosotros/felix-damla-mostrador.avif" fetchpriority="high">
+  <style id="ct-css">
+  /* Contacto: quien busca «óptica en Lugo» decide aquí. Misma casa que la página de progresivas: letra grande y botones altos. */
+  .ct{--ink:#1d1a17;--txt:#37332e;--crema:#f6f3ee;--linea:#ddd7cd;--verde:#47706a;background:#fff;color:var(--txt);margin-top:72px}
+  .ct p,.ct li,.ct dt,.ct dd{font-size:1.1875rem;line-height:1.6;color:var(--txt)}
+  .ct p a:not(.ct-btn){color:var(--ink);text-decoration:underline;text-decoration-color:#8aafa9;text-decoration-thickness:2px;text-underline-offset:4px}
+  .ct-in{max-width:1200px;margin-inline:auto;padding-inline:clamp(20px,5vw,64px)}
+  .ct-sec{padding-block:clamp(56px,8vw,112px)}
+  .ct-sec--crema{background:var(--crema)}
+  .ct-h2{font-family:var(--font-display);font-weight:600;font-size:clamp(2.375rem,4.6vw,3.625rem);line-height:1.04;letter-spacing:-.005em;color:var(--ink);margin-bottom:.55em;text-wrap:balance}
+  .ct-h2 em{font-style:italic;color:var(--verde)}
+  .ct-h3{font-family:var(--font-display);font-weight:600;font-size:1.75rem;line-height:1.14;color:var(--ink);margin-bottom:.3em;text-wrap:balance}
+  .ct-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:8px 30px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;font-weight:700;font-size:1.125rem;line-height:1.2;text-align:center;transition:background .25s,color .25s}
+  .ct-btn--linea{background:transparent;color:var(--ink)}
+  .ct-btn--linea:hover{background:var(--ink);color:#fff}
+  .ct-btn--claro{background:#fff;border-color:#fff;color:var(--ink)}
+  .ct-btn--claro:hover{background:#c7dbd6;border-color:#c7dbd6}
+  .ct-btn--linea-clara{background:transparent;border-color:rgba(255,255,255,.55);color:#fff}
+  .ct-btn--linea-clara:hover{background:#fff;color:var(--ink)}
+  .ct svg,.ct-barra svg{flex:none}
+  .ct a:focus-visible,.ct summary:focus-visible,.ct-barra a:focus-visible{outline:3px solid #47706a;outline-offset:3px}
+  .ct-estrella{color:#a8741a}
+  /* El final de la página se coloca al acercarse: la primera pantalla sale antes */
+  #preguntas-frecuentes,.ct~.footer{content-visibility:auto;contain-intrinsic-size:auto 800px}
+
+  /* Primera pantalla */
+  .ct-hero{background:var(--crema);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,48%);min-height:min(680px,calc(100svh - 72px))}
+  .ct-hero__txt{display:flex;flex-direction:column;justify-content:center;padding:48px clamp(32px,5vw,72px) 48px max(clamp(20px,5vw,64px),calc((100vw - 1200px)/2 + 64px))}
+  .ct-hero__crumbs{margin-bottom:24px}
+  .ct .breadcrumb__sep{color:#8a847b}
+  .ct-hero h1{font-family:var(--font-display);font-weight:600;font-size:clamp(3rem,4.9vw,4.75rem);line-height:1;letter-spacing:-.01em;color:var(--ink);margin-bottom:.32em}
+  .ct-hero h1 em{font-style:italic;color:var(--verde)}
+  .ct .ct-hero__fiable,.ct .ct-estado{font-size:1.125rem;line-height:1.55;color:var(--ink)}
+  .ct-hero__fiable .ct-estrella,.ct-estado__punto{display:inline-block;width:1.45em}
+  .ct-estado__punto::before{content:'';display:block;width:.65em;height:.65em;margin-left:.12em;border-radius:50%;background:#9a938a}
+  .ct-estado.is-open .ct-estado__punto::before{background:#2e8b61}
+  .ct-estado.is-closed .ct-estado__punto::before{background:#b4462f}
+  .ct .ct-hero__lead{font-size:1.375rem;line-height:1.45;color:var(--ink);margin-top:20px;max-width:24em;text-wrap:balance}
+  .ct-movil,.ct .ct-hero__alt{display:none}
+  .ct-tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:28px;max-width:540px}
+  .ct-tres a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:84px;padding:10px 4px;border:1.5px solid var(--ink);color:var(--ink);font-weight:700;font-size:1.125rem;line-height:1.15;text-align:center;white-space:nowrap;transition:background .25s,color .25s}
+  .ct-tres a:first-child,.ct-tres a:hover{background:var(--ink);color:#fff}
+  .ct-tres a:first-child:hover{background:#3a352f}
+  .ct-hero__foto{position:relative;overflow:hidden;background:#cfc6ba}
+  .ct-hero__foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+  .ct-nombres{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .ct .ct-nombres span{justify-self:start;padding:5px 20px 8px;background:var(--crema);font-family:var(--font-display);font-weight:600;font-style:italic;font-size:1.625rem;line-height:1.1;color:var(--ink)}
+  @media(min-width:861px) and (max-height:840px){.ct-hero__txt{justify-content:flex-start;padding-block:32px 36px}.ct-hero__crumbs{margin-bottom:16px}.ct-tres{margin-top:22px}}
+
+  /* Por qué venir */
+  .ct-por__in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(36px,6vw,88px);align-items:stretch}
+  .ct-por ul{list-style:none}
+  .ct-por li{padding-block:22px;border-top:1px solid var(--linea)}
+  .ct-por li:last-child{padding-bottom:0}
+  .ct-por img{width:100%;height:100%;object-fit:cover}
+  .ct-por p a{display:inline-block}
+
+  /* Reseñas */
+  .ct-voz{background:#dbe8e4}
+  .ct-voz__in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto 1fr;gap:clamp(24px,3vw,36px) clamp(36px,6vw,88px)}
+  .ct-cita{margin:0;border-top:1px solid #a9c4bd;padding-top:20px}
+  .ct-cita--grande{grid-row:1/3}
+  .ct-cita blockquote{font-family:var(--font-display);font-style:italic;font-weight:600;font-size:1.5625rem;line-height:1.27;color:var(--ink);text-wrap:pretty}
+  .ct-cita--grande blockquote{font-size:clamp(1.75rem,2.9vw,2.4375rem);line-height:1.2}
+  .ct-cita figcaption{margin-top:12px;font-size:1rem;line-height:1.5;color:#3d4a47}
+  .ct .ct-voz__mas{margin-top:34px;color:var(--ink)}
+
+  /* Cita */
+  #cita{scroll-margin-top:72px}
+  #cal-inline{scroll-margin-top:84px}
+  .ct .servicios-cta__title{font-weight:600;font-size:clamp(2.375rem,4.6vw,3.625rem);line-height:1.05;text-wrap:balance}
+  .ct .servicios-cta__desc{font-size:1.1875rem;color:rgba(255,255,255,.88);max-width:34em;text-wrap:balance}
+  .ct-hablar{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin-top:14px}
+  .ct .ct-hablar p{width:100%;text-align:center;color:#fff}
+  .ct .ct-sincita{max-width:30em;margin-top:10px;text-align:center;color:rgba(255,255,255,.88);text-wrap:balance}
+
+  /* Cómo llegar */
+  .ct [id="como-llegar"]{scroll-margin-top:72px}
+  .ct-donde__in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,5fr);gap:clamp(28px,4vw,56px);align-items:start}
+  .ct-donde img{width:100%;aspect-ratio:4/5;object-fit:cover}
+  .ct address{font-style:normal;font-family:var(--font-display);font-weight:600;font-size:1.875rem;line-height:1.2;color:var(--ink);margin-bottom:12px}
+  .ct-donde h3{margin:24px 0 6px;font-size:1.1875rem;font-weight:700;color:var(--ink)}
+  .ct-donde dl>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;padding-block:8px;border-top:1px solid var(--linea)}
+  .ct-donde dl>div:last-child{border-bottom:1px solid var(--linea)}
+  .ct-donde dt,.ct-donde dd{font-size:1.125rem;margin:0}
+  .ct-donde dt{color:var(--ink)}
+  .ct-donde__mapa iframe{display:block;width:100%;height:340px;border:0}
+  .ct-donde__mapa .ct-btn{width:100%;margin-block:14px 18px}
+
+  /* Qué necesitas */
+  .ct-que{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(28px,4vw,56px)}
+  .ct-que a{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:68px;border-top:1px solid #cfc7ba;font-weight:700;font-size:1.1875rem;line-height:1.3;color:var(--ink)}
+  .ct-que a::after{content:'\203A';font-size:1.75rem;font-weight:400;line-height:1;color:var(--verde)}
+  .ct-que a:hover{color:var(--verde)}
+
+  /* Preguntas */
+  .ct-in.ct-faq{max-width:calc(820px + 2*clamp(20px,5vw,64px))}
+  .ct-faq details{border-top:1px solid var(--linea)}
+  .ct-faq details:last-of-type{border-bottom:1px solid var(--linea)}
+  .ct-faq summary{display:flex;justify-content:space-between;align-items:center;gap:18px;min-height:64px;padding-block:14px;cursor:pointer;list-style:none;font-weight:700;font-size:1.1875rem;line-height:1.35;color:var(--ink)}
+  .ct-faq summary::-webkit-details-marker{display:none}
+  .ct-faq summary::after{content:'+';flex:none;font-size:1.75rem;font-weight:400;line-height:1;color:var(--verde)}
+  .ct-faq details[open] summary::after{content:'\2013'}
+  .ct-faq details p{padding-bottom:18px;font-size:1.125rem}
+  .ct .ct-opina{margin-top:36px}
+
+  /* Barra fija del móvil: sale al dejar atrás los tres botones de arriba */
+  .ct-barra{display:none}
+  @media(max-width:860px){
+    .ct{margin-top:60px}
+    .ct p,.ct li,.ct dt,.ct dd{font-size:1.125rem}
+    .ct-hero{display:flex;flex-direction:column-reverse;min-height:0}
+    .ct-hero__foto{height:clamp(120px,calc(100svh - 512px),300px)}
+    .ct-hero__foto img{object-position:50% 4%}
+    .ct-nombres{gap:0;padding-top:52px;background:linear-gradient(to top,rgba(16,14,12,.92),rgba(16,14,12,.72) 45%,rgba(16,14,12,0))}
+    .ct .ct-nombres span{padding:0 16px 10px;background:none;font-size:1.5rem;color:#fff}
+    .ct-hero__txt{padding:14px 20px 20px}
+    .ct-hero__crumbs{display:none}
+    .ct-hero h1{font-size:clamp(2.5rem,11.4vw,3.25rem);margin-bottom:.2em}
+    .ct .ct-hero__fiable,.ct .ct-estado{font-size:1.0625rem;line-height:1.5}
+    .ct .ct-hero__lead{font-size:1.1875rem;line-height:1.35;margin-top:8px}
+    .ct-tres{gap:8px;margin-top:14px;max-width:none}
+    .ct-tres a{min-height:76px;font-size:1.0625rem}
+    .ct-movil{display:inline}
+    .ct-ancho{display:none}
+    .ct .ct-hero__alt{display:flex;justify-content:space-between;margin-top:6px}
+    .ct .aviso-cierre{padding:12px 20px 14px}
+    .ct-hero__alt a{display:flex;align-items:center;min-height:44px}
+    .ct-sec{padding-block:50px}
+    .ct-por{padding-top:44px}
+    .ct-por__in,.ct-voz__in,.ct-donde__in{grid-template-columns:minmax(0,1fr)}
+    .ct-por__in{gap:30px}
+    .ct-por img{height:auto;aspect-ratio:4/3;object-position:50% 40%}
+    .ct-por li{padding-block:18px}
+    .ct-h3{font-size:1.625rem}
+    .ct-voz__in{grid-template-rows:none;gap:22px}
+    .ct-cita--grande{grid-row:auto}
+    .ct-cita{padding-top:18px}
+    .ct-cita blockquote{font-size:1.4375rem}
+    .ct-cita--grande blockquote{font-size:1.6875rem}
+    .ct .ct-voz__mas{margin-top:26px}
+    #cita{scroll-margin-top:60px}
+    .ct [id="como-llegar"]{scroll-margin-top:60px}
+    .ct-hablar .ct-btn{flex:1 1 100%;margin-inline:10px}
+    .ct-donde__in{gap:26px}
+    .ct-donde img{aspect-ratio:4/3;object-position:50% 12%}
+    .ct-donde__mapa iframe{height:280px}
+    .ct-que{grid-template-columns:minmax(0,1fr)}
+    .ct-que li:last-child a{border-bottom:1px solid #cfc7ba}
+    .whatsapp-float{display:none}
+    body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+    .ct-barra{position:fixed;inset:auto 0 0;z-index:900;display:grid;grid-template-columns:1.25fr 1fr 1.1fr;background:#fff;box-shadow:0 -1px 0 #ddd7cd,0 -8px 24px rgba(0,0,0,.08);padding-bottom:env(safe-area-inset-bottom);transition:transform .25s,visibility .25s}
+    .ct-barra.is-fuera{transform:translateY(110%);visibility:hidden}
+    .ct-barra a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:68px;font-weight:700;font-size:1.0625rem;color:#1d1a17}
+    .ct-barra a+a{border-left:1px solid #ddd7cd}
+    .ct-barra a:first-child{background:#1d1a17;color:#fff}
+  }
+  @media(max-width:374px){.ct-tres a{font-size:1rem}}
+  /* Móvil bajo: la foto es más corta y los nombres no tapan las caras */
+  @media(max-width:860px) and (max-height:740px){.ct-nombres{padding-top:14px;background:linear-gradient(to top,rgba(16,14,12,.72),rgba(16,14,12,0))}.ct .ct-nombres span{padding-bottom:5px;font-size:1.25rem}}
+  @media(prefers-reduced-motion:reduce){.ct-barra{transition:none}}
+  </style>
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="favicon-16.png" type="image/png" sizes="16x16">
@@ -544,187 +707,220 @@
   <div class="mobile-overlay" id="mobile-overlay" aria-hidden="true"></div>
 
   <!-- MAIN -->
-  <main id="main-content">
+  <main id="main-content" class="ct">
 
-    <!-- Layout de dos columnas -->
-    <div class="contacto-layout" id="cita">
-
-      <!-- ── Cita Previa — Calendly ── -->
-      <div class="contacto-form-col">
-
-        <!-- Logotipo Panisse -->
-        <div class="cita-brand-mark">
-          <span class="cita-brand-mark__logo">Panisse <em>Óptica</em></span>
-          <span class="cita-brand-mark__line" aria-hidden="true"></span>
+    <section class="ct-hero" aria-label="Óptica en el centro de Lugo">
+      <div class="ct-hero__txt">
+        <nav class="breadcrumb ct-hero__crumbs" aria-label="Ruta de navegación">
+          <a href="/" class="breadcrumb__link">Inicio</a>
+          <span class="breadcrumb__sep" aria-hidden="true">›</span>
+          <span class="breadcrumb__current" aria-current="page">Contacto</span>
+        </nav>
+        <h1>Óptica en el<br><em>centro de Lugo</em></h1>
+        <p class="ct-hero__fiable"><span class="ct-estrella" aria-hidden="true">★</span>5,0 en Google · 59 reseñas</p>
+        <p class="ct-estado" id="ct-estado"><span class="ct-estado__punto" aria-hidden="true"></span><span id="ct-estado-texto">L–V 10:00–13:30 y 16:30–20:30 · Sáb 10:30–13:30</span></p>
+        <p class="ct-hero__lead">Félix te revisa la vista. Damla te ayuda a elegir la montura.</p>
+        <div class="ct-tres" id="ct-tres">
+          <a href="#cita"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="1"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Pedir cita</span></a>
+          <a href="tel:+34982301193"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.39 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="ct-movil">Llamar</span><span class="ct-ancho">982 30 11 93</span></a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Panisse%20%C3%93ptica%2C%20R%C3%BAa%20do%20Teatro%2C%20Lugo&amp;destination_place_id=ChIJ6aHuLcjPMQ0R4QDgQ1YDaGI" target="_blank" rel="noopener noreferrer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Cómo llegar</span></a>
         </div>
-
-        <span class="contacto-form-col__eyebrow">Reserva online · Lugo</span>
-        <h2 class="contacto-form-col__title">Tu cita,<br><em>a medida</em></h2>
-        <p class="contacto-form-col__desc">Elige el día y la hora que mejor te convenga. Sin esperas, sin llamadas. Confirmación inmediata en tu bandeja de entrada.</p>
-
-        <!-- Benefits — estilo editorial horizontal -->
-        <div class="cita-benefits-row" aria-label="Ventajas de reservar online">
-          <div class="cita-benefits-row__item">
-            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>Email instantáneo</span>
-          </div>
-          <span class="cita-benefits-row__sep" aria-hidden="true"></span>
-          <div class="cita-benefits-row__item">
-            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            <span>Sync iOS · Android</span>
-          </div>
-          <span class="cita-benefits-row__sep" aria-hidden="true"></span>
-          <div class="cita-benefits-row__item">
-            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            <span>Recordatorio 24h</span>
-          </div>
-        </div>
-
-        <!-- Cal.com inline widget -->
-        <div class="cita-cal-wrap">
-          <div id="cal-inline"></div>
-        </div>
-
-        <p class="cita-phone-fallback">¿Prefieres llamar? <a href="tel:+34982301193">982 30 11 93</a> &nbsp;·&nbsp; <a href="https://wa.me/34614296965?text=Hola%2C%20quiero%20pedir%20cita%20para%20una%20revisi%C3%B3n%20visual" target="_blank" rel="noopener noreferrer" onclick="if(typeof gtag==='function'){gtag('event','generate_lead',{event_category:'WhatsApp',event_label:'calendario:contacto'})}">WhatsApp</a></p>
-        <script>
-          (function(C,A,L){let p=function(a,ar){a.q.push(ar);};let d=C.document;C.Cal=C.Cal||function(){let cal=C.Cal;let ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true;}if(ar[0]===L){const api=function(){p(api,arguments);};const ns=ar[1];api.q=[];if(typeof ns==="string"){cal.ns[ns]=api;p(api,ar);p(cal,["initNamespace",ns]);}else p(cal,ar);return;}p(cal,ar);};})(window,"https://citas.panisse.es/embed/embed.js","init");
-          Cal("init", {origin:"https://citas.panisse.es"});
-          // Origen de la visita (solo los utm_* del enlace) para que quede en la reserva. No se guarda nada en el navegador.
-          var calConfig = {"layout":"month_view"};
-          new URLSearchParams(location.search).forEach(function(v, k) { if (/^utm_(source|medium|campaign|term|content)$/.test(k)) calConfig[k] = v; });
-          Cal("inline", {
-            elementOrSelector: "#cal-inline",
-            config: calConfig,
-            calLink: "panisse/estudio-visual"
-          });
-          Cal("ui", {"hideEventTypeDetails":false,"layout":"month_view"});
-
-          // Escuchar el éxito de reserva en Cal.com para disparar los píxeles de conversión.
-          // La reserva tiene su propio evento (cita_reservada) para no mezclarse con los clics de WhatsApp (generate_lead).
-          var citaMedida = false;
-          Cal("on", {
-            action: "bookingSuccessful",
-            callback: function(e) {
-              if (citaMedida) return;
-              citaMedida = true;
-              if (typeof window.fbq === "function") {
-                window.fbq("track", "Lead", {
-                  content_name: "Reserva de Cita Previa (Cal.com)",
-                  status: "success"
-                });
-                window.fbq("track", "Schedule", { content_name: "Revisión visual (Cal.com)" });
-              }
-              if (typeof window.gtag === "function") {
-                window.gtag("event", "cita_reservada", {
-                  event_category: "Cita",
-                  event_label: "Reserva de Cita Previa (Cal.com)"
-                });
-                // Conversión de Google Ads «Cita reservada (Cal.com)»
-                window.gtag("event", "conversion", { send_to: "AW-18003465740/2ymQCKqYvKQdEIys3IhD" });
-              }
-            }
-          });
-        </script>
-
+        <p class="ct-hero__alt"><a href="tel:+34982301193">982 30 11 93</a><a href="https://wa.me/34614296965?text=Hola%2C%20quiero%20pedir%20cita%20para%20una%20revisi%C3%B3n%20visual" target="_blank" rel="noopener noreferrer" onclick="if(typeof gtag==='function'){gtag('event','generate_lead',{event_category:'WhatsApp',event_label:'arriba:contacto'})}">WhatsApp</a></p>
       </div>
+      <div class="ct-hero__foto">
+        <picture>
+          <source media="(max-width: 860px)" type="image/avif" srcset="assets/img/nosotros/felix-damla-mostrador-movil.avif" width="808" height="615">
+          <source media="(max-width: 860px)" srcset="assets/img/nosotros/felix-damla-mostrador-movil.webp" width="808" height="615">
+          <source type="image/avif" srcset="assets/img/nosotros/felix-damla-mostrador.avif" width="1128" height="1150">
+          <img src="assets/img/nosotros/felix-damla-mostrador.webp" alt="Félix Salvador Pérez y Damla Can Asan, cada uno en el mostrador de Panisse Óptica en Lugo" width="1128" height="1150" fetchpriority="high">
+        </picture>
+        <p class="ct-nombres" aria-hidden="true"><span>Félix</span><span>Damla</span></p>
+      </div>
+    </section>
 
-      <!-- ── Info tiendas ── -->
-      <div class="contacto-info">
-        <span class="contacto-info__eyebrow">Nuestra tienda</span>
-        <h1 class="contacto-info__title">Ven a<br><em>conocernos</em></h1>
+    <script>
+    (function () {
+      // Horario de Panisse (igual que openingHoursSpecification).
+      var H = { 1: [[600, 810], [990, 1230]], 2: [[600, 810], [990, 1230]], 3: [[600, 810], [990, 1230]],
+                4: [[600, 810], [990, 1230]], 5: [[600, 810], [990, 1230]], 6: [[630, 810]] };
+      // Días de cierre completo: los rellena tools/build.mjs con data/cierres.json (la lista se edita allí).
+      var CIERRES = [];
+      var DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+      var DIA = 864e5;
+      function hm(m) { return Math.floor(m / 60) + ':' + ('0' + m % 60).slice(-2); }
+      function iso(t) { return new Date(t).toISOString().slice(0, 10); }
+      // Festivos generales (sin confirmar si la tienda cierra): ese día no se afirma nada y queda el horario semanal.
+      function festivo(t) {
+        var f = new Date(t), y = f.getUTCFullYear(), mo = f.getUTCMonth() + 1, d = f.getUTCDate();
+        var fijos = ['1-1', '1-6', '5-1', '5-17', '7-25', '8-15', '10-12', '11-1', '12-6', '12-8', '12-25'];
+        if (fijos.indexOf(mo + '-' + d) > -1) return true;
+        var a = y % 19, b = Math.floor(y / 100), c = y % 100, e = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((8 * b + 13) / 25)) / 3) + 15) % 30;
+        var g = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - e - (c % 4)) % 7, h = e + g - 7 * Math.floor((a + 11 * e + 22 * g) / 451);
+        var pas = Date.UTC(y, Math.floor((h + 114) / 31) - 1, (h + 114) % 31 + 1);
+        return t === pas - 3 * DIA || t === pas - 2 * DIA;
+      }
+      function cierre(t) { return CIERRES.indexOf(iso(t)) > -1; }
+      try {
+        var p = {};
+        new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' })
+          .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+        var t0 = Date.UTC(+p.year, +p.month - 1, +p.day), wd = new Date(t0).getUTCDay();
+        var now = +p.hour * 60 + +p.minute, txt = '', abierto = false, cerradoHoy = cierre(t0);
+        if (!cerradoHoy && festivo(t0)) return;
+        var hoy = cerradoHoy ? [] : (H[wd] || []);
+        for (var i = 0; i < hoy.length; i++) {
+          if (now >= hoy[i][0] && now < hoy[i][1]) { abierto = true; txt = 'Abierto ahora · hasta las ' + hm(hoy[i][1]); break; }
+          if (now < hoy[i][0]) { txt = 'Cerrado · abrimos hoy a las ' + hm(hoy[i][0]); break; }
+        }
+        if (!txt) {
+          for (var k = 1; k <= 30 && !txt; k++) {
+            var t = t0 + k * DIA, w = new Date(t).getUTCDay();
+            if (!H[w] || cierre(t)) continue;
+            if (festivo(t)) return; // no sabemos si ese festivo abrimos: se deja el horario semanal
+            txt = (cerradoHoy ? 'Hoy cerrado' : 'Cerrado') + ' · abrimos ' +
+              (k === 1 ? 'mañana' : 'el ' + DIAS[w] + (k > 6 ? ' ' + new Date(t).getUTCDate() : '')) + ' a las ' + hm(H[w][0][0]);
+          }
+          if (!txt) return;
+        }
+        // Si ese día no se afirma nada, se queda el horario semanal que ya está escrito.
+        document.getElementById('ct-estado-texto').textContent = txt;
+        document.getElementById('ct-estado').classList.add(abierto ? 'is-open' : 'is-closed');
+      } catch (e) {}
+    })();
+    </script>
 
-        <div class="contacto-tienda" id="lugo">
-          <p class="contacto-tienda__name">Panisse Óptica — Lugo</p>
-          <address class="contacto-tienda__address">
-            Rúa do Teatro, Bajo 2<br>
-            27001 Lugo
-          </address>
-          <ul class="contacto-tienda__details">
+    <!-- AVISO-CIERRES -->
+
+    <section class="ct-sec ct-por" aria-labelledby="ct-por-t">
+      <div class="ct-in ct-por__in">
+        <div>
+          <h2 class="ct-h2" id="ct-por-t">¿Por qué <em>venir aquí?</em></h2>
+          <ul>
             <li>
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.39 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              <a href="tel:+34982301193">982 30 11 93</a>
+              <h3 class="ct-h3">Siempre te revisa un óptico-optometrista</h3>
+              <p>Félix hace cada revisión personalmente y sin prisas. Somos Centro ZEISS Vision Expert. <a href="revision-visual-lugo.html">Qué incluye la revisión</a></p>
             </li>
             <li>
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              <a href="mailto:info@panisse.es">info@panisse.es</a>
+              <h3 class="ct-h3">Adaptación garantizada en tus progresivos</h3>
+              <p>Si la graduación no se ajusta o no te adaptas bien, se cambia y se ajusta lo que haga falta. <a href="lentes-progresivas-lugo.html">Ver gafas progresivas</a></p>
             </li>
             <li>
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              <span>L–V 10:00–13:30 / 16:30–20:30<br>Sábado 10:30–13:30<br>Domingo cerrado</span>
-            </li>
-            <li>
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <a href="https://www.google.com/maps/place/?q=place_id:ChIJ6aHuLcjPMQ0R4QDgQ1YDaGI" target="_blank" rel="noopener noreferrer">Ver en Google Maps</a>
+              <h3 class="ct-h3">Monturas que no hay en otra óptica de Lugo</h3>
+              <p>ic! berlin, Einstoffen, GLARE y Antica Occhialeria, entre más de 400 modelos. <a href="gafas-de-diseno-lugo.html">Ver gafas de diseño</a></p>
             </li>
           </ul>
-          <!-- AVISO-CIERRES -->
-          <div class="contacto-map">
-            <iframe
-              src="https://www.google.com/maps/embed/v1/place?key=AIzaSyBMsjgOrtxhgqZrPyPezM8j866ss1Cek-I&q=place_id:ChIJ6aHuLcjPMQ0R4QDgQ1YDaGI&language=es&zoom=17"
-              width="100%"
-              height="280"
-              style="border:none;display:block;"
-              allowfullscreen=""
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              title="Mapa de Panisse Óptica — Rúa do Teatro, Bajo 2, Lugo"
-            ></iframe>
-          </div>
-          <a href="https://search.google.com/local/writereview?placeid=ChIJ6aHuLcjPMQ0R4QDgQ1YDaGI" target="_blank" rel="noopener noreferrer" class="contacto-review-link" onclick="if(typeof gtag==='function'){gtag('event','click',{event_category:'Reviews',event_label:'Google Review CTA'})}">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-            Déjanos tu opinión en Google
-          </a>
-          <div class="contacto-llegar" id="como-llegar">
-            <h2 class="contacto-tienda__name">Cómo llegar</h2>
-            <p class="contacto-llegar__text">Estamos en el centro histórico de Lugo, dentro de la Muralla, en Rúa do Teatro. Si vienes en coche, los aparcamientos más cercanos son el <strong>Parking Anxel Fole</strong> y el <strong>Parking de Santo Domingo</strong>, a pocos minutos a pie de la tienda.</p>
-          </div>
         </div>
+        <img src="assets/img/nosotros/expositor-monturas.webp" alt="Monturas de autor en los estantes de Panisse Óptica, en el centro de Lugo" width="900" height="1125" loading="lazy">
       </div>
+    </section>
 
-    </div><!-- /.contacto-layout -->
+    <section class="ct-sec ct-voz" aria-labelledby="ct-voz-t">
+      <div class="ct-in">
+        <h2 class="ct-h2" id="ct-voz-t">Lo que cuentan <em>quienes ya vinieron</em></h2>
+        <div class="ct-voz__in">
+          <figure class="ct-cita ct-cita--grande">
+            <blockquote>«Félix y Damla dan el que para mí es el mejor servicio de óptica de todo Lugo […] Primeras marcas difíciles de encontrar, recomendaciones honestas y variedad en el diseño.»</blockquote>
+            <figcaption>Arturo Centeno Alonso · Noviembre de 2026</figcaption>
+          </figure>
+          <figure class="ct-cita">
+            <blockquote>«Trato personal que no encuentras en las grandes cadenas que hay cerca.»</blockquote>
+            <figcaption>Jose M. Viguín · Agosto de 2026</figcaption>
+          </figure>
+          <figure class="ct-cita">
+            <blockquote>«Me orientó muy bien para elegir la montura y la graduación fue perfecta»</blockquote>
+            <figcaption>Nieves Dios Ramallo · Junio de 2026</figcaption>
+          </figure>
+        </div>
+        <p class="ct-voz__mas"><span class="ct-estrella" aria-hidden="true">★</span> 5,0 de media con 59 reseñas en Google. <a href="index.html#resenas-heading">Leer más reseñas</a></p>
+      </div>
+    </section>
 
-    <!-- PREGUNTAS FRECUENTES -->
-    <section class="servicio-section servicio-section--alt" id="preguntas-frecuentes">
-      <div class="container">
-        <header class="section-header">
-          <p class="section-header__label">Preguntas frecuentes</p>
-          <h2 class="section-header__title">Panisse Óptica<br><em>en Lugo</em></h2>
-        </header>
-        <div style="max-width:760px;margin:2rem auto 0;">
+    <section class="servicios-cta servicios-cta--cita ct-reserva" id="cita" aria-labelledby="ct-cita-t">
+      <div class="container servicios-cta__inner">
+        <h2 class="servicios-cta__title" id="ct-cita-t">Pide cita para <em>revisarte la vista</em></h2>
+        <p class="servicios-cta__desc">Elige el día y la hora. Te llega la confirmación por correo.</p>
+        <div class="cita-inline">
+          <div id="cal-inline"><p class="cita-inline__cargando">Cargando el calendario… Si no aparece, <a href="https://citas.panisse.es/panisse/estudio-visual">abre aquí la reserva</a>.</p></div>
+        </div>
+        <div class="ct-hablar">
+          <p>¿Prefieres hablar con nosotros?</p>
+          <a href="tel:+34982301193" class="ct-btn ct-btn--claro"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.39 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Llamar al 982 30 11 93</a>
+          <a href="https://wa.me/34614296965?text=Hola%2C%20quiero%20pedir%20cita%20para%20una%20revisi%C3%B3n%20visual" class="ct-btn ct-btn--linea-clara" target="_blank" rel="noopener noreferrer" onclick="if(typeof gtag==='function'){gtag('event','generate_lead',{event_category:'WhatsApp',event_label:'calendario:contacto'})}"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>Escribir por WhatsApp</a>
+        </div>
+        <p class="ct-sincita">Para ver y probar monturas no hace falta cita: pasa cuando quieras en horario de tienda.</p>
+      </div>
+    </section>
 
-          <details style="border-bottom:1px solid var(--color-border,#e0dbd4);padding:1rem 0">
-            <summary style="font-weight:600;cursor:pointer;list-style:none">¿Dónde está Panisse Óptica en Lugo?</summary>
-            <p style="margin-top:.75rem">Estamos en Rúa do Teatro, Bajo 2, 27001 Lugo, en el centro histórico y dentro de la Muralla. Si vienes en coche, tienes cerca los aparcamientos de Anxel Fole y Santo Domingo.</p>
-          </details>
-
-          <details style="border-bottom:1px solid var(--color-border,#e0dbd4);padding:1rem 0">
-            <summary style="font-weight:600;cursor:pointer;list-style:none">¿Cuál es el horario de la óptica?</summary>
-            <p style="margin-top:.75rem">De lunes a viernes, de 10:00 a 13:30 y de 16:30 a 20:30; los sábados, de 10:30 a 13:30; los domingos cerramos. Los días de cierre por festivo los avisamos en la portada y en nuestra ficha de Google.</p>
-          </details>
-
-          <details style="border-bottom:1px solid var(--color-border,#e0dbd4);padding:1rem 0">
-            <summary style="font-weight:600;cursor:pointer;list-style:none">¿Cómo puedo pedir cita para una revisión visual?</summary>
-            <p style="margin-top:.75rem">Puedes reservar online en el calendario de esta página, llamar al 982 30 11 93 o escribirnos por WhatsApp. La revisión la hace un óptico-optometrista colegiado.</p>
-          </details>
-
-          <details style="border-bottom:1px solid var(--color-border,#e0dbd4);padding:1rem 0">
-            <summary style="font-weight:600;cursor:pointer;list-style:none">¿Qué incluye la revisión visual?</summary>
-            <p style="margin-top:.75rem">Una revisión visual completa con tecnología ZEISS, que incluye fondo de ojo con oftalmoscopio y lámpara de hendidura. Si vemos alguna señal que deba mirar un médico, te derivamos al oftalmólogo: en la óptica no se diagnostican enfermedades.</p>
-          </details>
-
-          <details style="border-bottom:1px solid var(--color-border,#e0dbd4);padding:1rem 0">
-            <summary style="font-weight:600;cursor:pointer;list-style:none">¿Qué marcas de gafas tenéis en Lugo?</summary>
-            <p style="margin-top:.75rem">Más de 400 modelos en tienda. Somos la única óptica de Lugo con ic! berlin, Einstoffen y GLARE, y los únicos en Galicia con Antica Occhialeria, además de nuestra colección propia Panisse. Somos distribuidores oficiales de las marcas que vendemos, como Ray-Ban, Emporio Armani o Swarovski.</p>
-          </details>
-
-          <details style="border-bottom:1px solid var(--color-border,#e0dbd4);padding:1rem 0">
-            <summary style="font-weight:600;cursor:pointer;list-style:none">¿Hacéis gafas progresivas y gafas de sol graduadas?</summary>
-            <p style="margin-top:.75rem">Sí. Adaptamos gafas progresivas personalizadas con lentes ZEISS, Varilux y otras, y graduamos gafas de sol, también en progresivo.</p>
-          </details>
+    <section class="ct-sec ct-donde" id="como-llegar" aria-labelledby="ct-donde-t">
+      <div class="ct-in">
+        <h2 class="ct-h2" id="ct-donde-t">Cómo <em>llegar</em></h2>
+        <div class="ct-donde__in" id="lugo">
+          <img src="assets/img/nosotros/fachada-rua-do-teatro.webp" alt="Fachada de Panisse Óptica en Rúa do Teatro, Bajo 2, Lugo" width="760" height="950" loading="lazy">
+          <div class="ct-donde__datos">
+            <address>Rúa do Teatro, Bajo&nbsp;2<br>27001 Lugo</address>
+            <p>Estamos en el centro histórico de Lugo, dentro de la Muralla.</p>
+            <h3>Horario</h3>
+            <dl>
+              <div><dt>Lunes a viernes</dt><dd>10:00–13:30 y 16:30–20:30</dd></div>
+              <div><dt>Sábado</dt><dd>10:30–13:30</dd></div>
+              <div><dt>Domingo</dt><dd>Cerrado</dd></div>
+            </dl>
+            <h3>Si vienes en coche</h3>
+            <p>Los aparcamientos más cercanos son el <strong>Parking Anxel Fole</strong> y el <strong>Parking de Santo Domingo</strong>, a pocos minutos a pie. Parking incluido con tu compra.</p>
+          </div>
+          <div class="ct-donde__mapa">
+            <iframe src="https://www.google.com/maps/embed/v1/place?key=AIzaSyBMsjgOrtxhgqZrPyPezM8j866ss1Cek-I&q=place_id:ChIJ6aHuLcjPMQ0R4QDgQ1YDaGI&language=es&zoom=17" width="100%" height="340" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa de Panisse Óptica — Rúa do Teatro, Bajo 2, Lugo" ></iframe>
+            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Panisse%20%C3%93ptica%2C%20R%C3%BAa%20do%20Teatro%2C%20Lugo&amp;destination_place_id=ChIJ6aHuLcjPMQ0R4QDgQ1YDaGI" class="ct-btn ct-btn--linea" target="_blank" rel="noopener noreferrer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Cómo llegar con Google Maps</a>
+            <p>Teléfono: <a href="tel:+34982301193">982 30 11 93</a><br>Correo: <a href="mailto:info@panisse.es">info@panisse.es</a></p>
+          </div>
         </div>
       </div>
     </section>
 
+    <section class="ct-sec ct-sec--crema" aria-labelledby="ct-que-t">
+      <div class="ct-in">
+        <h2 class="ct-h2" id="ct-que-t">¿Qué <em>necesitas?</em></h2>
+        <ul class="ct-que">
+          <li><a href="revision-visual-lugo.html">Revisarme la vista</a></li>
+          <li><a href="gafas-graduadas-lugo.html">Gafas graduadas</a></li>
+          <li><a href="lentes-progresivas-lugo.html">Gafas progresivas</a></li>
+          <li><a href="gafas-de-sol-lugo.html">Gafas de sol</a></li>
+          <li><a href="lentes-de-contacto-lugo.html">Lentillas</a></li>
+          <li><a href="reparacion-gafas-lugo.html">Arreglar unas gafas</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="ct-sec" id="preguntas-frecuentes" aria-labelledby="ct-faq-t">
+      <div class="ct-in ct-faq">
+        <h2 class="ct-h2" id="ct-faq-t">Preguntas <em>frecuentes</em></h2>
+          <details>
+            <summary>¿Dónde está Panisse Óptica en Lugo?</summary>
+            <p>Estamos en Rúa do Teatro, Bajo 2, 27001 Lugo, en el centro histórico y dentro de la Muralla. Si vienes en coche, tienes cerca los aparcamientos de Anxel Fole y Santo Domingo.</p>
+          </details>
+          <details>
+            <summary>¿Cuál es el horario de la óptica?</summary>
+            <p>De lunes a viernes, de 10:00 a 13:30 y de 16:30 a 20:30; los sábados, de 10:30 a 13:30; los domingos cerramos. Los días de cierre por festivo los avisamos en la portada y en nuestra ficha de Google.</p>
+          </details>
+          <details>
+            <summary>¿Cómo puedo pedir cita para una revisión visual?</summary>
+            <p>Puedes reservar online en el calendario de esta página, llamar al 982 30 11 93 o escribirnos por WhatsApp. La revisión la hace un óptico-optometrista colegiado.</p>
+          </details>
+          <details>
+            <summary>¿Qué incluye la revisión visual?</summary>
+            <p>Una revisión visual completa con tecnología ZEISS, que incluye fondo de ojo con oftalmoscopio y lámpara de hendidura. Si vemos alguna señal que deba mirar un médico, te derivamos al oftalmólogo: en la óptica no se diagnostican enfermedades.</p>
+          </details>
+          <details>
+            <summary>¿Qué marcas de gafas tenéis en Lugo?</summary>
+            <p>Más de 400 modelos en tienda. Somos la única óptica de Lugo con ic! berlin, Einstoffen y GLARE, y los únicos en Galicia con Antica Occhialeria, además de nuestra colección propia Panisse. Somos distribuidores oficiales de las marcas que vendemos, como Ray-Ban, Emporio Armani o Swarovski.</p>
+          </details>
+          <details>
+            <summary>¿Hacéis gafas progresivas y gafas de sol graduadas?</summary>
+            <p>Sí. Adaptamos gafas progresivas personalizadas con lentes ZEISS, Varilux y otras, y graduamos gafas de sol, también en progresivo.</p>
+          </details>
+        <p class="ct-opina">¿Ya nos conoces? <a href="https://search.google.com/local/writereview?placeid=ChIJ6aHuLcjPMQ0R4QDgQ1YDaGI" target="_blank" rel="noopener noreferrer" onclick="if(typeof gtag==='function'){gtag('event','click',{event_category:'Reviews',event_label:'Google Review CTA'})}">Déjanos tu opinión en Google</a></p>
+      </div>
+    </section>
   </main>
 
   <!-- FOOTER -->
@@ -831,6 +1027,13 @@
     </div>
   </footer>
 
+  <!-- Barra fija del móvil -->
+  <nav class="ct-barra" id="ct-barra" aria-label="Pedir cita o contactar">
+    <a href="#cita">Pedir cita</a>
+    <a href="tel:+34982301193"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.39 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Llamar</a>
+    <a href="https://wa.me/34614296965?text=Hola%2C%20quiero%20pedir%20cita%20para%20una%20revisi%C3%B3n%20visual" target="_blank" rel="noopener noreferrer" onclick="if(typeof gtag==='function'){gtag('event','generate_lead',{event_category:'WhatsApp',event_label:'barra:contacto'})}"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>WhatsApp</a>
+  </nav>
+
   <a
     href="https://wa.me/34614296965?text=Hola%2C%20quiero%20pedir%20cita%20para%20una%20revisi%C3%B3n%20visual"
     class="whatsapp-float"
@@ -844,13 +1047,70 @@
     <span class="whatsapp-float__tooltip">WhatsApp</span>
   </a>
   <script src="assets/js/main.min.js?v=14" defer></script>
+  <!-- ── Calendario de citas Cal.com dentro de la página (#cita) y barra del móvil ── -->
+  <script>
+    (function () {
+      var barra = document.getElementById("ct-barra"), tres = document.getElementById("ct-tres"), caja = document.getElementById("cal-inline"), cargado = false;
+      var hayIO = "IntersectionObserver" in window;
+      if (hayIO) new IntersectionObserver(function (e) { barra.classList.toggle("is-fuera", e[0].isIntersecting); }).observe(tres);
+      function cargarCal() {
+        if (cargado) return;
+        cargado = true;
+        (function(C,A,L){let p=function(a,ar){a.q.push(ar);};let d=C.document;C.Cal=C.Cal||function(){let cal=C.Cal;let ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true;}if(ar[0]===L){const api=function(){p(api,arguments);};const ns=ar[1];api.q=[];if(typeof ns==="string"){cal.ns[ns]=api;p(api,ar);p(cal,["initNamespace",ns]);}else p(cal,ar);return;}p(cal,ar);};})(window,"https://citas.panisse.es/embed/embed.js","init");
+        Cal("init", {origin:"https://citas.panisse.es"});
+        // Origen de la visita (solo los utm_* del enlace) para que quede en la reserva. No se guarda nada en el navegador.
+        var calConfig = {"layout":"month_view"};
+        new URLSearchParams(location.search).forEach(function(v, k) { if (/^utm_(source|medium|campaign|term|content)$/.test(k)) calConfig[k] = v; });
+        Cal("inline", {
+          elementOrSelector: "#cal-inline",
+          config: calConfig,
+          calLink: "panisse/estudio-visual"
+        });
+        // Sin la ficha del evento: en el móvil los días salen nada más llegar al calendario.
+        Cal("ui", {"hideEventTypeDetails":true,"layout":"month_view"});
+        Cal("on", { action: "linkReady", callback: function () { var m = caja.querySelector(".cita-inline__cargando"); if (m) m.remove(); } });
+
+        // Escuchar el éxito de reserva en Cal.com para disparar los píxeles de conversión.
+        // La reserva tiene su propio evento (cita_reservada) para no mezclarse con los clics de WhatsApp (generate_lead).
+        var citaMedida = false;
+        Cal("on", {
+          action: "bookingSuccessful",
+          callback: function(e) {
+            if (citaMedida) return;
+            citaMedida = true;
+            if (typeof window.fbq === "function") {
+              window.fbq("track", "Lead", {
+                content_name: "Reserva de Cita Previa (Cal.com)",
+                status: "success"
+              });
+              window.fbq("track", "Schedule", { content_name: "Revisión visual (Cal.com)" });
+            }
+            if (typeof window.gtag === "function") {
+              window.gtag("event", "cita_reservada", {
+                event_category: "Cita",
+                event_label: "Reserva de Cita Previa (Cal.com)"
+              });
+              // Conversión de Google Ads «Cita reservada (Cal.com)»
+              window.gtag("event", "conversion", { send_to: "AW-18003465740/2ymQCKqYvKQdEIys3IhD" });
+            }
+          }
+        });
+      }
+      // Se carga al acercarse al calendario (o al pulsar un botón de cita), para no frenar la página.
+      document.querySelectorAll('a[href="#cita"]').forEach(function (a) { a.addEventListener("click", cargarCal); });
+      if (/^#(cita|cal-inline)$/.test(location.hash) || !hayIO) { cargarCal(); return; }
+      var io = new IntersectionObserver(function (ents) {
+        if (ents.some(function (x) { return x.isIntersecting; })) { io.disconnect(); cargarCal(); }
+      }, { rootMargin: "900px 0px" });
+      io.observe(caja);
+    })();
+  </script>
 
   <!-- ── Google Translate ── -->
   <style>
     .goog-te-banner-frame,iframe.skiptranslate{display:none!important;}
     body,body.translated-ltr,body.translated-rtl{top:0!important;margin-top:0!important;}
     .goog-te-gadget,#goog-gt-tt{display:none!important;}
-    .contacto-review-link{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:10px 16px;background:#4285f4;color:#fff;border-radius:6px;font-size:.8125rem;font-weight:600;letter-spacing:.04em;text-decoration:none;transition:background .2s}.contacto-review-link:hover{background:#3367d6}
   </style>
   <div id="google_translate_element" style="display:none" aria-hidden="true"></div>
   <script>

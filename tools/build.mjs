@@ -360,15 +360,15 @@ for (const [file, [gridId, slug]] of Object.entries(BRAND_GRIDS)) {
   write(f, setInner(read(f), "sol-grid", pick.map(p => renderCard(p, { listitem: true })).join("") + "\n        "));
 }
 
-// ── 3b. Días de cierre (data/cierres.json): franja "Abierto ahora" de la portada y datos estructurados ──
+// ── 3b. Días de cierre (data/cierres.json): «Abierto ahora» de la portada y de contacto, y datos estructurados ──
 let cierresSchema = 0;
 {
   const { cierres, aviso } = JSON.parse(read(path.join(ROOT, 'data/cierres.json')));
   for (const d of cierres) if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || isNaN(Date.parse(d))) throw new Error(`data/cierres.json: fecha no válida: ${d}`);
   // TODAY va en UTC, que nunca va por delante de Madrid: no se pierde el cierre de hoy.
   const futuros = [...new Set(cierres)].filter(d => d >= TODAY).sort();
-  const idx = path.join(OUT, 'index.html');
-  write(idx, must(read(idx), /var CIERRES = \[\];/, `var CIERRES = ${JSON.stringify(futuros)};`, 'var CIERRES en index.html'));
+  for (const f of ['index.html', 'contacto.html'].map(x => path.join(OUT, x)))
+    write(f, must(read(f), /var CIERRES = \[\];/, `var CIERRES = ${JSON.stringify(futuros)};`, `var CIERRES en ${path.basename(f)}`));
   // Aviso visible en la portada y en contacto (tools/aviso-cierres.html), en el hueco <!-- AVISO-CIERRES -->
   let bloque = '';
   if (aviso) {
