@@ -267,7 +267,7 @@
     "reviewedBy": {
       "@id": "https://panisse.es/#felix"
     },
-    "dateModified": "2026-12-18"
+    "dateModified": "2026-12-22"
   },
   {
     "@context": "https://schema.org",
@@ -358,6 +358,178 @@
 ]}
 </script>
 
+  <link rel="preload" as="image" type="image/avif" media="(max-width: 860px)" imagesrcset="assets/img/servicios/progresivas-felix-gabinete-movil-740.avif 740w, assets/img/servicios/progresivas-felix-gabinete-movil-900.avif 900w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" media="(min-width: 861px)" href="assets/img/servicios/progresivas-felix-gabinete.avif" fetchpriority="high">
+  <style id="pg-css">
+  /* Gafas progresivas: página ordenada por las preguntas de quien va a decidir. Letra grande y botones altos. */
+  .pg{--ink:#1d1a17;--txt:#37332e;--crema:#f6f3ee;--linea:#ddd7cd;--verde:#47706a;background:#fff;color:var(--txt);margin-top:72px}
+  .pg p,.pg li,.pg dd{font-size:1.1875rem;line-height:1.6;color:var(--txt)}
+  .pg a{text-underline-offset:4px}
+  .pg p a:not(.pg-btn),.pg-datos a{color:var(--ink);text-decoration:underline;text-decoration-color:#8aafa9;text-decoration-thickness:2px}
+  .pg-in{max-width:1200px;margin-inline:auto;padding-inline:clamp(20px,5vw,64px)}
+  .pg-sec{padding-block:clamp(56px,8vw,112px)}
+  .pg-sec--crema{background:var(--crema)}
+  /* Lo que va detrás de la cita no se coloca hasta que hace falta: la primera pantalla sale antes. Solo detrás, para que el botón de cita caiga en su sitio */
+  #reservar~*,.pg~.footer{content-visibility:auto;contain-intrinsic-size:auto 800px}
+  .pg-h2{font-family:var(--font-display);font-weight:600;font-size:clamp(2.375rem,4.6vw,3.625rem);line-height:1.04;letter-spacing:-.005em;color:var(--ink);margin-bottom:.55em;text-wrap:balance}
+  .pg-h2 em{font-style:italic;color:var(--verde)}
+  .pg-h3{font-family:var(--font-display);font-weight:600;font-size:1.625rem;line-height:1.15;color:var(--ink);margin-bottom:.3em}
+  .pg-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:8px 30px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;font-weight:700;font-size:1.125rem;line-height:1.2;text-align:center;transition:background .25s,color .25s}
+  .pg-btn:hover{background:#3a352f}
+  .pg-btn--linea{background:transparent;color:var(--ink)}
+  .pg-btn--linea:hover{background:var(--ink);color:#fff}
+  .pg-btn--claro{background:#fff;border-color:#fff;color:var(--ink)}
+  .pg-btn--claro:hover{background:#c7dbd6;border-color:#c7dbd6;color:var(--ink)}
+  .pg-btn--linea-clara{background:transparent;border-color:rgba(255,255,255,.55);color:#fff}
+  .pg-btn--linea-clara:hover{background:#fff;color:var(--ink)}
+  .pg-btn svg{flex:none}
+  .pg a:focus-visible,.pg summary:focus-visible,.pg-barra a:focus-visible{outline:3px solid #47706a;outline-offset:3px}
+  .pg-cita{margin:0}
+  .pg-cita blockquote{font-family:var(--font-display);font-style:italic;font-weight:600;font-size:1.5rem;line-height:1.3;color:var(--ink)}
+  .pg-cita figcaption{margin-top:14px;font-size:1rem;line-height:1.5;color:#55504a}
+  .pg-estrellas{color:#a8741a;letter-spacing:.12em}
+
+  /* Cabecera */
+  .pg-hero{background:var(--crema);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,46%);min-height:min(680px,calc(100svh - 72px))}
+  .pg-hero__txt{display:flex;flex-direction:column;justify-content:center;padding:56px clamp(32px,5vw,72px) 56px max(clamp(20px,5vw,64px),calc((100vw - 1200px)/2 + 64px))}
+  .pg-hero__crumbs{margin-bottom:26px}
+  .pg-hero h1{font-family:var(--font-display);font-weight:600;font-size:clamp(3rem,4.7vw,4.625rem);line-height:1;letter-spacing:-.01em;color:var(--ink);margin-bottom:.35em}
+  .pg-hero h1 em{font-style:italic;color:var(--verde)}
+  .pg .pg-hero__lead{font-size:1.375rem;line-height:1.5;color:var(--ink);max-width:30em}
+  .pg-hero__lead strong{display:block;margin-bottom:.35em}
+  .pg-hero__btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .pg-hero__foto{position:relative;overflow:hidden;background:#d5d0c7}
+  .pg-hero__foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 15%}
+  .pg .pg-hero__fiable{margin-top:26px;font-size:1.0625rem;color:var(--ink)}
+  .pg .pg-hero__zeiss{font-size:1.0625rem;color:var(--ink)}
+  /* Pantallas bajas: que el aviso de cookies no tape los botones */
+  @media(min-width:861px) and (max-height:840px){.pg-hero__txt{justify-content:flex-start;padding-block:36px 40px}.pg-hero__crumbs{margin-bottom:18px}.pg-hero__btns{margin-top:24px}}
+
+  /* Reseñas */
+  .pg-voz{background:#dbe8e4}
+  .pg-voz__tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px)}
+  .pg-voz .pg-cita{border-top:1px solid #a9c4bd;padding-top:22px}
+  .pg-voz blockquote{font-size:1.5625rem;line-height:1.27;text-wrap:pretty}
+  .pg-voz figcaption{color:#3d4a47}
+  .pg-voz .pg-voz__mas{margin-top:34px;color:var(--ink)}
+
+  /* Quién */
+  .pg-quien{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(40px,6vw,88px);align-items:center}
+  .pg-caras{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,28px)}
+  .pg-caras figure{margin:0}
+  .pg-caras img{width:100%;aspect-ratio:3/4;object-fit:cover}
+  .pg-caras figcaption{margin-top:14px;font-size:1.0625rem;line-height:1.45;color:var(--txt)}
+  .pg-caras strong{display:block;font-family:var(--font-display);font-size:1.5rem;font-weight:600;line-height:1.1;color:var(--ink);margin-bottom:6px}
+  .pg-datos{list-style:none;margin:22px 0 0}
+  .pg-datos li{padding-block:13px;border-top:1px solid var(--linea);color:var(--ink)}
+  .pg-datos li:last-child{border-bottom:1px solid var(--linea)}
+
+  /* Garantía */
+  .pg-gar{background:#17171a}
+  .pg-gar__in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:center}
+  .pg-gar .pg-h2{color:#fff}
+  .pg-gar .pg-h2 em{color:#c7dbd6}
+  .pg-gar p{color:rgba(255,255,255,.88)}
+  .pg-gar p+p{margin-top:14px}
+  .pg-gar .pg-gar__si{font-family:var(--font-display);font-weight:600;font-size:clamp(1.625rem,2.7vw,2.25rem);line-height:1.22;color:#fff;text-wrap:pretty}
+  .pg-caso{background:#f6f3ee;padding:clamp(26px,3.4vw,44px)}
+  .pg-caso h3{font-size:1.0625rem;font-weight:700;color:var(--verde);margin-bottom:10px}
+  .pg-gar .pg-caso p{color:var(--ink);font-size:1.25rem;line-height:1.55}
+
+  /* Precio */
+  .pg-pre{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,6vw,96px);align-items:start}
+  .pg-pre p+p{margin-top:16px}
+  .pg .pg-pre__si{font-family:var(--font-display);font-weight:600;font-size:clamp(1.625rem,2.4vw,2.0625rem);line-height:1.25;color:var(--ink);text-wrap:pretty}
+
+  /* La visita */
+  .pg-pasos{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.4vw,34px)}
+  .pg-pasos img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;margin-bottom:18px}
+  .pg-pasos .pg-h3 span{font-style:italic;color:var(--verde);margin-right:.25em}
+
+  /* Cita y llegada */
+  .pg .servicios-cta__title{font-weight:600;font-size:clamp(2.375rem,4.6vw,3.625rem);line-height:1.05}
+  .pg .servicios-cta__desc{font-size:1.1875rem;color:rgba(255,255,255,.88);max-width:34em;text-wrap:balance}
+  .pg-hablar{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin-top:14px}
+  .pg .pg-hablar p{width:100%;text-align:center;color:#fff}
+  .pg-ir{display:grid;grid-template-columns:300px minmax(0,1fr);gap:0 clamp(36px,6vw,88px);align-items:center;max-width:980px}
+  .pg-ir>img{width:100%;aspect-ratio:361/510;object-fit:cover;grid-row:1/3}
+  .pg-ir>div{align-self:end}
+  .pg-ir>.pg-ir__mas{align-self:start;margin-top:14px}
+  .pg-ir address{font-style:normal;font-family:var(--font-display);font-weight:600;font-size:1.875rem;line-height:1.2;color:var(--ink);margin-bottom:14px}
+  .pg-horas{display:flex;gap:44px;margin-bottom:14px}
+  .pg-horas p+p{margin-top:0}
+  .pg-ir .pg-hero__btns{margin-top:26px}
+
+  /* Lo técnico, más abajo y resumido */
+  .pg .breadcrumb__sep{color:#8a847b}
+  .pg-tec .pg-h2{margin-bottom:.45em}
+  .pg-tec h3{font:inherit}
+  .pg-tec dl,.pg-tec img{padding-bottom:22px}
+  .pg-tec dt{font-weight:700;font-size:1.125rem;color:var(--ink);margin-top:16px}
+  .pg-tec dt:first-child{margin-top:4px}
+  .pg-tec dd{margin:2px 0 0;font-size:1.125rem}
+  .pg-tec dd a{color:var(--ink);text-decoration:underline;text-decoration-color:#8aafa9;text-decoration-thickness:2px}
+  .pg-tec img{width:100%;height:auto;max-width:520px}
+  .pg-faq{max-width:820px;margin-inline:auto}
+  .pg-in.pg-faq{max-width:calc(820px + 2*clamp(20px,5vw,64px))}
+  .pg-faq details{border-top:1px solid var(--linea)}
+  .pg-faq details:last-child{border-bottom:1px solid var(--linea)}
+  .pg-faq summary{display:flex;justify-content:space-between;align-items:center;gap:18px;min-height:64px;padding-block:14px;cursor:pointer;list-style:none;font-weight:700;font-size:1.1875rem;line-height:1.35;color:var(--ink)}
+  .pg-faq summary::-webkit-details-marker{display:none}
+  .pg-faq summary::after{content:'+';flex:none;font-size:1.75rem;font-weight:400;line-height:1;color:var(--verde)}
+  .pg-faq details[open] summary::after{content:'\2013'}
+  .pg-faq details p{padding-bottom:18px;font-size:1.125rem}
+  .pg-mas{max-width:820px;margin:56px auto 0}
+  .pg-mas ul{list-style:none}
+  .pg-mas li{padding-block:6px;font-size:1.125rem}
+  .pg-mas li a{color:var(--ink);text-decoration:underline}
+  .pg .pg-firma{max-width:820px;margin:44px auto 0;padding-top:18px;border-top:1px solid var(--linea);font-size:1rem;color:#5d5851}
+
+  /* Barra fija del móvil: cita, llamar y WhatsApp siempre a mano */
+  .pg-barra{display:none}
+  @media(max-width:860px){
+    .pg{margin-top:60px}
+    .pg p,.pg li,.pg dd{font-size:1.125rem}
+    .pg-hero{display:flex;flex-direction:column-reverse;min-height:0}
+    .pg-hero__foto{height:clamp(124px,calc(100svh - 494px),290px)}
+    .pg-hero__foto img{object-position:30% 13%}
+    .pg-hero__txt{position:relative;z-index:1;padding:15px 20px 26px}
+    .pg-hero__crumbs{display:none}
+    .pg-hero h1{font-size:clamp(2.5rem,11.2vw,3.25rem);margin-bottom:.24em}
+    .pg .pg-hero__lead{font-size:1.1875rem;line-height:1.4}
+    .pg-hero__lead strong{display:inline}
+    .pg-hero__btns{margin-top:14px;gap:10px}
+    .pg-hero__btns .pg-btn{flex:1 1 auto;padding-inline:16px}
+    .pg .pg-hero__fiable{position:absolute;right:12px;top:-46px;margin:0;padding:3px 12px 4px 10px;background:#fff;font-size:1rem;line-height:1.7}
+    .pg .pg-hero__zeiss{margin-top:14px}
+    .pg-sec{padding-block:50px}
+    .pg-quien,.pg-gar__in,.pg-pre,.pg-voz__tres{grid-template-columns:minmax(0,1fr)}
+    .pg-pre{gap:0}
+    .pg-voz__tres{gap:24px}
+    .pg-voz .pg-cita{padding-top:18px}
+    .pg-voz blockquote{font-size:1.4375rem}
+    .pg-voz .pg-voz__mas{margin-top:26px}
+    .pg-gar .pg-caso p{font-size:1.1875rem}
+    .pg-quien{gap:30px}
+    .pg-pasos{grid-template-columns:minmax(0,1fr);gap:26px}
+    .pg-pasos li{display:grid;grid-template-columns:116px minmax(0,1fr);gap:0 18px;align-items:center}
+    .pg-pasos img{margin:0;grid-row:1}
+    .pg-ir{grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:18px;align-items:start}
+    .pg-ir>img{grid-row:auto}
+    .pg-ir>div{align-self:start}
+    .pg-ir address{font-size:1.5625rem}
+    .pg-ir>.pg-ir__mas{grid-column:1/-1;margin-top:0}
+    .pg-ir .pg-hero__btns{margin-top:20px}
+    .pg-hablar .pg-btn{flex:1 1 100%;margin-inline:10px}
+    .whatsapp-float{display:none}
+    body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+    .pg-barra{position:fixed;inset:auto 0 0;z-index:900;display:grid;grid-template-columns:1.25fr 1fr 1.1fr;background:#fff;box-shadow:0 -1px 0 #ddd7cd,0 -8px 24px rgba(0,0,0,.08);padding-bottom:env(safe-area-inset-bottom)}
+    .pg-barra a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:68px;font-weight:700;font-size:1.0625rem;color:#1d1a17}
+    .pg-barra a+a{border-left:1px solid #ddd7cd}
+    .pg-barra a:first-child{background:#1d1a17;color:#fff}
+    .pg-barra svg{flex:none}
+  }
+  </style>
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="favicon-16.png" type="image/png" sizes="16x16">
@@ -534,176 +706,277 @@
   <div class="mobile-overlay" id="mobile-overlay" aria-hidden="true"></div>
 
   <!-- MAIN -->
-  <main id="main-content">
+  <main id="main-content" class="pg">
 
-    <div class="page-hero page-hero--dark">
-      <div class="container">
-        <nav class="breadcrumb" aria-label="Ruta de navegación">
+    <section class="pg-hero" aria-label="Gafas progresivas en Lugo">
+      <div class="pg-hero__txt">
+        <nav class="breadcrumb pg-hero__crumbs" aria-label="Ruta de navegación">
           <a href="/" class="breadcrumb__link">Inicio</a>
           <span class="breadcrumb__sep" aria-hidden="true">›</span>
           <span class="breadcrumb__current" aria-current="page">Gafas progresivas en Lugo</span>
         </nav>
-        <h1 class="page-hero__title">Gafas progresivas<br><em>en Lugo</em></h1>
-        <p class="page-hero__desc" style="max-width:760px;line-height:1.7;">En Panisse Óptica, Centro ZEISS Vision Expert en el centro histórico de Lugo (Rúa do Teatro, Bajo 2), adaptamos gafas progresivas personalizadas ZEISS y Varilux. Antes de elegir la lente, Félix Salvador Pérez, óptico-optometrista colegiado nº 27374, hace una revisión visual completa y toma las medidas de la montura sobre tu cara. Después te acompañamos en la adaptación hasta que ves cómodo de lejos, a media distancia y de cerca.</p>
-        <div class="page-hero__actions"><a href="#reservar" class="btn btn--primary">Reservar cita</a></div>
-      </div>
-    </div>
-
-    <section class="servicio-section">
-      <div class="servicio-section__inner container">
-        <div class="servicio-section__img-col">
-          <div class="servicio-section__img-wrap">
-            <img src="assets/img/servicios/progresivas-zeiss.jpg"
-                 alt="Lente progresiva ZEISS con diseño de datos en red neuronal — tecnología individualizada en Panisse Óptica Lugo"
-                 width="800" height="800" loading="lazy" />
-          </div>
+        <h1>Gafas progresivas<br><em>en Lugo</em></h1>
+        <p class="pg-hero__lead"><strong>¿Las tuyas nunca te fueron bien? ¿O son las primeras?</strong> Félix te revisa la vista, te toma medidas y te sigue después. Adaptación garantizada.</p>
+        <div class="pg-hero__btns">
+          <a href="#reservar" class="pg-btn">Pedir cita</a>
+          <a href="tel:+34982301193" class="pg-btn pg-btn--linea"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.39 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>982 30 11 93</a>
         </div>
-        <div class="servicio-section__content">
-          <h2 class="servicio-section__title">¿Qué son las<br><em>gafas progresivas?</em></h2>
-          <p>Las <strong>gafas progresivas</strong> son la solución más cómoda y estética para quienes necesitan corrección tanto de lejos como de cerca. A diferencia de las lentes bifocales, los progresivos no tienen línea divisoria visible: la transición entre zonas de visión es gradual y natural. En Panisse Óptica, en el centro de Lugo, realizamos la adaptación completa, desde el <a href="revision-visual-lugo.html">estudio visual</a> hasta la entrega y seguimiento.</p>
-          <p>Félix Salvador Pérez, óptico-optometrista y farmacéutico, lleva años adaptando gafas progresivas en Lugo. Su doble titulación le permite evaluar no solo la refracción, sino también los factores que influyen en la tolerancia a los progresivos: postura visual, distancia de trabajo y condiciones que afectan a la visión.</p>
-          <p>El éxito de un progresivo no depende solo de la lente, sino de la precisión en la toma de medidas: distancia interpupilar, altura de montaje, distancia vértex y ángulo pantoscópico. En Panisse utilizamos equipamiento de medición específico para garantizar que cada lente queda perfectamente centrada.</p>
+        <p class="pg-hero__fiable"><span class="pg-estrellas" aria-hidden="true">★</span> 5,0 en Google · 59 reseñas</p>
+        <p class="pg-hero__zeiss">Centro ZEISS Vision Expert</p>
+      </div>
+      <picture class="pg-hero__foto">
+        <source media="(max-width: 860px)" type="image/avif" srcset="assets/img/servicios/progresivas-felix-gabinete-movil-740.avif 740w, assets/img/servicios/progresivas-felix-gabinete-movil-900.avif 900w" sizes="100vw" width="900" height="692">
+        <source media="(max-width: 860px)" srcset="assets/img/servicios/progresivas-felix-gabinete-movil.webp" width="900" height="692">
+        <source type="image/avif" srcset="assets/img/servicios/progresivas-felix-gabinete.avif" width="1080" height="1300">
+        <img src="assets/img/servicios/progresivas-felix-gabinete.webp" alt="Félix Salvador Pérez, óptico-optometrista, con el foróptero en el gabinete de Panisse Óptica en Lugo" width="1080" height="1300" fetchpriority="high">
+      </picture>
+    </section>
+
+    <section class="pg-sec pg-gar" aria-labelledby="pg-gar-t">
+      <div class="pg-in pg-gar__in">
+        <div>
+          <h2 class="pg-h2" id="pg-gar-t">¿Y si <em>no me adapto?</em></h2>
+          <p class="pg-gar__si">Tienes la adaptación garantizada: si la graduación no se ajusta o no te adaptas bien, se cambia y se ajusta lo que haga falta.</p>
+          <p>No tienes que aguantar en silencio. Si algo te molesta, vuelve y lo revisamos contigo.</p>
+        </div>
+        <div class="pg-caso">
+          <h3>Un caso real</h3>
+          <p>Una persona que vino a vernos llevaba toda la vida con problemas con sus progresivas, siempre con lentes muy económicas. Probó nuestra forma de hacerlas, con la lente adecuada y las medidas bien tomadas, y nos dijo que nunca había visto igual.</p>
         </div>
       </div>
     </section>
 
-    <section class="servicio-section servicio-section--alt">
-      <div class="container">
-        <header class="section-header">
-          <p class="section-header__label">Marcas disponibles</p>
-          <h2 class="section-header__title">¿Progresivas ZEISS<br><em>o Varilux?</em></h2>
-        </header>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin:2rem 0">
-          <div class="servicio-extra-card">
-            <div class="servicio-extra-card__num">01</div>
-            <h3 class="servicio-extra-card__title">ZEISS Progressive</h3>
-            <p>Las lentes progresivas ZEISS ofrecen el mayor campo visual útil del mercado. Diseño individualizado según prescripción, morfología y posición de uso. Adaptación garantizada.</p>
+    <section class="pg-sec pg-voz" aria-labelledby="pg-voz-t">
+      <div class="pg-in">
+        <h2 class="pg-h2" id="pg-voz-t">Lo que cuentan <em>en Google</em></h2>
+        <div class="pg-voz__tres">
+          <figure class="pg-cita">
+            <blockquote>«Llevo toda la vida yendo a ópticas de cadenas […] Recogí hoy mis gafas y nunca había visto tan bien.»</blockquote>
+            <figcaption>Fernando García Varela<br>Septiembre de 2026</figcaption>
+          </figure>
+          <figure class="pg-cita">
+            <blockquote>«Trato excepcional, el chico siempre pendiente tanto en la visita como después para ver cómo me iba adaptando a las gafas.»</blockquote>
+            <figcaption>Raquel Rodríguez<br>Noviembre de 2026</figcaption>
+          </figure>
+          <figure class="pg-cita">
+            <blockquote>«Una óptica distinta, he ido ya a varias ópticas, pero el trato recibido por Félix y la atención personalizada nunca la había tenido igual […]»</blockquote>
+            <figcaption>Jose Ramón<br>Junio de 2026</figcaption>
+          </figure>
+        </div>
+        <p class="pg-voz__mas"><span class="pg-estrellas" aria-hidden="true">★</span> 5,0 de media con 59 reseñas. <a href="index.html#resenas-heading">Leer más reseñas</a></p>
+      </div>
+    </section>
+
+    <section class="pg-sec pg-sec--crema" aria-labelledby="pg-quien-t">
+      <div class="pg-in">
+        <h2 class="pg-h2" id="pg-quien-t">¿Quién me <em>va a atender?</em></h2>
+        <div class="pg-quien">
+          <div class="pg-caras">
+            <figure>
+              <img src="assets/img/team/felix-salvador.webp" alt="Félix Salvador Pérez, óptico-optometrista de Panisse Óptica" width="480" height="640" loading="lazy">
+              <figcaption><strong>Félix Salvador Pérez</strong>Óptico-optometrista y farmacéutico.</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/img/team/damla-can.webp" alt="Damla Can Asan, asesora de imagen de Panisse Óptica, con gafas en la tienda" width="480" height="640" loading="lazy">
+              <figcaption><strong>Damla Can Asan</strong>Asesora de imagen. Te ayuda a elegir la montura.</figcaption>
+            </figure>
           </div>
-          <div class="servicio-extra-card">
-            <div class="servicio-extra-card__num">02</div>
-            <h3 class="servicio-extra-card__title">Essilor Varilux</h3>
-            <p>Referente mundial en progresivos. La línea Varilux X e Infinity ofrece visión nítida en todas las distancias con un período de adaptación mínimo.</p>
-          </div>
-          <div class="servicio-extra-card">
-            <div class="servicio-extra-card__num">03</div>
-            <h3 class="servicio-extra-card__title">Progresivos estándar</h3>
-            <p>Para quienes buscan una primera entrada en progresivos con excelente relación calidad-precio, disponemos de marcas de alta calidad con diseño esférico y asférico.</p>
-          </div>
-          <div class="servicio-extra-card">
-            <div class="servicio-extra-card__num">04</div>
-            <h3 class="servicio-extra-card__title">Tratamientos</h3>
-            <p>Todas nuestras lentes progresivas incluyen tratamiento antirreflejo. Disponemos de opciones fotocromáticas y filtros de luz azul.</p>
+          <div>
+            <p class="pg-pre__si">Félix hace cada revisión personalmente y sin prisas.</p>
+            <ul class="pg-datos">
+              <li>Graduado en Óptica y Optometría, colegiado nº&nbsp;27374</li>
+              <li>Graduado en Farmacia, colegiado nº&nbsp;1422</li>
+              <li>Tres generaciones de ópticos</li>
+              <li><a href="lentes-zeiss-lugo.html">Centro ZEISS Vision Expert</a></li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="servicio-section">
-      <div class="servicio-section__inner container">
-        <div class="servicio-section__content">
-          <h2 class="servicio-section__title">Cómo adaptamos<br><em>tus progresivos</em></h2>
-          <p>La adaptación de lentes progresivas en Panisse Óptica Lugo sigue un protocolo riguroso:</p>
-          <ol style="margin:1rem 0 1rem 1.5rem;line-height:2">
-            <li><strong>Estudio visual completo</strong>: determinamos la prescripción exacta y evaluamos la salud ocular.</li>
-            <li><strong>Toma de medidas</strong>: registramos todos los parámetros de la montura elegida con equipamiento de precisión.</li>
-            <li><strong>Selección de la lente</strong>: asesoramos sobre el tipo de progresivo más adecuado según uso, prescripción y presupuesto.</li>
-            <li><strong>Entrega y ajuste</strong>: verificamos los montajes y realizamos los ajustes finales de la montura.</li>
-            <li><strong>Seguimiento</strong>: si en los primeros días hay incomodidad, revisamos de nuevo todos los parámetros.</li>
-          </ol>
-          <p>Todas las lentes progresivas de alta gama que adaptamos cuentan con <strong>adaptación garantizada</strong>: si la graduación no se ajusta o no te adaptas bien, cambiamos y ajustamos lo que haga falta, revisando la prescripción y la montura.</p>
-        </div>
-        <div class="servicio-section__img-col">
-          <div class="servicio-section__img-wrap">
-            <img src="assets/img/servicios/progresivas-zonas.jpg"
-                 alt="Diagrama de zonas de una lente progresiva: visión lejana, intermedia y cercana — Panisse Óptica Lugo"
-                 width="800" height="600" loading="lazy" />
-          </div>
+    <section class="pg-sec" aria-labelledby="pg-pre-t">
+      <div class="pg-in pg-pre">
+        <h2 class="pg-h2" id="pg-pre-t">¿Cuánto <em>me va a costar?</em></h2>
+        <div>
+          <p class="pg-pre__si">Depende de tu graduación, de para qué las quieres (leer, el ordenador, conducir) y, sobre todo, de la lente que elijas. La montura va aparte.</p>
+          <p>No ponemos una cifra porque, sin verte, sería inventada. Cuando vengas te enseñamos las opciones con su precio y decides con todo delante.</p>
+          <p>El antirreflejo va incluido en todas nuestras lentes progresivas.</p>
         </div>
       </div>
     </section>
 
-    <!-- Para quién son -->
-    <section class="servicio-section servicio-section--alt">
-      <div class="servicio-section__inner container">
-        <div class="servicio-section__content" style="max-width:760px;margin:0 auto;">
-          <span class="servicio-section__num">Para quién son</span>
-          <h2 class="servicio-section__title">¿Para quién son las<br><em>gafas progresivas?</em></h2>
-          <p>Los progresivos son la solución habitual para la <a href="vista-cansada-lugo.html" style="color:inherit;text-decoration:underline">presbicia</a>, que suele aparecer entre los 40 y los 50 años. Pero no todas las personas con presbicia son iguales — ni todas las lentes progresivas son adecuadas para todos los perfiles.</p>
-          <p>Si pasas muchas horas frente a pantallas, necesitas una progresiva con zona intermedia ampliada: las ZEISS SmartLife o ClearMind están diseñadas específicamente para este patrón de uso. Si conduces con frecuencia, hay diseños que optimizan el campo visual para ese contexto. Si te estás iniciando en los progresivos por primera vez, el diseño correcto y la medición precisa son lo que determina si la adaptación será cómoda o no.</p>
-          <p>También adaptamos progresivos para quienes tuvieron una mala experiencia previa en otra óptica. La causa más frecuente de fracaso en progresivos es una medición incorrecta de los parámetros de centrado — no la lente en sí. Con el equipamiento adecuado y el protocolo que seguimos en Panisse, muchas personas que "no se adaptaron" consiguen usarlos sin problema. El punto de partida siempre es un <a href="revision-visual-lugo.html">Estudio Visual completo</a> que nos dé la graduación de base exacta.</p>
-        </div>
+    <section class="pg-sec pg-sec--crema" aria-labelledby="pg-vis-t">
+      <div class="pg-in">
+        <h2 class="pg-h2" id="pg-vis-t">Cómo adaptamos <em>tus progresivos</em></h2>
+        <ol class="pg-pasos">
+          <li>
+            <img src="assets/img/servicios/progresivas-paso-revision.webp" alt="Revisión de la vista con foróptero en el gabinete de Panisse Óptica" width="640" height="800" loading="lazy">
+            <div>
+              <h3 class="pg-h3"><span>1.</span>Te revisamos la vista</h3>
+              <p><a href="revision-visual-lugo.html">Revisión visual completa</a>, con fondo de ojo y tensión ocular.</p>
+            </div>
+          </li>
+          <li>
+            <img src="assets/img/servicios/progresivas-paso-montura.webp" alt="Probándose una montura ante el espejo de la tienda, en Lugo" width="640" height="800" loading="lazy">
+            <div>
+              <h3 class="pg-h3"><span>2.</span>Eliges la montura</h3>
+              <p>Con Damla, entre más de 400 modelos. Hay marcas que en Lugo solo tenemos aquí.</p>
+            </div>
+          </li>
+          <li>
+            <img src="assets/img/servicios/progresivas-paso-medida.webp" alt="Montura puesta y recta sobre la cara, lista para tomar las medidas, en la tienda de Panisse Óptica" width="640" height="800" loading="lazy">
+            <div>
+              <h3 class="pg-h3"><span>3.</span>Te medimos con ella puesta</h3>
+              <p>Tomamos las medidas sobre tu cara y elegimos la lente: ZEISS, Varilux, Tokai u otra.</p>
+            </div>
+          </li>
+          <li>
+            <img src="assets/img/servicios/progresivas-paso-ajuste.webp" alt="Gafas terminadas en el taller de Panisse Óptica" width="640" height="800" loading="lazy">
+            <div>
+              <h3 class="pg-h3"><span>4.</span>Te las llevas ajustadas</h3>
+              <p>Están listas en una semana, más o menos. Después te seguimos.</p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
     <section class="servicios-cta servicios-cta--cita" id="reservar" aria-labelledby="reservar-heading">
       <div class="container servicios-cta__inner">
         <h2 class="servicios-cta__title" id="reservar-heading">Pide cita para tus gafas<br><em>progresivas en Lugo</em></h2>
-        <p class="servicios-cta__desc">Elige el día y la hora en el calendario. Te esperamos en Panisse Óptica: Rúa do Teatro, Bajo 2, en el centro histórico de Lugo.</p>
+        <p class="servicios-cta__desc">Elige el día y la hora. Te esperamos en Rúa do Teatro, Bajo&nbsp;2, en el centro histórico de Lugo.</p>
         <div class="cita-inline">
           <div id="cal-inline"><p class="cita-inline__cargando">Cargando el calendario… Si no aparece, <a href="https://citas.panisse.es/panisse/estudio-visual">abre aquí la reserva</a>.</p></div>
         </div>
-        <p class="cita-inline__alt">¿Prefieres llamar? <a href="tel:+34982301193">982 30 11 93</a></p>
-      </div>
-    </section>
-
-    <section class="servicio-section servicio-section--alt" aria-labelledby="faq-lp-heading">
-      <div class="container">
-        <header class="section-header">
-          <p class="section-header__label">Preguntas frecuentes</p>
-          <h2 class="section-header__title" id="faq-lp-heading">Preguntas frecuentes<br><em>sobre lentes progresivas</em></h2>
-        </header>
-        <div style="max-width:760px;margin:2rem auto 0;">
-          <details style="border-bottom:1px solid var(--color-border,#e0dbd4);padding:1rem 0" open>
-            <summary style="font-weight:600;cursor:pointer;list-style:none">¿Cuánto cuestan unas gafas progresivas?</summary>
-            <p style="margin-top:.75rem">No hay un precio único, porque no hay dos progresivas iguales. Depende de tu graduación, de ti (cómo usas la vista: leer, ordenador, conducir) y de la lente que elijas, además de la montura.</p>
-            <p style="margin-top:.75rem">La lente es lo que más cambia. Con ZEISS o Varilux la lente se calcula con tus medidas y tu forma de mirar, y no es lo mismo que una lente de serie. Por eso no damos una cifra a ciegas: primero te revisamos la vista, hablamos de tu día a día y te enseñamos las opciones con su precio, para que decidas con todo delante.</p>
-            <p style="margin-top:.75rem">Pide cita en la <a href="revision-visual-lugo.html">revisión visual</a> o llámanos al 982 30 11 93.</p>
-          </details>
-          <details style="border-bottom:1px solid var(--color-border,#e0dbd4);padding:1rem 0">
-            <summary style="font-weight:600;cursor:pointer;list-style:none">¿Y si no me adapto a las progresivas?</summary>
-            <p style="margin-top:.75rem">Tienes la adaptación garantizada. Si la graduación no se ajusta o no te adaptas bien, cambiamos y ajustamos lo que haga falta hasta que estés a gusto con ellas.</p>
-            <p style="margin-top:.75rem">Las progresivas que hacemos no se quedan en la entrega: te seguimos después. Lo que no tienes que hacer es aguantar en silencio. Si algo te molesta, vuelve y revisamos juntos la graduación, el centrado de la lente y el ajuste de la montura.</p>
-          </details>
-          <details style="border-bottom:1px solid var(--color-border,#e0dbd4);padding:1rem 0">
-            <summary style="font-weight:600;cursor:pointer;list-style:none">¿Cuánto tardan en estar listas unas gafas progresivas?</summary>
-            <p style="margin-top:.75rem">Alrededor de una semana desde que eliges la montura y la lente. Unas gafas monofocales (una sola graduación), entre dos días y una semana. Cuando las encargas te decimos la fecha aproximada, y al recogerlas te las ajustamos a tu cara.</p>
-          </details>
-          <details style="border-bottom:1px solid var(--color-border,#e0dbd4);padding:1rem 0">
-            <summary style="font-weight:600;cursor:pointer;list-style:none">¿Por qué algunas progresivas muy económicas dan problemas?</summary>
-            <p style="margin-top:.75rem">Porque una progresiva solo funciona si la lente está bien elegida y bien medida para ti. Una lente de serie, con medidas tomadas deprisa, puede dejar la zona de cerca o la de los lados en un sitio que no es el tuyo, y ahí vienen la sensación de mareo o el "no me hago a ellas".</p>
-            <p style="margin-top:.75rem">Lo vemos a menudo. Una persona que vino a vernos llevaba toda la vida con problemas con sus progresivas, siempre con lentes muy económicas. Probó nuestra forma de hacerlas, con la lente adecuada y las medidas bien tomadas, y nos dijo que nunca había visto igual. Muchas de nuestras <a href="index.html#resenas-heading">reseñas</a> cuentan historias parecidas.</p>
-            <p style="margin-top:.75rem">No es cuestión de gastar más por gastar: es elegir bien la lente para tu vista y medirla con cuidado. Lo hacemos así porque somos <a href="lentes-zeiss-lugo.html">Centro ZEISS Vision Expert</a>.</p>
-          </details>
-          <details style="border-bottom:1px solid var(--color-border,#e0dbd4);padding:1rem 0">
-            <summary style="font-weight:600;cursor:pointer;list-style:none">¿Qué son las lentes progresivas?</summary>
-            <p style="margin-top:.75rem">Las lentes progresivas corrigen la visión de lejos, intermedia y cerca en una sola lente, sin líneas visibles. Son la solución habitual para la presbicia (vista cansada), que suele aparecer a partir de los 40-45 años. La transición entre zonas es gradual e imperceptible.</p>
-          </details>
-          <details style="border-bottom:1px solid var(--color-border,#e0dbd4);padding:1rem 0">
-            <summary style="font-weight:600;cursor:pointer;list-style:none">¿Cuánto tarda la adaptación a los progresivos?</summary>
-            <p style="margin-top:.75rem">La adaptación habitual es de 1 a 4 semanas. Con lentes de alta gama como ZEISS o Varilux, el período se reduce gracias al diseño personalizado. En Panisse realizamos un estudio visual completo previo y garantizamos la adaptación.</p>
-          </details>
-          <details style="border-bottom:1px solid var(--color-border,#e0dbd4);padding:1rem 0">
-            <summary style="font-weight:600;cursor:pointer;list-style:none">¿Son mejores los progresivos ZEISS?</summary>
-            <p style="margin-top:.75rem">Las lentes ZEISS Progressive están entre las mejores del mercado por su diseño individualizado según prescripción, distancia de trabajo y postura visual. Ofrecen mayor campo visual útil y menos aberraciones periféricas. En Panisse somos Centro ZEISS Vision Expert con equipo de medición específico.</p>
-          </details>
-          <details style="border-bottom:1px solid var(--color-border,#e0dbd4);padding:1rem 0">
-            <summary style="font-weight:600;cursor:pointer;list-style:none">¿Puedo estrenar progresivos en Panisse?</summary>
-            <p style="margin-top:.75rem">Sí. Realizamos el estudio visual completo, la toma de todos los parámetros y el seguimiento posterior. Tienes la adaptación garantizada: si la graduación no se ajusta o no te adaptas bien, cambiamos y ajustamos lo que haga falta.</p>
-          </details>
-          <details style="border-bottom:1px solid var(--color-border,#e0dbd4);padding:1rem 0">
-            <summary style="font-weight:600;cursor:pointer;list-style:none">¿A partir de qué edad se recomiendan los progresivos?</summary>
-            <p style="margin-top:.75rem">Los progresivos se recomiendan cuando aparece la presbicia, habitualmente entre los 40 y los 50 años. La señal más clara es que empiezas a alejar el libro o el móvil para leer con más comodidad. No hay una edad fija: depende de la graduación de partida y de la demanda visual de cada persona. En Panisse realizamos el estudio visual completo para determinar el momento idóneo y prescribir el progresivo más adecuado a tu perfil, evitando prescribir antes de tiempo o retrasar una corrección que ya es necesaria.</p>
-          </details>
-          <details style="border-bottom:1px solid var(--color-border,#e0dbd4);padding:1rem 0">
-            <summary style="font-weight:600;cursor:pointer;list-style:none">¿Por qué fracasan algunas adaptaciones de progresivos?</summary>
-            <p style="margin-top:.75rem">La causa más frecuente de fracaso en progresivos no es la lente sino la medición. Si la distancia interpupilar, la altura de montaje o la distancia vértex están mal tomadas, la lente quedará descentrada aunque sea de la mejor marca del mercado. Otros factores son una adición incorrecta o un diseño de progresivo inadecuado para el perfil de uso. En Panisse tomamos todos estos parámetros con instrumental específico y realizamos un seguimiento posterior: si en los primeros días hay incomodidad, lo revisamos de nuevo.</p>
-          </details>
+        <div class="pg-hablar">
+          <p>¿Prefieres hablar con nosotros?</p>
+          <a href="tel:+34982301193" class="pg-btn pg-btn--claro"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.39 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Llamar al 982 30 11 93</a>
+          <a href="https://wa.me/34614296965?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20gafas%20progresivas" class="pg-btn pg-btn--linea-clara" target="_blank" rel="noopener noreferrer" onclick="if(typeof gtag==='function'){gtag('event','generate_lead',{event_category:'WhatsApp',event_label:'cita:lentes-progresivas-lugo'})}"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>Escribir por WhatsApp</a>
         </div>
       </div>
     </section>
 
-  <div class="container"><aside class="para-saber-mas" style="max-width:760px;margin:48px auto 0;"><p style="font-size:.6875rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#636360;margin-bottom:.75rem;">Para saber más</p><ul style="list-style:none;padding:0;margin:0;line-height:1.9;"><li><a href="blog/lentes-progresivas-zeiss-lugo.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Cómo funcionan las lentes progresivas ZEISS y cómo es la adaptación</a></li><li><a href="lentillas-multifocales-lugo.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Lentillas multifocales para la vista cansada</a></li><li><a href="reparacion-gafas-lugo.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Taller y reparación de gafas: ajustes, pulido y soldadura</a></li></ul></aside></div>
-  <div class="container"><p class="revisado-por" style="max-width:760px;margin:48px auto 0;padding:16px 0 48px;border-top:1px solid rgba(0,0,0,.08);font-size:.8125rem;line-height:1.6;color:#636360;">Revisado por <a href="nosotros.html#felix" style="color:inherit;text-decoration:underline;">Félix Salvador Pérez</a>, óptico-optometrista colegiado nº 27374 y farmacéutico colegiado nº 1422 · Actualizado: diciembre de 2026</p></div>
+    <section class="pg-sec" aria-labelledby="pg-ir-t">
+      <div class="pg-in">
+        <h2 class="pg-h2" id="pg-ir-t">¿Cómo <em>llego?</em></h2>
+        <div class="pg-ir">
+          <img src="assets/img/nosotros/fachada.jpg" alt="Fachada de Panisse Óptica en Rúa do Teatro, Lugo" width="361" height="510" loading="lazy">
+          <div>
+            <address>Rúa do Teatro, Bajo&nbsp;2<br>27001 Lugo</address>
+            <p>En el centro histórico, dentro de la Muralla.</p>
+          </div>
+          <div class="pg-ir__mas">
+            <div class="pg-horas">
+              <p><strong>Lunes a viernes</strong><br>10:00–13:30<br>16:30–20:30</p>
+              <p><strong>Sábados</strong><br>10:30–13:30</p>
+            </div>
+            <p>En coche, tienes cerca los aparcamientos de Anxel Fole y Santo Domingo. Parking incluido con tu compra.</p>
+            <div class="pg-hero__btns">
+              <a href="https://www.google.com/maps/place/?q=place_id:ChIJ6aHuLcjPMQ0R4QDgQ1YDaGI" class="pg-btn pg-btn--linea" target="_blank" rel="noopener noreferrer">Abrir en Google Maps</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pg-sec pg-sec--crema" aria-labelledby="pg-tec-t">
+      <div class="pg-in pg-faq pg-tec">
+        <h2 class="pg-h2" id="pg-tec-t">Más sobre <em>las lentes progresivas</em></h2>
+        <details>
+          <summary><h3>¿Para quién son las gafas progresivas?</h3></summary>
+          <dl>
+          <dt>Si ya tuviste y no te hiciste a ellas</dt>
+          <dd>Lo que más suele fallar son las medidas, no la lente. Te hacemos un <a href="revision-visual-lugo.html">estudio visual</a> completo y volvemos a medirlo todo.</dd>
+          <dt>Si van a ser las primeras</dt>
+          <dd>Son la solución habitual para la <a href="vista-cansada-lugo.html">presbicia o vista cansada</a>, que suele aparecer entre los 40 y los 50 años.</dd>
+          <dt>Si pasas el día con pantallas o conduces mucho</dt>
+          <dd>Hay progresivas con más espacio para el ordenador, como ZEISS SmartLife y ClearMind, y otras pensadas para conducir.</dd>
+        </dl>
+        </details>
+        <details>
+          <summary><h3>¿Progresivas ZEISS o Varilux?</h3></summary>
+          <dl>
+          <dt>ZEISS Progressive</dt>
+          <dd>Diseño individualizado según tu graduación, tu cara y la posición de uso.</dd>
+          <dt>Essilor Varilux</dt>
+          <dd>Referente mundial en progresivos, con líneas como Varilux X.</dd>
+          <dt>Tokai y otras marcas</dt>
+          <dd>Lentes de alta calidad, también para quien empieza con progresivos.</dd>
+          <dt>Tratamientos</dt>
+          <dd>Antirreflejo en todas. Además, opciones fotocromáticas y filtros de luz azul.</dd>
+        </dl>
+        </details>
+        <details>
+          <summary><h3>¿Qué son las gafas progresivas?</h3></summary>
+          <p>Las <strong>gafas progresivas</strong> corrigen la visión de lejos, a media distancia y de cerca en una sola lente. A diferencia de las bifocales, no tienen línea: el paso de una zona a otra es gradual.</p>
+          <p>Para que funcionen, la lente tiene que quedar bien centrada delante de tu ojo. Por eso medimos la distancia entre tus pupilas, la altura de la lente y la inclinación de la montura.</p>
+          <p>En Panisse Óptica, en el centro de Lugo, adaptamos lentes progresivas ZEISS y Varilux, desde el estudio visual hasta la entrega y el seguimiento.</p>
+          <img src="assets/img/servicios/progresivas-zonas.jpg" alt="Diagrama de zonas de una lente progresiva: visión lejana, intermedia y cercana — Panisse Óptica Lugo" width="652" height="367" loading="lazy">
+        </details>
+      </div>
+    </section>
+
+    <section class="pg-sec" aria-labelledby="faq-lp-heading">
+      <div class="pg-in">
+        <div class="pg-faq">
+          <h2 class="pg-h2" id="faq-lp-heading">Preguntas frecuentes <em>sobre lentes progresivas</em></h2>
+          <details>
+            <summary>¿Cuánto cuestan unas gafas progresivas?</summary>
+            <p>No hay un precio único, porque no hay dos progresivas iguales. Depende de tu graduación, de ti (cómo usas la vista: leer, ordenador, conducir) y de la lente que elijas, además de la montura.</p>
+            <p>La lente es lo que más cambia. Con ZEISS o Varilux la lente se calcula con tus medidas y tu forma de mirar, y no es lo mismo que una lente de serie. Por eso no damos una cifra a ciegas: primero te revisamos la vista, hablamos de tu día a día y te enseñamos las opciones con su precio, para que decidas con todo delante.</p>
+            <p>Pide cita en la <a href="revision-visual-lugo.html">revisión visual</a> o llámanos al 982 30 11 93.</p>
+          </details>
+          <details>
+            <summary>¿Y si no me adapto a las progresivas?</summary>
+            <p>Tienes la adaptación garantizada. Si la graduación no se ajusta o no te adaptas bien, cambiamos y ajustamos lo que haga falta hasta que estés a gusto con ellas.</p>
+            <p>Las progresivas que hacemos no se quedan en la entrega: te seguimos después. Lo que no tienes que hacer es aguantar en silencio. Si algo te molesta, vuelve y revisamos juntos la graduación, el centrado de la lente y el ajuste de la montura.</p>
+          </details>
+          <details>
+            <summary>¿Cuánto tardan en estar listas unas gafas progresivas?</summary>
+            <p>Alrededor de una semana desde que eliges la montura y la lente. Unas gafas monofocales (una sola graduación), entre dos días y una semana. Cuando las encargas te decimos la fecha aproximada, y al recogerlas te las ajustamos a tu cara.</p>
+          </details>
+          <details>
+            <summary>¿Por qué algunas progresivas muy económicas dan problemas?</summary>
+            <p>Porque una progresiva solo funciona si la lente está bien elegida y bien medida para ti. Una lente de serie, con medidas tomadas deprisa, puede dejar la zona de cerca o la de los lados en un sitio que no es el tuyo, y ahí vienen la sensación de mareo o el "no me hago a ellas".</p>
+            <p>Lo vemos a menudo. Una persona que vino a vernos llevaba toda la vida con problemas con sus progresivas, siempre con lentes muy económicas. Probó nuestra forma de hacerlas, con la lente adecuada y las medidas bien tomadas, y nos dijo que nunca había visto igual. Muchas de nuestras <a href="index.html#resenas-heading">reseñas</a> cuentan historias parecidas.</p>
+            <p>No es cuestión de gastar más por gastar: es elegir bien la lente para tu vista y medirla con cuidado. Lo hacemos así porque somos <a href="lentes-zeiss-lugo.html">Centro ZEISS Vision Expert</a>.</p>
+          </details>
+          <details>
+            <summary>¿Qué son las lentes progresivas?</summary>
+            <p>Las lentes progresivas corrigen la visión de lejos, intermedia y cerca en una sola lente, sin líneas visibles. Son la solución habitual para la presbicia (vista cansada), que suele aparecer a partir de los 40-45 años. La transición entre zonas es gradual e imperceptible.</p>
+          </details>
+          <details>
+            <summary>¿Cuánto tarda la adaptación a los progresivos?</summary>
+            <p>La adaptación habitual es de 1 a 4 semanas. Con lentes de alta gama como ZEISS o Varilux, el período se reduce gracias al diseño personalizado. En Panisse realizamos un estudio visual completo previo y garantizamos la adaptación.</p>
+          </details>
+          <details>
+            <summary>¿Son mejores los progresivos ZEISS?</summary>
+            <p>Las lentes ZEISS Progressive están entre las mejores del mercado por su diseño individualizado según prescripción, distancia de trabajo y postura visual. Ofrecen mayor campo visual útil y menos aberraciones periféricas. En Panisse somos Centro ZEISS Vision Expert con equipo de medición específico.</p>
+          </details>
+          <details>
+            <summary>¿Puedo estrenar progresivos en Panisse?</summary>
+            <p>Sí. Realizamos el estudio visual completo, la toma de todos los parámetros y el seguimiento posterior. Tienes la adaptación garantizada: si la graduación no se ajusta o no te adaptas bien, cambiamos y ajustamos lo que haga falta.</p>
+          </details>
+          <details>
+            <summary>¿A partir de qué edad se recomiendan los progresivos?</summary>
+            <p>Los progresivos se recomiendan cuando aparece la presbicia, habitualmente entre los 40 y los 50 años. La señal más clara es que empiezas a alejar el libro o el móvil para leer con más comodidad. No hay una edad fija: depende de la graduación de partida y de la demanda visual de cada persona. En Panisse realizamos el estudio visual completo para determinar el momento idóneo y prescribir el progresivo más adecuado a tu perfil, evitando prescribir antes de tiempo o retrasar una corrección que ya es necesaria.</p>
+          </details>
+          <details>
+            <summary>¿Por qué fracasan algunas adaptaciones de progresivos?</summary>
+            <p>La causa más frecuente de fracaso en progresivos no es la lente sino la medición. Si la distancia interpupilar, la altura de montaje o la distancia vértex están mal tomadas, la lente quedará descentrada aunque sea de la mejor marca del mercado. Otros factores son una adición incorrecta o un diseño de progresivo inadecuado para el perfil de uso. En Panisse tomamos todos estos parámetros con instrumental específico y realizamos un seguimiento posterior: si en los primeros días hay incomodidad, lo revisamos de nuevo.</p>
+          </details>
+        </div>
+        <aside class="pg-mas">
+          <h2 class="pg-h3">Para saber más</h2>
+          <ul>
+            <li><a href="blog/lentes-progresivas-zeiss-lugo.html">Cómo funcionan las lentes progresivas ZEISS y cómo es la adaptación</a></li>
+            <li><a href="lentillas-multifocales-lugo.html">Lentillas multifocales para la vista cansada</a></li>
+            <li><a href="reparacion-gafas-lugo.html">Taller y reparación de gafas: ajustes, pulido y soldadura</a></li>
+          </ul>
+        </aside>
+        <p class="pg-firma">Revisado por <a href="nosotros.html#felix">Félix Salvador Pérez</a>, óptico-optometrista colegiado nº 27374 y farmacéutico colegiado nº 1422 · Actualizado: diciembre de 2026</p>
+      </div>
+    </section>
   </main>
 
   <!-- FOOTER -->
@@ -793,6 +1066,13 @@
       </div>
     </div>
   </footer>
+
+  <!-- Barra fija del móvil -->
+  <nav class="pg-barra" aria-label="Pedir cita o contactar">
+    <a href="#reservar">Pedir cita</a>
+    <a href="tel:+34982301193"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.39 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Llamar</a>
+    <a href="https://wa.me/34614296965?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20gafas%20progresivas" target="_blank" rel="noopener noreferrer" onclick="if(typeof gtag==='function'){gtag('event','generate_lead',{event_category:'WhatsApp',event_label:'barra:lentes-progresivas-lugo'})}"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>WhatsApp</a>
+  </nav>
 
   <a href="https://wa.me/34614296965?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20gafas%20progresivas" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp" onclick="if(typeof gtag==='function'){gtag('event','generate_lead',{event_category:'WhatsApp',event_label:'flotante:lentes-progresivas-lugo'})}">
     <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
