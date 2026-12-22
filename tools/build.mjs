@@ -363,12 +363,22 @@ for (const [file, [gridId, slug]] of Object.entries(BRAND_GRIDS)) {
 // ── 3b. Días de cierre (data/cierres.json): franja "Abierto ahora" de la portada y datos estructurados ──
 let cierresSchema = 0;
 {
-  const { cierres } = JSON.parse(read(path.join(ROOT, 'data/cierres.json')));
+  const { cierres, aviso } = JSON.parse(read(path.join(ROOT, 'data/cierres.json')));
   for (const d of cierres) if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || isNaN(Date.parse(d))) throw new Error(`data/cierres.json: fecha no válida: ${d}`);
   // TODAY va en UTC, que nunca va por delante de Madrid: no se pierde el cierre de hoy.
   const futuros = [...new Set(cierres)].filter(d => d >= TODAY).sort();
   const idx = path.join(OUT, 'index.html');
   write(idx, must(read(idx), /var CIERRES = \[\];/, `var CIERRES = ${JSON.stringify(futuros)};`, 'var CIERRES en index.html'));
+  // Aviso visible en la portada y en contacto (tools/aviso-cierres.html), en el hueco <!-- AVISO-CIERRES -->
+  let bloque = '';
+  if (aviso) {
+    if (!aviso.titulo || !(Date.parse(aviso.desde) <= Date.parse(aviso.hasta))) throw new Error('data/cierres.json: "aviso" necesita titulo, desde y hasta');
+    const dias = futuros.filter(d => d >= aviso.desde && d <= aviso.hasta);
+    if (dias.length) bloque = read(path.join(ROOT, 'tools/aviso-cierres.html')).trim()
+      .replace('__TITULO__', () => esc(aviso.titulo)).replace('__DATOS__', () => JSON.stringify({ desde: aviso.desde, dias }));
+  }
+  for (const f of ['index.html', 'contacto.html'].map(x => path.join(OUT, x)))
+    write(f, must(read(f), /<!-- AVISO-CIERRES -->/, () => bloque, `el hueco AVISO-CIERRES en ${path.basename(f)}`));
   const special = futuros.map(d => ({ '@type': 'OpeningHoursSpecification', opens: '00:00', closes: '00:00', validFrom: d, validThrough: d }));
   const addSpecial = o => {
     if (Array.isArray(o)) return o.reduce((n, x) => n + addSpecial(x), 0);

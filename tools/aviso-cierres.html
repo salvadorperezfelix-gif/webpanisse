@@ -1,0 +1,42 @@
+<style>
+      .aviso-cierre { background: #c7dbd6; color: #1a1a1a; font-size: 0.8125rem; line-height: 1.45; letter-spacing: 0.02em; padding: 14px 24px; text-align: center; }
+      .aviso-cierre[hidden] { display: none; }
+      .aviso-cierre p { margin: 0; }
+      /* Portada: el aviso ocupa parte del margen vacío bajo los botones del hero, para que asome sin bajar.
+         El hero se acorta justo lo que se quita a ese margen: el texto no se mueve. */
+      .hero:has(~ .aviso-cierre:not([hidden])) { --margen: 24px; height: calc(100svh - clamp(48px, 8vh, 100px) + var(--margen)); }
+      .hero:has(~ .aviso-cierre:not([hidden])) .hero__content { padding-bottom: var(--margen); }
+      @media (max-width: 767px) {
+        .aviso-cierre { padding: 7px 84px 9px 20px; font-size: 0.75rem; text-align: left; }
+        .hero:has(~ .aviso-cierre:not([hidden])) { --margen: 14px; }
+      }
+      .contacto-tienda .aviso-cierre { margin-top: 18px; padding: 12px 16px; border-radius: 6px; font-size: 0.8125rem; text-align: left; }
+    </style>
+    <div class="aviso-cierre" role="note" hidden>
+      <p><strong>__TITULO__:</strong> cerramos <span class="aviso-cierre__dias"></span>. El resto de días, horario normal.</p>
+    </div>
+    <script>
+    (function (caja) {
+      // Muestra solo los cierres que quedan, según la fecha de Madrid; pasado el último, el aviso no aparece.
+      try {
+        var a = __DATOS__, p = {}, meses = [];
+        new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit' })
+          .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+        var hoy = p.year + '-' + p.month + '-' + p.day;
+        if (hoy < a.desde) return;
+        a.dias.forEach(function (d) {
+          if (d < hoy) return;
+          var m = +d.slice(5, 7), u = meses[meses.length - 1];
+          if (!u || u.m !== m) meses.push(u = { m: m, d: [] });
+          u.d.push(+d.slice(8));
+        });
+        if (!meses.length) return;
+        var MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+        caja.querySelector('.aviso-cierre__dias').textContent = meses.map(function (g) {
+          var n = g.d.length;
+          return 'el ' + (n > 1 ? g.d.slice(0, -1).join(', ') + ' y ' : '') + g.d[n - 1] + ' de ' + MES[g.m - 1];
+        }).join(' y ');
+        caja.hidden = false;
+      } catch (e) {}
+    })(document.currentScript.previousElementSibling);
+    </script>

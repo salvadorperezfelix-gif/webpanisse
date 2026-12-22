@@ -1,5 +1,6 @@
 {
-  "_nota": "Días de cierre completo de la tienda (AAAA-MM-DD). Es la única lista de la web: la usan la franja 'Abierto ahora' de la portada y los datos estructurados (specialOpeningHoursSpecification) de todas las páginas. Mantener igual que el horario especial de la ficha de Google y la agenda de citas. Las fechas pasadas se pueden borrar.",
+  "_nota": "Días de cierre completo de la tienda (AAAA-MM-DD). Es la única lista de la web: la usan la franja 'Abierto ahora' de la portada y los datos estructurados (specialOpeningHoursSpecification) de todas las páginas. Mantener igual que el horario especial de la ficha de Google y la agenda de citas. Las fechas pasadas se pueden borrar. 'aviso' (opcional) pone en la portada y en contacto un aviso con los cierres que caen entre 'desde' y 'hasta': se ve a partir de 'desde' y desaparece solo al pasar el último cierre.",
+  "aviso": { "titulo": "Horario de Navidad", "desde": "2026-12-22", "hasta": "2027-01-06" },
   "cierres": [
     "2026-12-07",
     "2026-12-08",
