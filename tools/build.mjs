@@ -284,8 +284,8 @@ function buildProductPage(template, p, products) {
   h = setInner(h, 'brand-more', same.length ? `
           <p class="brand-more__title">Más gafas ${esc(p.brand)} en Panisse Óptica Lugo</p>
           <ul class="brand-more__list">${same.map(x => `<li><a href="${productUrl(x.id)}">${esc(x.name)} · ${esc(x.variant)}</a></li>`).join('')}</ul>
-          ${COLECCION[p.coleccion] ? `<a href="${COLECCION[p.coleccion].page}" class="brand-more__all">Ver ${esc(COLECCION[p.coleccion].name)} en Lugo →</a>
-          ` : ''}<a href="${brandPage(p.brand_slug)}" class="brand-more__all">Ver la marca ${esc(p.brand)} →</a>
+          ${COLECCION[p.coleccion] ? `<a href="${COLECCION[p.coleccion].page}" class="brand-more__all">Ver ${esc(COLECCION[p.coleccion].name)} en Lugo</a>
+          ` : ''}<a href="${brandPage(p.brand_slug)}" class="brand-more__all">Ver la marca ${esc(p.brand)}</a>
         ` : '');
   return h;
 }

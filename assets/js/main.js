@@ -190,7 +190,7 @@ if (newsletterForm && !BREVO_FORM_URL) {
   ig.target = '_blank';
   ig.rel = 'noopener noreferrer';
   ig.className = 'footer__link';
-  ig.textContent = 'Síguenos en @panisse_optica →';
+  ig.textContent = 'Síguenos en @panisse_optica';
   newsletterForm.replaceWith(ig);
 }
 
