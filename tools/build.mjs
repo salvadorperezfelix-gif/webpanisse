@@ -283,7 +283,8 @@ function buildProductPage(template, p, products) {
   h = setInner(h, 'prod-specs', specs);
   // Marcas que se prueban sin cita (datos-negocio.md): el botón principal lo dice así
   if (SIN_CITA.has(p.brand_slug))
-    h = must(h, /(class="product-cta-main">[\s\S]*?<\/svg>\s*)Pedir cita para probar en tienda/, '$1Ven a probártelas, sin cita', 'botón principal de la ficha');
+    h = must(h, /(class="product-cta-main">[\s\S]*?<\/svg>\s*)Pedir cita para probar en tienda/, '$1Ven a probártelas, sin cita', 'botón principal de la ficha')
+      .replace('href="contacto.html#cita" class="product-cta-main"', 'href="contacto.html" class="product-cta-main"');
 
   const gallery = p.gallery?.length ? p.gallery : [p.image || p.placeholder];
   h = setInner(h, 'prod-thumbs', gallery.map((img, i) =>
