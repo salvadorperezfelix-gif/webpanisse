@@ -43,6 +43,11 @@ const productUrl = id => `gafas-${id}.html`;
 const abs = p => /^https?:/.test(p) ? p : `${SITE}/${p.replace(/^\/+/, '')}`;
 const typeLabel = p => (p.type === 'sol' ? 'Sol' : 'Graduadas');
 const typeLong = p => (p.type === 'sol' ? 'Gafas de sol' : 'Gafas graduadas');
+// Página que explica cada tipo de gafa, y la de las marcas de diseño: a ellas enlazan la miga y una línea de cada ficha
+const typePage = p => (p.type === 'sol' ? 'gafas-de-sol-lugo.html' : 'gafas-graduadas-lugo.html');
+const DISENO = new Set(['ic-berlin', 'einstoffen', 'glare', 'antica-occhialeria', 'tarian', 'panisse']);
+const enlaceTexto = (href, t) => `<a href="${href}" style="color:var(--color-text);text-decoration:underline;text-underline-offset:3px;">${t}</a>`;
+const masDeEsto = p => `Más ${enlaceTexto(typePage(p), `${typeLong(p).toLowerCase()} en Lugo`)}${DISENO.has(p.brand_slug) ? ` y ${enlaceTexto('gafas-de-diseno-lugo.html', 'gafas de diseño y de autor')}` : ''} para probarte en la tienda.`;
 const priceText = p => (p.price ? `${p.price} €` : 'Consultar precio');
 
 function must(html, re, replacement, what) {
@@ -237,8 +242,9 @@ function buildProductPage(template, p, products) {
 
   h = must(h, /<body class="interior-page">/, `<body class="interior-page" data-product-id="${esc(p.id)}">`, '<body>');
 
-  h = setInner(h, 'breadcrumb-type', p.type === 'sol' ? 'De Sol' : 'Graduadas');
-  h = setAttr(h, 'breadcrumb-type', 'href', `catalogo.html?tipo=${p.type}`);
+  h = setInner(h, 'breadcrumb-tipo', typeLong(p));
+  h = setAttr(h, 'breadcrumb-tipo', 'href', typePage(p));
+  h = setInner(h, 'prod-mas', masDeEsto(p));
   h = setInner(h, 'breadcrumb-brand', esc(crumbOf(p).name));
   h = setAttr(h, 'breadcrumb-brand', 'href', crumbOf(p).page);
   h = setInner(h, 'breadcrumb-product', esc(p.name));
@@ -343,6 +349,18 @@ for (const [file, [gridId, slug]] of Object.entries(BRAND_GRIDS)) {
     return o + '\n' + JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2) + '\n' + c;
   }, `JSON-LD de ${file}`);
   write(f, h);
+}
+
+// Página de gafas graduadas: 6 monturas (cuadra en dos y en tres columnas) alternando marcas, primero las independientes (las que no llevan precio también salen)
+{
+  const f = path.join(OUT, 'gafas-graduadas-lugo.html');
+  const orden = ['tarian', 'einstoffen', 'ic-berlin', 'glare', 'panisse', 'swarovski', 'ray-ban', 'michael-kors', 'emporio-armani'];
+  const porMarca = orden.map(b => catalogOrder(products).filter(p => p.type !== 'sol' && p.brand_slug === b && !p.coleccion)).filter(l => l.length);
+  const pick = [];
+  for (let ronda = 0; pick.length < 6 && ronda < 20; ronda++)
+    for (const l of porMarca) if (l[ronda] && pick.length < 6) pick.push(l[ronda]);
+  if (pick.length < 6) throw new Error('gafas-graduadas-lugo: menos de 6 monturas graduadas');
+  write(f, setInner(read(f), 'graduadas-grid', pick.map(p => renderCard(p, { listitem: true })).join('') + '\n        '));
 }
 
 // Página de gafas de sol: selección de 12 modelos de sol alternando marcas
