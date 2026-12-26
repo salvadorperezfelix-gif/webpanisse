@@ -1565,15 +1565,15 @@
         if (!cerradoHoy && festivo(t0)) return;
         var hoy = cerradoHoy ? [] : (H[wd] || []);
         for (var i = 0; i < hoy.length; i++) {
-          if (now >= hoy[i][0] && now < hoy[i][1]) { abierto = true; txt = 'Abierto ahora · hasta las ' + hm(hoy[i][1]); break; }
-          if (now < hoy[i][0]) { txt = 'Cerrado · abrimos hoy a las ' + hm(hoy[i][0]); break; }
+          if (now >= hoy[i][0] && now < hoy[i][1]) { abierto = true; txt = 'Abierto ahora, hasta las ' + hm(hoy[i][1]); break; }
+          if (now < hoy[i][0]) { txt = 'Cerrado, abrimos hoy a las ' + hm(hoy[i][0]); break; }
         }
         if (!txt) {
           for (var k = 1; k <= 30 && !txt; k++) {
             var t = t0 + k * DIA, w = new Date(t).getUTCDay();
             if (!H[w] || cierre(t)) continue;
             if (festivo(t)) return; // no sabemos si ese festivo abrimos: se deja el horario semanal
-            txt = (cerradoHoy ? 'Hoy cerrado' : 'Cerrado') + ' · abrimos ' +
+            txt = (cerradoHoy ? 'Hoy cerrado' : 'Cerrado') + ', abrimos ' +
               (k === 1 ? 'mañana' : 'el ' + DIAS[w] + (k > 6 ? ' ' + new Date(t).getUTCDate() : '')) + ' a las ' + hm(H[w][0][0]);
           }
           if (!txt) return;
