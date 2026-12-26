@@ -382,7 +382,7 @@
   .sv-ed--reverse .sv-ed__content{order:2;background:#fff}
   .sv-eyebrow{display:block;font-size:.5625rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--color-muted);margin-bottom:16px}
   .sv-ed__title,.sv-sec__title{font-family:var(--font-display);font-size:clamp(32px,3.6vw,48px);font-weight:400;color:var(--color-text);line-height:1.1;margin-bottom:28px}
-  .sv-ed__title em,.sv-sec__title em{font-style:italic;font-weight:600;color:var(--color-accent-dk)}
+  .sv-ed__title em,.sv-sec__title em{font-style:italic;font-weight:600;color:var(--color-verde,#4e7770)}
   .sv-ed__body{max-width:520px}
   .sv-ed__body p{font-size:15px;color:var(--color-muted);line-height:1.8}
   .sv-ed__body p+p{margin-top:14px}
@@ -395,7 +395,7 @@
   .sv-steps{list-style:none;counter-reset:sv;max-width:520px}
   .sv-steps li{counter-increment:sv;position:relative;padding-left:52px;font-size:15px;color:var(--color-muted);line-height:1.75}
   .sv-steps li+li{margin-top:18px}
-  .sv-steps li::before{content:counter(sv,decimal-leading-zero);position:absolute;left:0;top:-2px;font-family:var(--font-display);font-style:italic;font-weight:600;font-size:26px;color:var(--color-accent-dk);line-height:1}
+  .sv-steps li::before{content:counter(sv,decimal-leading-zero);position:absolute;left:0;top:-2px;font-family:var(--font-display);font-style:italic;font-weight:600;font-size:26px;color:var(--color-verde,#4e7770);line-height:1}
   .sv-steps strong{color:var(--color-text)}
   .sv-sec{padding:clamp(72px,9vw,116px) 0;background:#fff;border-top:1px solid var(--color-border)}
   .sv-sec--surface{background:var(--color-surface)}
@@ -413,7 +413,7 @@
   @media(max-width:600px){.sv-cards,.sv-cards--3{grid-template-columns:1fr;gap:16px}}
   .sv-card{background:#fff;border:1px solid var(--color-border);padding:30px 28px}
   .sv-sec:not(.sv-sec--surface) .sv-card{background:var(--color-surface);border-color:transparent}
-  .sv-card__num{display:block;font-family:var(--font-display);font-style:italic;font-weight:600;font-size:24px;color:var(--color-accent-dk);margin-bottom:14px}
+  .sv-card__num{display:block;font-family:var(--font-display);font-style:italic;font-weight:600;font-size:24px;color:var(--color-verde,#4e7770);margin-bottom:14px}
   .sv-card__title{font-family:var(--font-display);font-size:23px;font-weight:600;color:var(--color-text);line-height:1.2;margin-bottom:10px}
   .sv-card p{font-size:14px;color:var(--color-muted);line-height:1.75}
   .sv-card ul{margin:4px 0 0 18px;font-size:14px;color:var(--color-muted);line-height:1.8}
@@ -428,7 +428,7 @@
   .sv-faq details{border-bottom:1px solid var(--color-border);padding:1.1rem 0}
   .sv-faq summary{font-weight:700;cursor:pointer;list-style:none;color:var(--color-text);font-size:15.5px}
   .sv-faq summary::-webkit-details-marker{display:none}
-  .sv-faq summary::after{content:'+';float:right;font-weight:400;color:var(--color-accent-dk);margin-left:12px}
+  .sv-faq summary::after{content:'+';float:right;font-weight:400;color:var(--color-verde,#4e7770);margin-left:12px}
   .sv-faq details[open] summary::after{content:'–'}
   .sv-faq details p{margin-top:.75rem;font-size:15px;color:var(--color-muted);line-height:1.8}
   .sv-faq details a{color:inherit;text-decoration:underline}
@@ -871,7 +871,7 @@
         <h3 class="footer__heading">Nuestra Tienda</h3>
         <div class="footer__store">
           <p class="footer__store-name">Panisse Óptica</p>
-          <address class="footer__address">Rúa do Teatro, Bajo 2<br>27001 Lugo</address>
+          <address class="footer__address"><a href="https://www.google.com/maps/search/?api=1&amp;query=Panisse%20%C3%93ptica%2C%20R%C3%BAa%20do%20Teatro%2C%20Lugo&amp;query_place_id=ChIJ6aHuLcjPMQ0R4QDgQ1YDaGI" target="_blank" rel="noopener noreferrer" title="Abrir en Google Maps">Rúa do Teatro, Bajo 2<br>27001 Lugo</a></address>
           <ul class="footer__store-details">
             <li><a href="tel:+34982301193">982 30 11 93</a></li>
             <li><a href="mailto:info@panisse.es">info@panisse.es</a></li>
