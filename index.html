@@ -881,10 +881,10 @@
       background: #f5f5f3;
       border-top: 1px solid #e8e8e2;
     }
-    .home-about__header { text-align: center; margin-bottom: 56px; }
+    .home-about__header { margin-bottom: 40px; }
     .home-about__title {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(28px, 3.5vw, 40px);
+      font-size: clamp(32px, 4.6vw, 56px);
       font-weight: 400;
       color: #1a1a1a;
       line-height: 1.15;
@@ -892,19 +892,22 @@
     }
     .home-about__title em { font-style: italic; color: #4e7770; }
     .home-about__grid {
-      max-width: 1040px;
-      margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 28px;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: clamp(32px, 6vw, 88px);
+      align-items: start;
     }
+    .home-about__card p a[href^="tel"] { white-space: nowrap; }
+    .home-about__fotos { display: grid; gap: 20px; }
+    .home-about__fotos img { width: 100%; }
+    .home-about__fotos img + img { aspect-ratio: 1 / 1; object-fit: cover; }
     .home-about__card {
-      background: #fff;
-      border: 1px solid #e8e8e2;
-      padding: 44px 44px 40px;
+      padding: 32px 0;
+      border-top: 1px solid #d9d9d0;
       display: flex;
       flex-direction: column;
     }
+    .home-about__card:first-child { padding-top: 0; border-top: 0; }
     .home-about__h3 {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: 26px;
@@ -936,8 +939,9 @@
     @media (max-width: 760px) {
       .home-about { padding: 64px 0 72px; }
       .home-about__header { margin-bottom: 36px; }
-      .home-about__grid { grid-template-columns: 1fr; gap: 16px; }
-      .home-about__card { padding: 32px 26px 30px; }
+      .home-about__grid { grid-template-columns: 1fr; gap: 32px; }
+      .home-about__fotos img + img { display: none; }
+      .home-about__card { padding: 26px 0; }
     }
 
     /* ── Servicios en Lugo ── */
@@ -1176,20 +1180,18 @@
     }
     .home-blog__grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 40px;
-      margin-bottom: 52px;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+      gap: clamp(32px, 5vw, 72px);
+      align-items: start;
     }
-    .blog-card {
-      background: #fff;
-      border: 1px solid #e8e8e2;
+    .home-blog .blog-card {
+      background: none;
+      border: 0;
+      border-radius: 0;
       display: flex;
       flex-direction: column;
-      transition: box-shadow 0.3s ease;
     }
-    .blog-card:hover {
-      box-shadow: 0 8px 32px rgba(0,0,0,0.08);
-    }
+    .home-blog .blog-card:hover { box-shadow: none; transform: none; }
     .blog-card__img {
       background: #f0ede8;
       aspect-ratio: 16 / 10;
@@ -1205,12 +1207,14 @@
     .blog-card:hover .blog-card__img img {
       transform: scale(1.04);
     }
-    .blog-card__body {
-      padding: 28px;
+    .home-blog .blog-card__body {
+      padding: 22px 0 0;
       flex: 1;
       display: flex;
       flex-direction: column;
     }
+    .home-blog .blog-card:first-child .blog-card__title { font-size: clamp(24px, 2.8vw, 34px); line-height: 1.2; }
+    .home-blog .blog-card + .blog-card .blog-card__img { aspect-ratio: 4 / 3; }
     .blog-card__title {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: 20px;
@@ -1245,10 +1249,7 @@
 
     /* ── Responsivo ── */
     @media (max-width: 900px) {
-      .home-blog__grid {
-        grid-template-columns: 1fr;
-        gap: 24px;
-      }
+      .home-blog__grid { grid-template-columns: 1fr; gap: 36px; }
     }
     @media (max-width: 768px) {
       /* Móvil: gafas de 2 en 2 */
@@ -1869,6 +1870,11 @@
           <h2 class="home-about__title" id="home-about-heading">Panisse Óptica,<br><em>dentro de la Muralla</em></h2>
         </header>
         <div class="home-about__grid">
+          <div class="home-about__fotos">
+            <img src="assets/img/nosotros/fachada-rua-do-teatro.webp" alt="Fachada de Panisse Óptica en Rúa do Teatro, Lugo, con el rótulo encendido" width="760" height="950" loading="lazy" decoding="async" />
+            <img src="assets/img/nosotros/expositor-monturas.webp" alt="Monturas de autor en los estantes de Panisse Óptica" width="900" height="1125" loading="lazy" decoding="async" />
+          </div>
+          <div class="home-about__textos">
           <article class="home-about__card">
             <h3 class="home-about__h3">Félix, Damla y tres generaciones de ópticos</h3>
             <p>Una óptica independiente, abierta en febrero de 2026. La dirige Félix Salvador Pérez, Graduado en Óptica y Optometría (colegiado nº 27374) y Graduado en Farmacia (colegiado nº 1422), junto a Damla Can Asan, cofundadora y asesora de imagen.</p>
@@ -1893,6 +1899,7 @@
             <p>Más de 400 modelos en la tienda, y somos distribuidor oficial de todas las marcas que vendemos. 5,0 en Google con <span id="intro-review-count">59 reseñas</span>.</p>
             <a href="gafas-de-diseno-lugo.html" class="home-about__link">Gafas de diseño y de autor</a>
           </article>
+          </div>
         </div>
       </div>
     </section>
