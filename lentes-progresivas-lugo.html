@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <style>@font-face{font-family:'Parisienne Fallback';src:local('Comic Sans MS');size-adjust:65.43%;ascent-override:139.92%;descent-override:68.28%;line-gap-override:0%}@font-face{font-family:'Parisienne';font-style:normal;font-weight:400;font-display:swap;src:url('assets/fonts/parisienne-400-normal.woff2') format('woff2')}@font-face{font-family:'CG Fallback';src:local('Georgia');size-adjust:80.18%;ascent-override:115.25%;descent-override:35.80%;line-gap-override:0%}@font-face{font-family:'Lato Fallback';src:local('Arial');size-adjust:97.68%;ascent-override:82.42%;descent-override:19.96%;line-gap-override:20.48%}@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:600;font-display:swap;src:url('assets/fonts/cormorant-garamond-600-italic.woff2') format('woff2')}@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url('assets/fonts/cormorant-garamond-600-normal.woff2') format('woff2')}@font-face{font-family:'Lato';font-style:normal;font-weight:400;font-display:swap;src:url('assets/fonts/lato-400-normal.woff2') format('woff2')}*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-font-smoothing:antialiased}body{font-family:'Lato','Lato Fallback',sans-serif;font-weight:400;color:#1a1a1a;background-color:#fafaf8;overflow-x:hidden}img{display:block;max-width:100%}a{color:inherit;text-decoration:none}:root{--color-black:#0d0d0d;--color-white:#ffffff;--color-bg:#ffffff;--color-surface:#f5f5f3;--color-border:#e8e8e2;--color-text:#1a1a1a;--color-muted:#636360;--color-accent:#c7dbd6;--color-accent-dk:#8aafa9;--font-display:'Cormorant Garamond','CG Fallback',Georgia,serif;--font-body:'Lato','Lato Fallback',system-ui,sans-serif;--radius-sm:4px;--radius-md:8px;--radius-lg:16px;--shadow-sm:0 1px 4px rgba(0,0,0,.06);--shadow-md:0 4px 20px rgba(0,0,0,.08);--shadow-lg:0 12px 40px rgba(0,0,0,.12);--transition:.32s cubic-bezier(.25,.46,.45,.94);--container-max:1200px;--container-pad:clamp(20px,5vw,64px)}.container{max-width:var(--container-max);margin-inline:auto;padding-inline:var(--container-pad)}.btn{display:inline-block;font-family:var(--font-body);font-size:.6875rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:14px 40px;border:1px solid transparent;cursor:pointer;white-space:nowrap}.btn--primary{background:var(--color-white);color:var(--color-black);border-color:var(--color-white)}.btn--ghost{display:inline-block;font-family:var(--font-body);font-size:.6875rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:14px 28px;border:1px solid rgba(255,255,255,.55);color:var(--color-white);background:transparent}.hero{position:relative;width:100%;height:100svh;min-height:560px;overflow:hidden;background-color:#1a1a18;background-size:cover;background-position:center}.hero__overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,.72) 0%,rgba(10,10,10,.28) 55%,rgba(10,10,10,.1) 100%);z-index:1}.hero__content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--container-pad) clamp(48px,8vh,100px);max-width:calc(var(--container-max) + var(--container-pad)*2);margin-inline:auto}.hero__title{font-family:var(--font-display);font-style:italic;font-weight:600;color:var(--color-white);line-height:.88;font-size:clamp(72px,11vw,148px);margin-bottom:24px;letter-spacing:-.01em}.hero__subtitle{font-size:clamp(.9375rem,1.5vw,1.0625rem);font-weight:300;font-style:italic;color:rgba(255,255,255,.88);line-height:1.55;margin-bottom:40px;max-width:400px}.hero__actions{display:flex;gap:14px;flex-wrap:wrap}.header{position:fixed;inset-block-start:0;inset-inline:0;z-index:900;height:72px;display:flex;align-items:center;background:transparent;color:var(--color-white);transition:background var(--transition),box-shadow var(--transition),color var(--transition)}.header.is-scrolled{background:rgba(250,250,248,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(0,0,0,.07);color:var(--color-text)}.header__inner{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:24px}.header__logo{grid-column:2;justify-self:center;padding-inline:72px;font-family:'Parisienne','Parisienne Fallback',cursive;font-size:clamp(22px,2vw,26px);color:inherit;white-space:nowrap}.header__logo em{font-style:normal;font-weight:normal}.header__nav-main{grid-column:1}.header__nav-main .header__nav-list{justify-content:flex-end}.header__nav-list{list-style:none;display:flex;align-items:center;gap:4px}.header__right{grid-column:3;display:flex;align-items:center;gap:4px}.header__nav-right{display:flex;align-items:center}.nav-link{display:flex;align-items:center;gap:5px;background:none;border:none;cursor:pointer;font-family:var(--font-body);font-size:.6875rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:inherit;padding:6px 10px;border-radius:var(--radius-sm);white-space:nowrap}.header__actions{display:flex;align-items:center;justify-content:flex-end;gap:4px}.header__cta-link{font-family:var(--font-body);font-size:.6875rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:inherit;padding:7px 14px;border:1px solid currentColor;border-radius:var(--radius-sm);white-space:nowrap;margin-inline-end:6px}.header__icon-btn{display:flex;align-items:center;justify-content:center;background:none;border:none;cursor:pointer;color:inherit;padding:8px;border-radius:var(--radius-sm)}.header__hamburger{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;background:none;border:none;cursor:pointer;padding:8px;color:inherit;width:36px;height:36px}@media(max-width:1024px){.header__nav-main,.header__nav-right{display:none}.header__inner{grid-template-columns:auto 1fr auto}.header__hamburger{display:flex}.header__logo{grid-column:2;justify-self:center}.header__right{grid-column:3}}@media(max-width:600px){.header{height:60px}.header__logo{padding-inline:8px}}.dropdown{position:absolute;opacity:0;visibility:hidden;pointer-events:none}.mobile-menu{position:fixed;transform:translateX(100%)}.mobile-overlay{opacity:0;pointer-events:none}</style>
+  <style>@font-face{font-family:'Parisienne Fallback';src:local('Comic Sans MS');size-adjust:65.43%;ascent-override:139.92%;descent-override:68.28%;line-gap-override:0%}@font-face{font-family:'Parisienne';font-style:normal;font-weight:400;font-display:swap;src:url('assets/fonts/parisienne-400-normal.woff2') format('woff2')}@font-face{font-family:'CG Fallback';src:local('Georgia');size-adjust:80.18%;ascent-override:115.25%;descent-override:35.80%;line-gap-override:0%}@font-face{font-family:'Lato Fallback';src:local('Arial');size-adjust:97.68%;ascent-override:82.42%;descent-override:19.96%;line-gap-override:20.48%}@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:600;font-display:swap;src:url('assets/fonts/cormorant-garamond-600-italic.woff2') format('woff2')}@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url('assets/fonts/cormorant-garamond-600-normal.woff2') format('woff2')}@font-face{font-family:'Lato';font-style:normal;font-weight:400;font-display:swap;src:url('assets/fonts/lato-400-normal.woff2') format('woff2')}*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-font-smoothing:antialiased}body{font-family:'Lato','Lato Fallback',sans-serif;font-weight:400;color:#1a1a1a;background-color:#fafaf8;overflow-x:hidden}img{display:block;max-width:100%}a{color:inherit;text-decoration:none}:root{--color-black:#0d0d0d;--color-white:#ffffff;--color-bg:#ffffff;--color-surface:#f5f5f3;--color-border:#e8e8e2;--color-text:#1a1a1a;--color-muted:#636360;--color-accent:#c7dbd6;--color-accent-dk:#8aafa9;--font-display:'Cormorant Garamond','CG Fallback',Georgia,serif;--font-body:'Lato','Lato Fallback',system-ui,sans-serif;--radius-sm:4px;--radius-md:8px;--radius-lg:16px;--shadow-sm:0 1px 4px rgba(0,0,0,.06);--shadow-md:0 4px 20px rgba(0,0,0,.08);--shadow-lg:0 12px 40px rgba(0,0,0,.12);--transition:.32s cubic-bezier(.25,.46,.45,.94);--container-max:1200px;--container-pad:clamp(20px,5vw,64px)}.container{max-width:var(--container-max);margin-inline:auto;padding-inline:var(--container-pad)}.btn{display:inline-block;font-family:var(--font-body);font-size:.6875rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:14px 40px;border:1px solid transparent;cursor:pointer;white-space:nowrap}.btn--primary{background:var(--color-white);color:var(--color-black);border-color:var(--color-white)}.btn--ghost{display:inline-block;font-family:var(--font-body);font-size:.6875rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:14px 28px;border:1px solid rgba(255,255,255,.55);color:var(--color-white);background:transparent}.hero{position:relative;width:100%;height:100svh;min-height:560px;overflow:hidden;background-color:#1a1a18;background-size:cover;background-position:center}.hero__overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,.72) 0%,rgba(10,10,10,.28) 55%,rgba(10,10,10,.1) 100%);z-index:1}.hero__content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--container-pad) clamp(48px,8vh,100px);max-width:calc(var(--container-max) + var(--container-pad)*2);margin-inline:auto}.hero__title{font-family:var(--font-display);font-style:italic;font-weight:600;color:var(--color-white);line-height:.88;font-size:clamp(72px,11vw,148px);margin-bottom:24px;letter-spacing:-.01em}.hero__subtitle{font-size:clamp(.9375rem,1.5vw,1.0625rem);font-weight:300;font-style:italic;color:rgba(255,255,255,.85);line-height:1.55;margin-bottom:40px;max-width:400px}.hero__actions{display:flex;gap:14px;flex-wrap:wrap}.header{position:fixed;inset-block-start:0;inset-inline:0;z-index:900;height:72px;display:flex;align-items:center;background:transparent;color:var(--color-white);transition:background var(--transition),box-shadow var(--transition),color var(--transition)}.header.is-scrolled{background:rgba(250,250,248,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(0,0,0,.07);color:var(--color-text)}.header__inner{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:24px}.header__logo{grid-column:2;justify-self:center;padding-inline:72px;font-family:'Parisienne','Parisienne Fallback',cursive;font-size:clamp(22px,2vw,26px);color:inherit;white-space:nowrap}.header__logo em{font-style:normal;font-weight:normal}.header__nav-main{grid-column:1}.header__nav-main .header__nav-list{justify-content:flex-end}.header__nav-list{list-style:none;display:flex;align-items:center;gap:4px}.header__right{grid-column:3;display:flex;align-items:center;gap:4px}.header__nav-right{display:flex;align-items:center}.nav-link{display:flex;align-items:center;gap:5px;background:none;border:none;cursor:pointer;font-family:var(--font-body);font-size:.6875rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:inherit;padding:6px 10px;border-radius:var(--radius-sm);white-space:nowrap}.header__actions{display:flex;align-items:center;justify-content:flex-end;gap:4px}.header__cta-link{font-family:var(--font-body);font-size:.6875rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:inherit;padding:7px 14px;border:1px solid currentColor;border-radius:var(--radius-sm);white-space:nowrap;margin-inline-end:6px}.header__icon-btn{display:flex;align-items:center;justify-content:center;background:none;border:none;cursor:pointer;color:inherit;padding:8px;border-radius:var(--radius-sm)}.header__hamburger{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;background:none;border:none;cursor:pointer;padding:8px;color:inherit;width:36px;height:36px}@media(max-width:1024px){.header__nav-main,.header__nav-right{display:none}.header__inner{grid-template-columns:auto 1fr auto}.header__hamburger{display:flex}.header__logo{grid-column:2;justify-self:center}.header__right{grid-column:3}}@media(max-width:600px){.header{height:60px}.header__logo{padding-inline:8px}}.dropdown{position:absolute;opacity:0;visibility:hidden;pointer-events:none}.mobile-menu{position:fixed;transform:translateX(100%)}.mobile-overlay{opacity:0;pointer-events:none}</style>
   <link rel="preload" href="assets/css/style.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="assets/css/style.min.css"></noscript>
   <link rel="preload" href="assets/fonts/cormorant-garamond-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -571,7 +571,7 @@
                 <a href="ic-berlin-lugo.html" class="dropdown__link" role="menuitem">ic! berlin</a>
               </div>
               <div class="dropdown__footer-bar">
-                <a href="gafas-de-diseno-lugo.html" class="dropdown__all">Gafas de diseño en Lugo</a><a href="catalogo.html" class="dropdown__all">Ver todas las marcas</a>
+                <a href="gafas-de-diseno-lugo.html" class="dropdown__all">Gafas de diseño en Lugo →</a><a href="catalogo.html" class="dropdown__all">Ver todas las marcas →</a>
               </div>
             </div>
           </li>
@@ -666,7 +666,7 @@
             <li><a href="marcas.html#emporio-armani" class="mobile-sublink">Emporio Armani</a></li>
             <li><a href="marcas.html#michael-kors" class="mobile-sublink">Michael Kors</a></li>
             <li><a href="gafas-de-diseno-lugo.html" class="mobile-sublink">Gafas de diseño en Lugo</a></li>
-            <li><a href="catalogo.html" class="mobile-sublink mobile-sublink--all">Ver todas las marcas</a></li>
+            <li><a href="catalogo.html" class="mobile-sublink mobile-sublink--all">Ver todas las marcas →</a></li>
           </ul>
         </li>
         <li class="mobile-item">
@@ -682,7 +682,7 @@
             <li><a href="reparacion-gafas-lugo.html" class="mobile-sublink">Taller y Reparaciones</a></li>
             <li><a href="optometria-infantil-lugo.html" class="mobile-sublink">Optometría Infantil</a></li>
             <li><a href="control-miopia-lugo.html" class="mobile-sublink">Control de Miopía</a></li>
-            <li><a href="servicios.html" class="mobile-sublink mobile-sublink--all">Todos los servicios</a></li>
+            <li><a href="servicios.html" class="mobile-sublink mobile-sublink--all">Todos los servicios →</a></li>
           </ul>
         </li>
         <li class="mobile-item"><a href="blog.html" class="mobile-link mobile-link--plain">Magazine</a></li>
@@ -721,7 +721,7 @@
           <a href="#reservar" class="pg-btn">Pedir cita</a>
           <a href="tel:+34982301193" class="pg-btn pg-btn--linea"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.39 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>982 30 11 93</a>
         </div>
-        <p class="pg-hero__fiable"><span class="pg-estrellas" aria-hidden="true">★</span> 5,0 en Google con 59 reseñas</p>
+        <p class="pg-hero__fiable"><span class="pg-estrellas" aria-hidden="true">★</span> 5,0 en Google · 59 reseñas</p>
         <p class="pg-hero__zeiss">Centro ZEISS Vision Expert</p>
       </div>
       <picture class="pg-hero__foto">
@@ -735,7 +735,7 @@
     <section class="pg-sec pg-gar" aria-labelledby="pg-gar-t">
       <div class="pg-in pg-gar__in">
         <div>
-          <h2 class="pg-h2" id="pg-gar-t">¿Y si no me adapto?</h2>
+          <h2 class="pg-h2" id="pg-gar-t">¿Y si <em>no me adapto?</em></h2>
           <p class="pg-gar__si">Tienes la adaptación garantizada: si la graduación no se ajusta o no te adaptas bien, se cambia y se ajusta lo que haga falta.</p>
           <p>No tienes que aguantar en silencio. Si algo te molesta, vuelve y lo revisamos contigo.</p>
         </div>
@@ -748,7 +748,7 @@
 
     <section class="pg-sec pg-voz" aria-labelledby="pg-voz-t">
       <div class="pg-in">
-        <h2 class="pg-h2" id="pg-voz-t">Lo que cuentan en Google</h2>
+        <h2 class="pg-h2" id="pg-voz-t">Lo que cuentan <em>en Google</em></h2>
         <div class="pg-voz__tres">
           <figure class="pg-cita">
             <blockquote>«Llevo toda la vida yendo a ópticas de cadenas […] Recogí hoy mis gafas y nunca había visto tan bien.»</blockquote>
@@ -769,7 +769,7 @@
 
     <section class="pg-sec pg-sec--crema" aria-labelledby="pg-quien-t">
       <div class="pg-in">
-        <h2 class="pg-h2" id="pg-quien-t">¿Quién me va a atender?</h2>
+        <h2 class="pg-h2" id="pg-quien-t">¿Quién me <em>va a atender?</em></h2>
         <div class="pg-quien">
           <div class="pg-caras">
             <figure>
@@ -796,7 +796,7 @@
 
     <section class="pg-sec" aria-labelledby="pg-pre-t">
       <div class="pg-in pg-pre">
-        <h2 class="pg-h2" id="pg-pre-t">¿Cuánto me va a costar?</h2>
+        <h2 class="pg-h2" id="pg-pre-t">¿Cuánto <em>me va a costar?</em></h2>
         <div>
           <p class="pg-pre__si">Depende de tu graduación, de para qué las quieres (leer, el ordenador, conducir) y, sobre todo, de la lente que elijas. La montura va aparte.</p>
           <p>No ponemos una cifra porque, sin verte, sería inventada. Cuando vengas te enseñamos las opciones con su precio y decides con todo delante.</p>
@@ -807,7 +807,7 @@
 
     <section class="pg-sec pg-sec--crema" aria-labelledby="pg-vis-t">
       <div class="pg-in">
-        <h2 class="pg-h2" id="pg-vis-t">Cómo adaptamos tus progresivos</h2>
+        <h2 class="pg-h2" id="pg-vis-t">Cómo adaptamos <em>tus progresivos</em></h2>
         <ol class="pg-pasos">
           <li>
             <img src="assets/img/servicios/progresivas-paso-revision.webp" alt="Revisión de la vista con foróptero en el gabinete de Panisse Óptica" width="640" height="800" loading="lazy">
@@ -843,7 +843,7 @@
 
     <section class="servicios-cta servicios-cta--cita" id="reservar" aria-labelledby="reservar-heading">
       <div class="container servicios-cta__inner">
-        <h2 class="servicios-cta__title" id="reservar-heading">Pide cita para tus gafas<br>progresivas en Lugo</h2>
+        <h2 class="servicios-cta__title" id="reservar-heading">Pide cita para tus gafas<br><em>progresivas en Lugo</em></h2>
         <p class="servicios-cta__desc">Elige el día y la hora. Te esperamos en Rúa do Teatro, Bajo&nbsp;2, en el centro histórico de Lugo.</p>
         <div class="cita-inline">
           <div id="cal-inline"><p class="cita-inline__cargando">Cargando el calendario… Si no aparece, <a href="https://citas.panisse.es/panisse/estudio-visual">abre aquí la reserva</a>.</p></div>
@@ -858,7 +858,7 @@
 
     <section class="pg-sec" aria-labelledby="pg-ir-t">
       <div class="pg-in">
-        <h2 class="pg-h2" id="pg-ir-t">¿Cómo llego?</h2>
+        <h2 class="pg-h2" id="pg-ir-t">¿Cómo <em>llego?</em></h2>
         <div class="pg-ir">
           <img src="assets/img/nosotros/fachada.jpg" alt="Fachada de Panisse Óptica en Rúa do Teatro, Lugo" width="361" height="510" loading="lazy">
           <div>
@@ -881,7 +881,7 @@
 
     <section class="pg-sec pg-sec--crema" aria-labelledby="pg-tec-t">
       <div class="pg-in pg-faq pg-tec">
-        <h2 class="pg-h2" id="pg-tec-t">Más sobre las lentes progresivas</h2>
+        <h2 class="pg-h2" id="pg-tec-t">Más sobre <em>las lentes progresivas</em></h2>
         <details>
           <summary><h3>¿Para quién son las gafas progresivas?</h3></summary>
           <dl>
@@ -919,7 +919,7 @@
     <section class="pg-sec" aria-labelledby="faq-lp-heading">
       <div class="pg-in">
         <div class="pg-faq">
-          <h2 class="pg-h2" id="faq-lp-heading">Preguntas frecuentes sobre lentes progresivas</h2>
+          <h2 class="pg-h2" id="faq-lp-heading">Preguntas frecuentes <em>sobre lentes progresivas</em></h2>
           <details>
             <summary>¿Cuánto cuestan unas gafas progresivas?</summary>
             <p>No hay un precio único, porque no hay dos progresivas iguales. Depende de tu graduación, de ti (cómo usas la vista: leer, ordenador, conducir) y de la lente que elijas, además de la montura.</p>
@@ -974,15 +974,14 @@
             <li><a href="reparacion-gafas-lugo.html">Taller y reparación de gafas: ajustes, pulido y soldadura</a></li>
           </ul>
         </aside>
-        <p class="pg-firma">Revisado por <a href="nosotros.html#felix">Félix Salvador Pérez</a>, óptico-optometrista colegiado nº 27374 y farmacéutico colegiado nº 1422. Actualizado en diciembre de 2026</p>
+        <p class="pg-firma">Revisado por <a href="nosotros.html#felix">Félix Salvador Pérez</a>, óptico-optometrista colegiado nº 27374 y farmacéutico colegiado nº 1422 · Actualizado: diciembre de 2026</p>
       </div>
     </section>
   </main>
 
   <!-- FOOTER -->
   <footer class="footer" aria-label="Pie de página">
-    <div class="footer__inner footer__inner--tres container">
-
+    <div class="footer__inner container">
       <div class="footer__col footer__col--brand">
         <a href="/" class="footer__logo" aria-label="Panisse Óptica — inicio">Panisse <em>Óptica</em></a>
         <p class="footer__mission">Óptica boutique en Lugo. Cuidamos tu salud visual con la mejor tecnología y te ofrecemos una selección artesanal de gafas de diseño de autor.</p>
@@ -998,10 +997,18 @@
           </a>
         </div>
       </div>
-
-      <nav class="footer__col footer__col--links" aria-label="Servicios en Lugo">
-        <h3 class="footer__heading">Servicios en Lugo</h3>
-        <ul class="footer__list footer__list--dos">
+      <nav class="footer__col footer__col--links" aria-label="Navegación del footer">
+        <h3 class="footer__heading">Explorar</h3>
+        <ul class="footer__list">
+          <li><a href="gafas-graduadas-lugo.html" class="footer__link">Gafas Graduadas</a></li>
+          <li><a href="gafas-de-sol-lugo.html" class="footer__link">Gafas de Sol</a></li>
+          <li><a href="catalogo.html" class="footer__link">Marcas</a></li>
+          <li><a href="servicios.html" class="footer__link">Servicios</a></li>
+          <li><a href="#reservar" class="footer__link">Cita Previa</a></li>
+          <li><a href="blog.html" class="footer__link">Magazine</a></li>
+        </ul>
+        <h3 class="footer__heading" style="margin-top:28px;">Servicios en Lugo</h3>
+        <ul class="footer__list">
           <li><a href="revision-visual-lugo.html" class="footer__link">Revisión Visual</a></li>
           <li><a href="lentes-progresivas-lugo.html" class="footer__link">Lentes Progresivas</a></li>
           <li><a href="gafas-graduadas-lugo.html" class="footer__link">Gafas Graduadas</a></li>
@@ -1018,7 +1025,6 @@
           <li><a href="catalogo.html?marca=ray-ban" class="footer__link">Ray-Ban en Lugo</a></li>
         </ul>
       </nav>
-
       <div class="footer__col footer__col--stores">
         <h3 class="footer__heading">Nuestra Tienda</h3>
         <div class="footer__store">
@@ -1029,8 +1035,19 @@
             <li><a href="mailto:info@panisse.es">info@panisse.es</a></li>
             <li>L–V 10:00–13:30 / 16:30–20:30<br>Sáb 10:30–13:30</li>
           </ul>
+          <h3 class="footer__heading" style="margin-top:24px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.1)">Información</h3>
+          <ul class="footer__store-details">
+            <li><a href="nosotros.html">Sobre Nosotros</a></li>
+            <li><a href="aviso-legal.html">Aviso Legal</a></li>
+            <li><a href="envios.html">Envíos</a></li>
+            <li><a href="devoluciones.html">Devoluciones</a></li>
+            <li><a href="privacidad.html">Privacidad y Cookies</a></li>
+            <li><a href="eliminar-datos.html">Eliminación de Datos</a></li>
+          </ul>
         </div>
-        <h3 class="footer__heading footer__heading--otro">Novedades</h3>
+      </div>
+      <div class="footer__col footer__col--newsletter">
+        <h3 class="footer__heading">Novedades</h3>
         <p class="footer__newsletter-text">Nuevas colecciones, consejos ópticos y artículos de autor. Sin spam, solo lo que merece la pena.</p>
         <form class="footer__form" id="newsletter-form" novalidate>
           <div class="footer__form-group">
@@ -1041,26 +1058,10 @@
           <p class="footer__newsletter-legal">Al suscribirte aceptas nuestra <a href="privacidad.html">política de privacidad</a>.</p>
         </form>
       </div>
-
     </div>
-    <nav class="footer__mapa container" aria-label="Más páginas">
-      <ul>
-        <li><a href="gafas-de-sol-lugo.html" class="footer__link">Gafas de Sol</a></li>
-        <li><a href="catalogo.html" class="footer__link">Marcas</a></li>
-        <li><a href="servicios.html" class="footer__link">Servicios</a></li>
-        <li><a href="#reservar" class="footer__link">Cita Previa</a></li>
-        <li><a href="blog.html" class="footer__link">Magazine</a></li>
-        <li><a href="nosotros.html" class="footer__link">Sobre Nosotros</a></li>
-        <li><a href="aviso-legal.html" class="footer__link">Aviso Legal</a></li>
-        <li><a href="envios.html" class="footer__link">Envíos</a></li>
-        <li><a href="devoluciones.html" class="footer__link">Devoluciones</a></li>
-        <li><a href="privacidad.html" class="footer__link">Privacidad y Cookies</a></li>
-        <li><a href="eliminar-datos.html" class="footer__link">Eliminación de Datos</a></li>
-      </ul>
-    </nav>
     <div class="footer__bottom">
       <div class="container footer__bottom-inner">
-        <p class="footer__copy">© <span id="footer-year"></span> Panisse Óptica. Todos los derechos reservados.</p>
+        <p class="footer__copy">© <span id="footer-year"></span> Panisse Óptica · Todos los derechos reservados</p>
         <div class="footer__fav"><a class="fav-btn fav-btn--dark" href="https://www.google.com/preferences/favorites?q=panisse.es" target="_blank" rel="noopener noreferrer" aria-label="Añadir Panisse Óptica a tus favoritos de Google (se abre en una pestaña nueva)"><svg class="fav-btn__g" width="18" height="18" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Añadir a favoritos</span></a></div>
       </div>
     </div>
