@@ -182,9 +182,6 @@ a {
   font-size: clamp(1.75rem, 3vw, 2.5rem);
   font-weight: 400;
   color: var(--color-black);
-  position: relative;
-  display: inline-block;
-  padding-bottom: 16px;
 }
 
 .section-header__desc {
@@ -196,16 +193,6 @@ a {
   margin-inline: auto;
 }
 
-.section-header__title::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 36px;
-  height: 1px;
-  background: var(--color-border);
-}
 
 /* Título a la izquierda y contenido a la derecha (preguntas frecuentes) */
 @media (min-width: 900px) {
@@ -1751,10 +1738,6 @@ body, body.translated-ltr, body.translated-rtl { top: 0 !important; margin-top: 
 
 .servicios-teaser .section-header__title {
   color: var(--color-white);
-}
-
-.servicios-teaser .section-header__title::after {
-  background: rgba(255,255,255,0.15);
 }
 
 .servicios-teaser__grid {
@@ -5397,24 +5380,12 @@ img[loading="lazy"].is-loaded {
 }
 
 .cta-revision__features {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 24px;
-}
-
-.cta-revision__feature {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-body);
-  font-size: 0.8125rem;
+  font-size: 1rem;
+  line-height: 1.6;
   color: rgba(255, 255, 255, 0.75);
 }
 
-.cta-revision__feature svg {
-  color: var(--color-accent);
-  flex-shrink: 0;
-}
+
 
 .cta-revision__actions {
   display: flex;
