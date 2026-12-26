@@ -48,6 +48,10 @@ const typePage = p => (p.type === 'sol' ? 'gafas-de-sol-lugo.html' : 'gafas-grad
 const DISENO = new Set(['ic-berlin', 'einstoffen', 'glare', 'antica-occhialeria', 'tarian', 'panisse']);
 const enlaceTexto = (href, t) => `<a href="${href}" style="color:var(--color-text);text-decoration:underline;text-underline-offset:3px;">${t}</a>`;
 const masDeEsto = p => `Más ${enlaceTexto(typePage(p), `${typeLong(p).toLowerCase()} en Lugo`)}${DISENO.has(p.brand_slug) ? ` y ${enlaceTexto('gafas-de-diseno-lugo.html', 'gafas de diseño y de autor')}` : ''} para probarte en la tienda.`;
+// Color de una gafa dentro de una frase (igual que en main.js)
+const colorEnFrase = v => String(v || '').toLowerCase().replace(/\bg-?15\b/g, m => m.toUpperCase()).replace(/\b(transitions|chromance)\b/g, m => m[0].toUpperCase() + m.slice(1));
+// Título de las tres parecidas: dice lo que son
+const tituloParecidas = (p, r) => `Otras ${r.every(x => x.type === p.type) ? typeLong(p).toLowerCase() : 'gafas'}${r.every(x => x.brand_slug === p.brand_slug) ? ` ${p.brand_slug === 'panisse' ? 'de Panisse' : esc(p.brand)}` : ''}`;
 const priceText = p => (p.price ? `${p.price} €` : 'Consultar precio');
 
 function must(html, re, replacement, what) {
@@ -99,7 +103,7 @@ function renderCard(p, { listitem = false } = {}) {
           <div class="product-card__info">
             <span class="product-card__brand">${esc(p.brand)}</span>
             <h3 class="product-card__name">${esc(p.name)}</h3>
-            <span class="product-card__variant">${typeLabel(p)} · ${esc(p.variant)}</span>
+            <span class="product-card__variant">${p.type === 'sol' ? 'De sol' : 'Graduadas'} en ${esc(colorEnFrase(p.variant))}</span>
             <p class="product-card__price">${priceText(p)}</p>
           </div>
         </a>
@@ -254,7 +258,7 @@ function buildProductPage(template, p, products) {
   const hid = s => `<span class="visually-hidden" style="position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">${s}</span>`;
   const sameName = products.some(x => x.id !== p.id && x.brand === p.brand && x.name === p.name);
   h = setInner(h, 'prod-title', `${hid(`${esc(p.brand)} `)}${esc(p.name)}${sameName ? hid(` ${esc(p.variant)}`) : ''}`);
-  h = setInner(h, 'prod-subtitle', `${typeLong(p)} · ${esc(p.variant)}`);
+  h = setInner(h, 'prod-subtitle', `${typeLong(p)} en ${esc(colorEnFrase(p.variant))}`);
   h = setInner(h, 'prod-price', priceText(p));
   h = setInner(h, 'color-label', esc(p.variant));
   h = setInner(h, 'prod-desc', p.description ? `<p>${esc(p.description)}</p>` : '');
@@ -285,11 +289,12 @@ function buildProductPage(template, p, products) {
   h = setInner(h, 'prod-thumbs', gallery.map((img, i) =>
     `<button class="product-gallery__thumb${i === 0 ? ' is-active' : ''}" data-img="${esc(img)}" aria-label="Ver imagen ${i + 1}"><img src="${esc(img)}" alt="${esc(`${p.brand} ${p.name} ${p.variant}, vista ${i + 1}`)}" class="is-loaded" /></button>`).join(''));
 
+  h = setInner(h, 'related-title', tituloParecidas(p, relatedFor(p, products)));
   h = setInner(h, 'related-grid', relatedFor(p, products).map(r => renderCard(r)).join(''));
   const same = products.filter(x => x.brand_slug === p.brand_slug && x.id !== p.id);
   h = setInner(h, 'brand-more', same.length ? `
-          <p class="brand-more__title">Más gafas ${esc(p.brand)} en Panisse Óptica Lugo</p>
-          <ul class="brand-more__list">${same.map(x => `<li><a href="${productUrl(x.id)}">${esc(x.name)} · ${esc(x.variant)}</a></li>`).join('')}</ul>
+          <p class="brand-more__title">${p.brand_slug === 'panisse' ? 'Más gafas de la Colección Panisse' : `Más gafas ${esc(p.brand)} del catálogo`}</p>
+          <ul class="brand-more__list">${same.map(x => `<li><a href="${productUrl(x.id)}">${esc(x.name)} en ${esc(colorEnFrase(x.variant))}</a></li>`).join('')}</ul>
           ${COLECCION[p.coleccion] ? `<a href="${COLECCION[p.coleccion].page}" class="brand-more__all">Ver ${esc(COLECCION[p.coleccion].name)} en Lugo</a>
           ` : ''}<a href="${brandPage(p.brand_slug)}" class="brand-more__all">Ver la marca ${esc(p.brand)}</a>
         ` : '');

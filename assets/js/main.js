@@ -2,6 +2,11 @@
    PANISSE ÓPTICA — main.js
 ════════════════════════════════════════════════════════════ */
 
+// Color de una gafa dentro de una frase (igual que en tools/build.mjs)
+function colorEnFrase(v) {
+  return String(v || '').toLowerCase().replace(/\bg-?15\b/g, m => m.toUpperCase()).replace(/\b(transitions|chromance)\b/g, m => m[0].toUpperCase() + m.slice(1));
+}
+
 /* ── Año dinámico en el footer ───────────────────────────── */
 const yearEl = document.getElementById('footer-year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -365,7 +370,7 @@ if (newsletterForm && BREVO_FORM_URL) {
   /* ── Genera el HTML de una tarjeta ───────────────────── */
   function renderCard(p) {
     const imgSrc    = p.image || p.placeholder;
-    const typeLabel = p.type === 'sol' ? 'Sol' : 'Graduadas';
+    const typeLabel = p.type === 'sol' ? 'De sol' : 'Graduadas';
     const badge     = p.is_new ? `<div class="product-card__badge">Nuevo</div>` : '';
     const dataNew   = p.is_new ? ' data-new="true"' : '';
     const waMsg     = encodeURIComponent(`Hola, me gustaría reservar las gafas ${p.brand} ${p.name} para probarlas en vuestra tienda. ¿Cuándo puedo pasarme?`);
@@ -391,7 +396,7 @@ if (newsletterForm && BREVO_FORM_URL) {
           <div class="product-card__info">
             <span class="product-card__brand">${p.brand}</span>
             <h3 class="product-card__name">${p.name}</h3>
-            <span class="product-card__variant">${typeLabel} · ${p.variant}</span>
+            <span class="product-card__variant">${typeLabel} en ${colorEnFrase(p.variant)}</span>
             <p class="product-card__price">${p.price ? p.price + ' €' : 'Consultar precio'}</p>
           </div>
         </a>
@@ -832,7 +837,7 @@ async function initProductPage() {
     if (!staticId) titleEl.textContent = p.name;
     
     const subtitleEl = document.getElementById('prod-subtitle');
-    if (subtitleEl) subtitleEl.textContent = `${p.type === 'sol' ? 'Gafas de sol' : 'Gafas graduadas'} · ${p.variant}`;
+    if (subtitleEl) subtitleEl.textContent = `${p.type === 'sol' ? 'Gafas de sol' : 'Gafas graduadas'} en ${colorEnFrase(p.variant)}`;
     
     const priceEl = document.getElementById('prod-price');
     if (priceEl) priceEl.textContent = p.price ? `${p.price} €` : 'Consultar precio';
@@ -1038,7 +1043,7 @@ async function initProductPage() {
       relatedGrid.innerHTML = related.map(r => {
         const imgSrc = r.image || r.placeholder;
         const fallback = r.placeholder || `https://placehold.co/600x480/f0ece6/aaaaaa?text=${encodeURIComponent(r.brand)}`;
-        const typeLabel = r.type === 'sol' ? 'Sol' : 'Graduadas';
+        const typeLabel = r.type === 'sol' ? 'De sol' : 'Graduadas';
         return `
           <article class="product-card">
             <a href="gafas-${r.id}.html" class="product-card__link">
@@ -1051,7 +1056,7 @@ async function initProductPage() {
               <div class="product-card__info">
                 <span class="product-card__brand">${r.brand}</span>
                 <h3 class="product-card__name">${r.name}</h3>
-                <span class="product-card__variant">${typeLabel} · ${r.variant}</span>
+                <span class="product-card__variant">${typeLabel} en ${colorEnFrase(r.variant)}</span>
                 <p class="product-card__price">${r.price ? r.price + ' €' : 'Consultar precio'}</p>
               </div>
             </a>
