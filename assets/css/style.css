@@ -5094,6 +5094,7 @@ img[loading="lazy"].is-loaded {
   font-size: clamp(1.75rem, 3vw, 2.5rem);
   font-weight: 400;
   color: var(--color-black);
+  text-wrap: balance;
 }
 
 /* Botones prev/next */
