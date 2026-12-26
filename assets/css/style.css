@@ -207,6 +207,28 @@ a {
   background: var(--color-border);
 }
 
+/* Título a la izquierda y contenido a la derecha (preguntas frecuentes) */
+@media (min-width: 900px) {
+  .seccion-lado > .container {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    column-gap: clamp(40px, 6vw, 96px);
+    align-items: start;
+  }
+  .seccion-lado > .container > * {
+    grid-column: 2;
+    max-width: none !important;
+    margin-inline: 0 !important;
+  }
+  .seccion-lado > .container > header {
+    grid-column: 1;
+    grid-row: 1 / span 9;
+    margin: 0;
+    text-align: left;
+  }
+  .seccion-lado > .container > header + * { margin-top: 0 !important; }
+}
+
 /* ════════════════════════════════════════════════════════════
    SECCIÓN 1: HERO
 ════════════════════════════════════════════════════════════ */
@@ -3215,6 +3237,9 @@ body, body.translated-ltr, body.translated-rtl { top: 0 !important; margin-top: 
   color: var(--color-border);
   line-height: 1;
 }
+
+.servicio-section__content > .btn,
+.servicios-intro__text > .btn { align-self: flex-start; }
 
 .servicio-section__title {
   font-family: var(--font-display);
