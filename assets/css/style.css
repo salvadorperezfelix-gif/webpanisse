@@ -588,6 +588,12 @@ a {
   padding-block: clamp(56px, 7vw, 88px);
 }
 
+.footer__inner--tres {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 48px clamp(40px, 6vw, 88px);
+  padding-block-end: 48px;
+}
+
 /* ── Columna 1: Marca ─────────────────────────────────────── */
 .footer__logo {
   display: inline-block;
@@ -653,6 +659,25 @@ a {
 }
 
 .footer__list {
+  list-style: none;
+}
+
+.footer__list--dos {
+  columns: 2;
+  column-gap: 32px;
+}
+
+.footer__list--dos li { break-inside: avoid; }
+
+.footer__heading--otro { margin-top: 36px; }
+
+/* Resto de páginas: una sola línea sobre el cierre */
+.footer__mapa ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  padding-block: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
   list-style: none;
 }
 
@@ -928,6 +953,9 @@ a {
     grid-template-columns: 1fr 1fr;
     gap: 40px 32px;
   }
+  .footer__inner--tres { grid-template-columns: 1fr 1fr; gap: 40px 32px; }
+  .footer__inner--tres .footer__col--brand { grid-column: 1 / -1; }
+  .footer__inner--tres .footer__mission { max-width: 420px; }
 }
 
 @media (max-width: 600px) {
@@ -935,6 +963,7 @@ a {
     grid-template-columns: 1fr;
     gap: 36px;
   }
+  .footer__inner--tres { grid-template-columns: 1fr; gap: 36px; }
 
   .footer__bottom-inner {
     flex-direction: column;
