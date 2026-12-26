@@ -5579,7 +5579,7 @@ img[loading="lazy"].is-loaded {
 
 /* ── Masthead ───────────────────────────────────────────── */
 .magazine-masthead {
-  padding: clamp(64px, 10vw, 120px) 0 clamp(48px, 7vw, 80px);
+  padding: clamp(104px, 12vw, 140px) 0 clamp(48px, 7vw, 80px);
   text-align: center;
   border-bottom: 1px solid var(--color-border);
 }
