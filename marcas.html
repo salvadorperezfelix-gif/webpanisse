@@ -18,7 +18,6 @@
   .brand-hero{position:relative;width:100%;height:72svh;min-height:480px;overflow:hidden;background-color:#1a1208;background-image:url('assets/img/brands/panisse-boutique-editorial.webp');background-size:cover;background-position:center top}
   .brand-hero__overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,6,4,.92) 0%,rgba(8,6,4,.28) 42%,rgba(8,6,4,0) 72%);z-index:1}
   .brand-hero__content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--container-pad) clamp(48px,8vh,100px);max-width:calc(var(--container-max) + var(--container-pad)*2);margin-inline:auto}
-  .brand-hero__eyebrow{display:block;font-size:.5625rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.75);margin-bottom:20px}
   .brand-hero__title{font-family:var(--font-display);font-style:italic;font-weight:600;color:#fff;line-height:.88;font-size:clamp(56px,9vw,120px);margin-bottom:24px;letter-spacing:-.01em}
   .brand-hero__subtitle{font-size:clamp(.9375rem,1.5vw,1.0625rem);font-weight:300;font-style:italic;color:rgba(255,255,255,.85);line-height:1.55;margin-bottom:40px;max-width:440px}
   .brand-hero__actions{display:flex;gap:14px;flex-wrap:wrap}
@@ -26,7 +25,7 @@
   /* ── Editorial 2 col ── */
   .brand-editorial{display:grid;grid-template-columns:1fr 1fr;min-height:480px;border-top:1px solid var(--color-border)}
   .brand-editorial__content{display:flex;flex-direction:column;justify-content:center;padding:clamp(40px,6vw,80px);background:var(--color-surface)}
-  .brand-editorial__eyebrow{font-size:.5625rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--color-muted);margin-bottom:18px;display:block}
+  .brand-editorial__origen{margin:-16px 0 22px;font-size:15px;line-height:1.5;color:var(--color-text)}
   .brand-editorial__title{font-family:var(--font-display);font-style:italic;font-size:clamp(32px,4.5vw,52px);font-weight:600;color:var(--color-text);line-height:1.08;margin-bottom:28px}
   .brand-editorial__body{font-size:15px;color:var(--color-muted);line-height:1.78}
   .brand-editorial__body p+p{margin-top:16px}
@@ -495,7 +494,6 @@
     <section class="brand-hero" aria-label="Marcas de gafas en Panisse Óptica Lugo">
       <div class="brand-hero__overlay" aria-hidden="true"></div>
       <div class="brand-hero__content">
-        <span class="brand-hero__eyebrow">Rúa do Teatro · Lugo</span>
         <h1 class="brand-hero__title">Marcas<span class="visually-hidden" style="position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap"> de gafas en Panisse Óptica, Lugo</span></h1>
         <p class="brand-hero__subtitle">Elegimos cada marca una a una y somos distribuidores oficiales de todas. Además de nuestras exclusivas, trabajamos con estas casas en gafas de sol y graduadas.</p>
         <div class="brand-hero__actions">
@@ -521,8 +519,8 @@
 
     <section class="brand-editorial" id="emporio-armani" aria-label="Emporio Armani en Panisse Óptica">
       <div class="brand-editorial__content">
-        <span class="brand-editorial__eyebrow">Casa Armani · Milán · Desde 1981</span>
         <h2 class="brand-editorial__title">Emporio Armani</h2>
+        <p class="brand-editorial__origen">Casa Armani · Milán · Desde 1981</p>
         <div class="brand-editorial__body">
           <p>Emporio Armani nació en 1981 como la respuesta contemporánea de Giorgio Armani a un mundo que pedía elegancia sin rigidez. Más joven que la línea principal, más urbana, con un vocabulario propio que mezcla la geometría italiana con la fluidez del día a día.</p>
           <p>Sus gafas llevan esa misma filosofía: líneas limpias, materiales de calidad y proporciones que funcionan en muchas caras. Sin ostentación: la marca habla por el corte, no por el logo. Las tenemos de sol y graduadas.</p>
@@ -537,8 +535,8 @@
 
     <section class="brand-editorial brand-editorial--reverse" id="swarovski" aria-label="Swarovski en Panisse Óptica">
       <div class="brand-editorial__content">
-        <span class="brand-editorial__eyebrow">Wattens, Austria · Desde 1895</span>
         <h2 class="brand-editorial__title">Swarovski</h2>
+        <p class="brand-editorial__origen">Wattens, Austria · Desde 1895</p>
         <div class="brand-editorial__body">
           <p>Daniel Swarovski fundó su empresa en 1895 en Wattens, Austria, con una sola obsesión: cortar el cristal con una precisión imposible para la época. Lo que empezó como un secreto industrial se convirtió en el lenguaje del glamour del siglo XX.</p>
           <p>Las gafas Swarovski llevan ese mismo ADN: formas limpias con detalles en cristal que atrapan la luz sin estridencia. No son gafas que griten, son gafas que brillan. Las tenemos de sol y graduadas.</p>
@@ -553,8 +551,8 @@
 
     <section class="brand-editorial" id="ray-ban" aria-label="Ray-Ban en Panisse Óptica">
       <div class="brand-editorial__content">
-        <span class="brand-editorial__eyebrow">Nueva York · Desde 1936</span>
         <h2 class="brand-editorial__title">Ray-Ban</h2>
+        <p class="brand-editorial__origen">Nueva York · Desde 1936</p>
         <div class="brand-editorial__body">
           <p>Ray-Ban nació en 1936 por encargo del ejército estadounidense: hacían falta unas gafas que de verdad bloqueasen el reflejo del sol para los pilotos. El resultado fue el Aviator, una montura que casi noventa años después sigue siendo prácticamente la misma.</p>
           <p>El Wayfarer llegó en 1956 y se convirtió en símbolo cultural; después vinieron el Clubmaster y el Round Metal. En la tienda tenemos una selección de modelos de sol y graduadas, y te ayudamos a elegir el que mejor encaja con tu cara.</p>
@@ -571,8 +569,8 @@
 
     <section class="brand-editorial brand-editorial--reverse" id="polaroid" aria-label="Polaroid en Panisse Óptica">
       <div class="brand-editorial__content">
-        <span class="brand-editorial__eyebrow">Cambridge, Massachusetts · Desde 1937</span>
         <h2 class="brand-editorial__title">Polaroid</h2>
+        <p class="brand-editorial__origen">Cambridge, Massachusetts · Desde 1937</p>
         <div class="brand-editorial__body">
           <p>Polaroid nació en 1937 cuando Edwin Land encontró la manera de polarizar la luz en una lámina plástica flexible. El primer uso fue óptico: reducir el deslumbramiento para conductores y pilotos. Las cámaras llegaron después.</p>
           <p>Un filtro polarizado elimina el reflejo del agua, la carretera y el asfalto: lo que ves es más nítido y menos cansado. Las Polaroid que tenemos son de sol, polarizadas y con protección UV400.</p>
@@ -587,8 +585,8 @@
 
     <section class="brand-editorial" id="mr-boho" aria-label="Mr. Boho en Panisse Óptica">
       <div class="brand-editorial__content">
-        <span class="brand-editorial__eyebrow">Diseño español independiente</span>
         <h2 class="brand-editorial__title">Mr. Boho</h2>
+        <p class="brand-editorial__origen">Diseño español independiente</p>
         <div class="brand-editorial__body">
           <p>Mr. Boho es una marca española de gafas de sol con una idea clara: hacer bien las cosas. Acetato de calidad, bisagras flexibles, lentes con protección UV400 y una estética que mira al Mediterráneo sin caer en lo folclórico.</p>
           <p>Cada modelo lleva nombre de lugar: Solarte, Barrosa, Zicatela, Parikia. Sitios con luz, con arena y con carácter. Son gafas pensadas para durar y para quedarte bien.</p>
@@ -603,8 +601,8 @@
 
     <section class="brand-editorial brand-editorial--reverse" id="michael-kors" aria-label="Michael Kors en Panisse Óptica">
       <div class="brand-editorial__content">
-        <span class="brand-editorial__eyebrow">Nueva York · Desde 1981</span>
         <h2 class="brand-editorial__title">Michael Kors</h2>
+        <p class="brand-editorial__origen">Nueva York · Desde 1981</p>
         <div class="brand-editorial__body">
           <p>Michael Kors presentó su primera colección en Nueva York en 1981 con una idea que sigue intacta: el glamour del jet set llevado al día a día. Un lujo americano, deportivo y sin complicaciones, pensado para quien viaja, trabaja y sale con el mismo estilo.</p>
           <p>Sus gafas tienen ese mismo espíritu: aviadoras amplias, formas cat eye y cuadradas, detalles metálicos dorados y el logotipo MK en las varillas. Las tenemos de sol y graduadas, y te ayudamos a elegir las que mejor encajan con tu cara.</p>
@@ -619,8 +617,8 @@
 
     <section class="brand-editorial" id="tarian" aria-label="Tarian en Panisse Óptica">
       <div class="brand-editorial__content">
-        <span class="brand-editorial__eyebrow">París · Fabricadas en Italia</span>
         <h2 class="brand-editorial__title">Tarian</h2>
+        <p class="brand-editorial__origen">París · Fabricadas en Italia</p>
         <div class="brand-editorial__body">
           <p>Tarian es una marca francesa e independiente de gafas, fundada por Jérémy Miklitarian. Dibuja las monturas en su estudio del Marais, en París, y se fabrican en Italia, en acetato o en titanio con acetato.</p>
           <p>Muchos modelos llevan nombres de calles, puentes y lugares de París: Pont Saint-Michel, Rue Charlot, Montsouris, Sorbonne. Las tenemos graduadas, y las montamos también en progresivo.</p>

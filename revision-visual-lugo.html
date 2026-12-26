@@ -406,7 +406,7 @@
   .sv-hero .breadcrumb__link,.sv-hero .breadcrumb__current{color:rgba(255,255,255,.7)}
   .sv-hero .breadcrumb__link:hover{color:#fff}
   .sv-hero .breadcrumb__sep{color:rgba(255,255,255,.35)}
-  .sv-hero__eyebrow{display:block;font-size:.5625rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.75);margin-bottom:20px}
+  .sv-hero__origen{font-size:clamp(1rem,1.5vw,1.125rem);color:#fff;line-height:1.5;margin-bottom:10px}
   .sv-hero__title{font-family:var(--font-display);font-weight:400;color:#fff;line-height:1;font-size:clamp(44px,6.4vw,88px);margin-bottom:22px}
   .sv-hero__title em{font-style:italic;font-weight:600;color:var(--color-accent)}
   .sv-hero__subtitle{font-size:clamp(.9375rem,1.4vw,1.0625rem);font-weight:300;font-style:italic;color:rgba(255,255,255,.85);line-height:1.6;margin-bottom:36px;max-width:480px}
@@ -468,7 +468,7 @@
   .sv-faq details a{color:inherit;text-decoration:underline}
   .sv-sources{max-width:760px;margin:40px auto 0;font-size:.75rem;color:var(--color-muted);line-height:1.8}
   @media(max-width:860px){.sv-ed{grid-template-columns:1fr;min-height:0}.sv-ed__img{order:-1;min-height:0;aspect-ratio:4/3}.sv-ed--reverse .sv-ed__content{order:0}.sv-sec__header{margin-bottom:36px}}
-  @media(max-width:600px){.sv-hero{margin-top:60px;height:78svh;min-height:520px;max-height:none}.sv-hero__crumbs{display:none}.sv-hero__eyebrow{letter-spacing:.2em;line-height:1.8}.sv-card{padding:26px 22px}.sv-alert{padding:26px 22px}.sv-related__list a{padding:11px 14px;letter-spacing:.1em}}
+  @media(max-width:600px){.sv-hero{margin-top:60px;height:78svh;min-height:520px;max-height:none}.sv-hero__crumbs{display:none}.sv-card{padding:26px 22px}.sv-alert{padding:26px 22px}.sv-related__list a{padding:11px 14px;letter-spacing:.1em}}
   </style>
 </head>
 
@@ -744,8 +744,8 @@
           <span class="breadcrumb__sep" aria-hidden="true">›</span>
           <span class="breadcrumb__current" aria-current="page">Revisión visual en Lugo</span>
         </nav>
-        <span class="sv-hero__eyebrow">Centro ZEISS Vision Expert · Óptico-optometrista col. nº 27374</span>
         <h1 class="sv-hero__title">Revisión visual<br><em>completa en Lugo</em></h1>
+        <p class="sv-hero__origen">Centro ZEISS Vision Expert · Óptico-optometrista col. nº 27374</p>
         <p class="sv-hero__subtitle">Con tecnología ZEISS, fondo de ojo y tensión ocular. Rúa do Teatro, Bajo 2, en el centro histórico de Lugo.</p>
         <div class="sv-hero__actions">
           <a href="https://citas.panisse.es/panisse/estudio-visual" class="btn btn--primary js-cal-reserva" data-cal-link="panisse/estudio-visual" data-cal-config='{"layout":"month_view"}'>Reservar cita online</a>
@@ -756,7 +756,6 @@
 
     <section class="sv-ed" aria-labelledby="sv-revision-visual-completa-t">
       <div class="sv-ed__content">
-        <span class="sv-eyebrow">Revisión visual completa</span>
         <h2 class="sv-ed__title" id="sv-revision-visual-completa-t">Qué incluye<br><em>la revisión</em></h2>
         <div class="sv-ed__body">
           <p class="sv-ed__lead"><strong>En Panisse Óptica, en el centro histórico de Lugo (Rúa do Teatro, Bajo 2), la revisión visual completa se hace con tecnología ZEISS e incluye graduación, fondo de ojo con oftalmoscopio, lámpara de hendidura y toma de tensión ocular. La hace Félix Salvador Pérez, óptico-optometrista colegiado. Somos Centro ZEISS Vision Expert.</strong></p>
@@ -772,37 +771,30 @@
     <section class="sv-sec sv-sec--surface">
       <div class="container">
         <header class="sv-sec__header">
-          <span class="sv-eyebrow">Examen completo</span>
           <h2 class="sv-sec__title">Qué miramos<br><em>en la revisión visual</em></h2>
         </header>
         <div class="sv-cards sv-cards--3">
           <div class="sv-card">
-            <span class="sv-card__num" aria-hidden="true">01</span>
             <h3 class="sv-card__title">Agudeza visual</h3>
             <p>Cómo ves de lejos, a media distancia y de cerca.</p>
           </div>
           <div class="sv-card">
-            <span class="sv-card__num" aria-hidden="true">02</span>
             <h3 class="sv-card__title">Graduación</h3>
             <p>Medida objetiva y subjetiva de la miopía, la hipermetropía, el astigmatismo y la vista cansada.</p>
           </div>
           <div class="sv-card">
-            <span class="sv-card__num" aria-hidden="true">03</span>
             <h3 class="sv-card__title">Tensión ocular</h3>
             <p>Tomamos la tensión del ojo (tonometría). Si está alta, es una señal que hay que vigilar y te derivamos al oftalmólogo.</p>
           </div>
           <div class="sv-card">
-            <span class="sv-card__num" aria-hidden="true">04</span>
             <h3 class="sv-card__title">Fondo de ojo</h3>
             <p>Con oftalmoscopio, para buscar señales que requieran derivación al oftalmólogo.</p>
           </div>
           <div class="sv-card">
-            <span class="sv-card__num" aria-hidden="true">05</span>
             <h3 class="sv-card__title">Lámpara de hendidura</h3>
             <p>Para ver la parte delantera del ojo: córnea, cristalino, conjuntiva y párpados.</p>
           </div>
           <div class="sv-card">
-            <span class="sv-card__num" aria-hidden="true">06</span>
             <h3 class="sv-card__title">Visión binocular</h3>
             <p>Cómo se mueven y trabajan juntos los dos ojos. Un fallo aquí puede dar dolor de cabeza, visión doble o cansancio.</p>
           </div>
@@ -813,7 +805,6 @@
 
     <section class="sv-ed sv-ed--reverse" aria-labelledby="sv-quien-te-atiende-t">
       <div class="sv-ed__content">
-        <span class="sv-eyebrow">Quién te atiende</span>
         <h2 class="sv-ed__title" id="sv-quien-te-atiende-t">Quién te hace<br><em>la revisión</em></h2>
         <div class="sv-ed__body">
           <p>Félix Salvador Pérez, Graduado en Óptica y Optometría (colegiado nº 27374) y Graduado en Farmacia (colegiado nº 1422), hace cada revisión personalmente y sin prisas.</p>
@@ -829,37 +820,30 @@
     <section class="sv-sec">
       <div class="container">
         <header class="sv-sec__header">
-          <span class="sv-eyebrow">Para quién es</span>
           <h2 class="sv-sec__title">¿A quién le recomendamos<br><em>la revisión visual?</em></h2>
         </header>
         <div class="sv-cards sv-cards--3">
           <div class="sv-card">
-            <span class="sv-card__num" aria-hidden="true">01</span>
             <h3 class="sv-card__title">Más de dos años sin revisión</h3>
             <p>La graduación cambia poco a poco, muchas veces sin síntomas.</p>
           </div>
           <div class="sv-card">
-            <span class="sv-card__num" aria-hidden="true">02</span>
             <h3 class="sv-card__title">Muchas horas de pantalla</h3>
             <p>La fatiga visual y los fallos de visión binocular no se ven en una revisión rápida.</p>
           </div>
           <div class="sv-card">
-            <span class="sv-card__num" aria-hidden="true">03</span>
             <h3 class="sv-card__title">A partir de los 40 años</h3>
             <p>Suele aparecer la <a href="vista-cansada-lugo.html">vista cansada</a>; una buena medida es la base de unos <a href="lentes-progresivas-lugo.html">progresivos</a> cómodos.</p>
           </div>
           <div class="sv-card">
-            <span class="sv-card__num" aria-hidden="true">04</span>
             <h3 class="sv-card__title">Glaucoma en la familia</h3>
             <p>La toma de tensión ocular forma parte de la revisión.</p>
           </div>
           <div class="sv-card">
-            <span class="sv-card__num" aria-hidden="true">05</span>
             <h3 class="sv-card__title">Niños con miopía</h3>
             <p>Si la miopía avanza, mira nuestro <a href="control-miopia-lugo.html">control de miopía</a>.</p>
           </div>
           <div class="sv-card">
-            <span class="sv-card__num" aria-hidden="true">06</span>
             <h3 class="sv-card__title">Visión borrosa o dolor de cabeza</h3>
             <p>La revisión orienta la causa y, si hace falta, te derivamos.</p>
           </div>
@@ -871,7 +855,6 @@
     <section class="pv-video" aria-labelledby="pv-video-a03-t">
       <div class="container pv-video__inner">
         <div class="pv-video__text">
-          <span class="pv-video__eyebrow">En vídeo · 45 segundos</span>
           <h2 class="pv-video__title" id="pv-video-a03-t">¿Ves las luces de Navidad<br><em>como estrellas?</em></h2>
           <p>Si de noche ves las luces con rayos, puede ser astigmatismo: la córnea tiene más curva en una dirección que en otra y la luz se estira en rayas. De noche se nota más porque la pupila se abre.</p>
           <p>También puede deberse al ojo seco o a unas gafas sucias, así que conviene revisarlo. En la revisión visual medimos tu astigmatismo al detalle y, con la graduación bien hecha, las luces vuelven a ser puntos.</p>
@@ -900,7 +883,6 @@
     <section class="sv-sec sv-sec--surface" id="preguntas">
       <div class="container">
         <header class="sv-sec__header">
-          <span class="sv-eyebrow">Preguntas frecuentes</span>
           <h2 class="sv-sec__title">Preguntas frecuentes<br><em>sobre la revisión visual</em></h2>
         </header>
         <div class="sv-faq">

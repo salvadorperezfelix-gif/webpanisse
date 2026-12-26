@@ -393,7 +393,7 @@
   .sv-hero .breadcrumb__link,.sv-hero .breadcrumb__current{color:rgba(255,255,255,.7)}
   .sv-hero .breadcrumb__link:hover{color:#fff}
   .sv-hero .breadcrumb__sep{color:rgba(255,255,255,.35)}
-  .sv-hero__eyebrow{display:block;font-size:.5625rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.75);margin-bottom:20px}
+  .sv-hero__origen{font-size:clamp(1rem,1.5vw,1.125rem);color:#fff;line-height:1.5;margin-bottom:10px}
   .sv-hero__title{font-family:var(--font-display);font-weight:400;color:#fff;line-height:1;font-size:clamp(44px,6.4vw,88px);margin-bottom:22px}
   .sv-hero__title em{font-style:italic;font-weight:600;color:var(--color-accent)}
   .sv-hero__subtitle{font-size:clamp(.9375rem,1.4vw,1.0625rem);font-weight:300;font-style:italic;color:rgba(255,255,255,.85);line-height:1.6;margin-bottom:36px;max-width:480px}
@@ -455,7 +455,7 @@
   .sv-faq details a{color:inherit;text-decoration:underline}
   .sv-sources{max-width:760px;margin:40px auto 0;font-size:.75rem;color:var(--color-muted);line-height:1.8}
   @media(max-width:860px){.sv-ed{grid-template-columns:1fr;min-height:0}.sv-ed__img{order:-1;min-height:0;aspect-ratio:4/3}.sv-ed--reverse .sv-ed__content{order:0}.sv-sec__header{margin-bottom:36px}}
-  @media(max-width:600px){.sv-hero{margin-top:60px;height:78svh;min-height:520px;max-height:none}.sv-hero__crumbs{display:none}.sv-hero__eyebrow{letter-spacing:.2em;line-height:1.8}.sv-card{padding:26px 22px}.sv-alert{padding:26px 22px}.sv-related__list a{padding:11px 14px;letter-spacing:.1em}}
+  @media(max-width:600px){.sv-hero{margin-top:60px;height:78svh;min-height:520px;max-height:none}.sv-hero__crumbs{display:none}.sv-card{padding:26px 22px}.sv-alert{padding:26px 22px}.sv-related__list a{padding:11px 14px;letter-spacing:.1em}}
   </style>
 </head>
 
@@ -702,8 +702,8 @@
           <span class="breadcrumb__sep" aria-hidden="true">›</span>
           <span class="breadcrumb__current" aria-current="page">Baja visión en Lugo</span>
         </nav>
-        <span class="sv-hero__eyebrow">Lupas · Gafas de cerca · Telescopios · Filtros · Luz</span>
         <h1 class="sv-hero__title">Baja visión<br><em>en Lugo</em></h1>
+        <p class="sv-hero__origen">Lupas · Gafas de cerca · Telescopios · Filtros · Luz</p>
         <p class="sv-hero__subtitle">Cuando unas gafas nuevas ya no bastan, todavía hay opciones. Rúa do Teatro, Bajo 2, en el centro histórico de Lugo.</p>
         <div class="sv-hero__actions">
           <a href="tel:+34982301193" class="btn btn--primary" onclick="if(typeof gtag==='function'){gtag('event','click',{'event_category':'cta','event_label':'tel-baja-vision'})}">Llamar: 982 30 11 93</a>
@@ -714,7 +714,6 @@
 
     <section class="sv-ed" aria-labelledby="sv-baja-vision-t">
       <div class="sv-ed__content">
-        <span class="sv-eyebrow">Baja visión</span>
         <h2 class="sv-ed__title" id="sv-baja-vision-t">Volver a leer<br><em>con la ayuda adecuada</em></h2>
         <div class="sv-ed__body">
           <p class="sv-ed__lead"><strong>En Panisse Óptica, en el centro histórico de Lugo (Rúa do Teatro, Bajo 2), atendemos la baja visión: valoramos cuánta visión te queda, buscamos y probamos contigo ayudas ópticas (lupas, gafas de cerca con más aumento, telescopios, filtros) y te enseñamos a usarlas. Lo hace un óptico-optometrista colegiado, y tú sigues con tu oftalmólogo.</strong></p>
@@ -729,27 +728,22 @@
     <section class="sv-sec sv-sec--surface">
       <div class="container">
         <header class="sv-sec__header">
-          <span class="sv-eyebrow">¿Es mi caso?</span>
           <h2 class="sv-sec__title">Una valoración puede ayudarte<br><em>si, con tus gafas puestas…</em></h2>
         </header>
         <div class="sv-cards sv-cards--4">
           <div class="sv-card">
-            <span class="sv-card__num" aria-hidden="true">01</span>
             <h3 class="sv-card__title">Ya no puedes leer</h3>
             <p>El periódico, las cartas o el móvil.</p>
           </div>
           <div class="sv-card">
-            <span class="sv-card__num" aria-hidden="true">02</span>
             <h3 class="sv-card__title">Te cuesta ver la tele</h3>
             <p>O reconocer las caras de la gente.</p>
           </div>
           <div class="sv-card">
-            <span class="sv-card__num" aria-hidden="true">03</span>
             <h3 class="sv-card__title">Todo te deslumbra</h3>
             <p>O necesitas mucha luz para hacer cualquier cosa.</p>
           </div>
           <div class="sv-card">
-            <span class="sv-card__num" aria-hidden="true">04</span>
             <h3 class="sv-card__title">La graduación ya no mejora</h3>
             <p>Tu oftalmólogo te ha dicho que unas gafas nuevas ya no mejoran tu visión.</p>
           </div>
@@ -760,7 +754,6 @@
 
     <section class="sv-ed sv-ed--reverse" aria-labelledby="sv-paso-a-paso-t">
       <div class="sv-ed__content">
-        <span class="sv-eyebrow">Paso a paso</span>
         <h2 class="sv-ed__title" id="sv-paso-a-paso-t">Cómo es<br><em>la valoración</em></h2>
         <div class="sv-ed__body">
           <ol class="sv-steps">
@@ -781,37 +774,30 @@
     <section class="sv-sec">
       <div class="container">
         <header class="sv-sec__header">
-          <span class="sv-eyebrow">Ayudas que trabajamos</span>
           <h2 class="sv-sec__title">Lupas, gafas, filtros<br><em>y luz</em></h2>
         </header>
         <div class="sv-cards sv-cards--3">
           <div class="sv-card">
-            <span class="sv-card__num" aria-hidden="true">01</span>
             <h3 class="sv-card__title">Lupas</h3>
             <p>De mano, con y sin luz, y lupas de pie para leer apoyadas en la mesa.</p>
           </div>
           <div class="sv-card">
-            <span class="sv-card__num" aria-hidden="true">02</span>
             <h3 class="sv-card__title">Lupas electrónicas</h3>
             <p>Portátiles y de sobremesa: más aumento, más contraste y la opción de poner la letra en blanco sobre negro.</p>
           </div>
           <div class="sv-card">
-            <span class="sv-card__num" aria-hidden="true">03</span>
             <h3 class="sv-card__title">Gafas de cerca con más aumento</h3>
             <p>Para leer con las manos libres.</p>
           </div>
           <div class="sv-card">
-            <span class="sv-card__num" aria-hidden="true">04</span>
             <h3 class="sv-card__title">Telescopios</h3>
             <p>Para ver de lejos: la tele, los carteles o la pizarra.</p>
           </div>
           <div class="sv-card">
-            <span class="sv-card__num" aria-hidden="true">05</span>
             <h3 class="sv-card__title">Filtros</h3>
             <p>Reducen el deslumbramiento y mejoran el contraste.</p>
           </div>
           <div class="sv-card">
-            <span class="sv-card__num" aria-hidden="true">06</span>
             <h3 class="sv-card__title">Luz y contraste</h3>
             <p>Lámparas de trabajo, atriles y trucos para casa. Y otras ayudas que conseguimos para probarlas según tu caso.</p>
           </div>
@@ -822,7 +808,6 @@
 
     <section class="sv-ed" aria-labelledby="sv-con-tu-oftalmologo-t">
       <div class="sv-ed__content">
-        <span class="sv-eyebrow">Con tu oftalmólogo</span>
         <h2 class="sv-ed__title" id="sv-con-tu-oftalmologo-t">Qué hacemos<br><em>y qué no</em></h2>
         <div class="sv-ed__body">
           <p><strong>Qué hacemos:</strong> valorar cuánta visión te queda y cómo la usas, buscar las ayudas que te permiten hacer lo que más te importa, enseñarte a usarlas y hacer el seguimiento. La ley reconoce estas funciones al óptico-optometrista (Ley 44/2003, art. 7.2.e).</p>
@@ -848,22 +833,18 @@
     <section class="sv-sec sv-sec--surface">
       <div class="container">
         <header class="sv-sec__header">
-          <span class="sv-eyebrow">Antes de venir</span>
           <h2 class="sv-sec__title">Qué traer a la cita<br><em>y para familiares</em></h2>
         </header>
         <div class="sv-cards sv-cards--3">
           <div class="sv-card">
-            <span class="sv-card__num" aria-hidden="true">01</span>
             <h3 class="sv-card__title">Qué traer a la cita</h3>
             <ul><li>El último informe de tu oftalmólogo.</li><li>Tus gafas y las lupas que tengas, aunque no las uses.</li><li>Lo que quieres poder leer: el periódico, una carta, el móvil…</li><li>Si puedes, ven acompañado: ayuda a recordar las instrucciones.</li></ul>
           </div>
           <div class="sv-card">
-            <span class="sv-card__num" aria-hidden="true">02</span>
             <h3 class="sv-card__title">Si ve cosas que no están</h3>
             <p>Si tu familiar ve a veces figuras, caras o dibujos que sabe que no están ahí, puede ser el <strong>síndrome de Charles Bonnet</strong>: alucinaciones visuales por la pérdida de visión. No es una enfermedad mental y es más frecuente de lo que se cree. Conviene preguntarlo con naturalidad y comentarlo con el oftalmólogo.</p>
           </div>
           <div class="sv-card">
-            <span class="sv-card__num" aria-hidden="true">03</span>
             <h3 class="sv-card__title">La ONCE</h3>
             <p>Si la visión en los dos ojos es igual o inferior a 0,1 con la mejor corrección, o el campo visual es de 10 grados o menos, se puede pedir la afiliación a la ONCE, que ofrece rehabilitación y apoyo. Si cumples los requisitos, te informamos. Es compatible con nuestra atención.</p>
           </div>
@@ -889,7 +870,6 @@
     <section class="sv-sec sv-sec--surface" id="preguntas">
       <div class="container">
         <header class="sv-sec__header">
-          <span class="sv-eyebrow">Preguntas frecuentes</span>
           <h2 class="sv-sec__title">Preguntas frecuentes<br><em>sobre baja visión</em></h2>
         </header>
         <div class="sv-faq">

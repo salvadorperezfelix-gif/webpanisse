@@ -18,7 +18,7 @@
   .brand-hero{position:relative;width:100%;height:100svh;min-height:560px;overflow:hidden;background-color:#0e0e0e;background-image:url('assets/img/brands/glare-hero.jpg');background-size:cover;background-position:center 75%}
   .brand-hero__overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,.85) 0%,rgba(10,10,10,.45) 55%,rgba(10,10,10,.18) 100%);z-index:1}
   .brand-hero__content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--container-pad) clamp(48px,8vh,100px);max-width:calc(var(--container-max) + var(--container-pad)*2);margin-inline:auto}
-  .brand-hero__eyebrow{display:block;font-size:.5625rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.75);margin-bottom:20px}
+  .brand-hero__origen{font-size:clamp(1rem,1.5vw,1.125rem);color:#fff;line-height:1.5;margin-bottom:10px}
   .brand-hero__title{font-family:var(--font-display);font-style:italic;font-weight:600;color:#fff;line-height:.88;font-size:clamp(72px,11vw,148px);margin-bottom:24px;letter-spacing:-.01em}
   .brand-hero__subtitle{font-size:clamp(.9375rem,1.5vw,1.0625rem);font-weight:300;font-style:italic;color:rgba(255,255,255,.85);line-height:1.55;margin-bottom:40px;max-width:440px}
   .brand-hero__actions{display:flex;gap:14px;flex-wrap:wrap}
@@ -614,8 +614,8 @@
     <section class="brand-hero" aria-label="GLARE Eyewear — gafas italianas hechas a mano">
       <div class="brand-hero__overlay" aria-hidden="true"></div>
       <div class="brand-hero__content">
-        <span class="brand-hero__eyebrow">Hecho a mano · Italia · Acetato Mazzucchelli · Noema Vision</span>
         <h1 class="brand-hero__title"><em>GLARE</em><span class="visually-hidden" style="position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap"> en Lugo</span></h1>
+        <p class="brand-hero__origen">Hecho a mano · Italia · Acetato Mazzucchelli · Noema Vision</p>
         <p class="brand-hero__subtitle">El color no es decoración. Es identidad. Desde Italia, para quienes buscan gafas con carácter propio.</p>
         <div class="brand-hero__actions">
           <a href="#catalogo" class="btn btn--primary">Ver la colección</a>
@@ -662,7 +662,6 @@
     <!-- 3. EDITORIAL -->
     <section class="brand-editorial" aria-label="La marca GLARE Eyewear">
       <div class="brand-editorial__content">
-        <span class="brand-editorial__eyebrow">La marca</span>
         <h2 class="brand-editorial__title">Cuando la luz toma forma</h2>
         <div class="brand-editorial__body">
           <p>GLARE nació en Génova con una premisa clara: el color no es un accesorio de la forma, sino su razón de ser. Cada montura parte de una selección rigurosa de acetatos premium — principalmente de Mazzucchelli, la maison italiana de referencia — y se trabaja a mano hasta encontrar la combinación exacta entre silueta y tono.</p>
@@ -702,7 +701,6 @@
     <section class="brand-catalog" id="catalogo" aria-label="Colección GLARE en Panisse Óptica">
       <div class="container">
         <header class="brand-catalog__header">
-          <span class="brand-catalog__eyebrow">La colección completa</span>
           <h2 class="brand-catalog__title">GLARE en Panisse</h2>
         </header>
 

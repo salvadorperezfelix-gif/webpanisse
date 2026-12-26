@@ -750,13 +750,6 @@
       letter-spacing: 0.2em;
       text-transform: uppercase;
     }
-    @media (max-width: 600px) {
-      /* En el móvil el enlace a Tarian ocupa el sitio de «Óptica Boutique · Lugo», para no tapar la cara */
-      .hero__eyebrow { display: none; }
-    }
-    .hero__eyebrow {
-      color: rgba(255,255,255,0.82);
-    }
     .hero__title {
       color: #fff;
       text-shadow: 0 2px 40px rgba(0,0,0,0.35);
@@ -816,7 +809,7 @@
           rgba(238, 234, 229, 0) 58%
         );
       }
-      .hero__eyebrow, .hero__trust { color: #4a443f; }
+      .hero__trust { color: #4a443f; }
       .hero__title { color: #1d1a17; text-shadow: none; }
       .hero__subtitle { color: #3b3632; }
       .hero__status { background: rgba(29,26,23,0.86); border-color: rgba(29,26,23,0.86); }
@@ -879,15 +872,12 @@
     .home-tarian__media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
     .home-tarian__media:hover img { transform: scale(1.03); }
     .home-tarian__fig figcaption { margin-top: 12px; font-size: 0.75rem; letter-spacing: 0.06em; color: rgba(255,255,255,0.62); }
-    .home-tarian__label {
-      display: block; margin-bottom: 16px;
-      font-size: 0.625rem; font-weight: 700; letter-spacing: 0.26em; text-transform: uppercase;
-      color: rgba(255,255,255,0.7);
-    }
+    .home-tarian__origen { margin: -10px 0 18px; font-size: 15px; color: #fff; }
     .home-tarian__title {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-weight: 400; font-size: clamp(38px, 4.6vw, 60px); line-height: 1.05;
       margin-bottom: 24px;
+      text-wrap: balance;
     }
     .home-tarian__title em { font-style: italic; }
     .home-tarian__desc { font-size: 15px; line-height: 1.8; color: rgba(255,255,255,0.82); max-width: 480px; margin-bottom: 14px; }
@@ -911,15 +901,6 @@
       border-top: 1px solid #e8e8e2;
     }
     .home-about__header { text-align: center; margin-bottom: 56px; }
-    .home-about__label {
-      display: block;
-      font-size: 0.5625rem;
-      font-weight: 700;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: #707070;
-      margin-bottom: 12px;
-    }
     .home-about__title {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: clamp(28px, 3.5vw, 40px);
@@ -942,13 +923,6 @@
       padding: 44px 44px 40px;
       display: flex;
       flex-direction: column;
-    }
-    .home-about__num {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 15px;
-      font-style: italic;
-      color: #4e7770;
-      margin-bottom: 10px;
     }
     .home-about__h3 {
       font-family: 'Cormorant Garamond', Georgia, serif;
@@ -1004,15 +978,6 @@
       padding: 60px 0 40px;
       text-align: center;
       margin-bottom: 0;
-    }
-    .lp-products__label {
-      font-size: 0.5625rem;
-      font-weight: 700;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: #707070;
-      display: block;
-      margin-bottom: 10px;
     }
     .lp-products__title {
       font-family: 'Cormorant Garamond', Georgia, serif;
@@ -1135,13 +1100,10 @@
       padding: clamp(40px, 6vw, 80px);
       background: #fafaf8;
     }
-    .home-brand__label {
-      font-size: 0.5625rem;
-      font-weight: 700;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: #707070;
-      margin-bottom: 18px;
+    .home-brand__origen {
+      margin: -8px 0 14px;
+      font-size: 15px;
+      color: #1a1a1a;
     }
     .home-brand__title {
       font-family: 'Cormorant Garamond', Georgia, serif;
@@ -1190,15 +1152,6 @@
       text-align: center;
       margin-bottom: 52px;
     }
-    .home-blog__label {
-      font-size: 0.5625rem;
-      font-weight: 700;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: #707070;
-      display: block;
-      margin-bottom: 12px;
-    }
     .home-blog__title {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: clamp(26px, 3.5vw, 38px);
@@ -1242,14 +1195,6 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-    }
-    .blog-card__tag {
-      font-size: 0.5rem;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: #707070;
-      margin-bottom: 10px;
     }
     .blog-card__title {
       font-family: 'Cormorant Garamond', Georgia, serif;
@@ -1553,7 +1498,6 @@
             <div class="hero__overlay" aria-hidden="true"></div>
       <div class="container hero__content">
         <a class="hero__nuevo" href="tarian-lugo.html"><span class="hero__nuevo-tag">Nuevo</span><span>Tarian, de París</span><span aria-hidden="true">→</span></a>
-        <span class="hero__eyebrow">Óptica Boutique · Lugo</span>
         <p class="hero__title">Gafas que<br><em>te definen</em></p>
         <p class="hero__subtitle">Selección curada de marcas independientes.<br>Ópticos certificados. Atención sin prisas.</p>
         <p class="hero__trust"><span aria-hidden="true">★</span> 5,0 en Google · <span id="hero-review-count">59 reseñas</span> · Centro ZEISS Vision Expert</p>
@@ -1653,7 +1597,6 @@
             </div>
           </div>
           <div class="resenas__heading-col">
-            <span class="resenas__eyebrow">Nuestros clientes</span>
             <h2 id="resenas-heading" class="resenas__title">Lo que dicen de nosotros</h2>
           </div>
           <div class="resenas__nav">
@@ -1735,7 +1678,6 @@
     <!-- PRODUCTOS DESTACADOS -->
     <section class="lp-products" id="productos" aria-labelledby="lp-products-heading">
       <div class="lp-products__header container">
-        <span class="lp-products__label">Colección</span>
         <h2 class="lp-products__title" id="lp-products-heading">Nuestra Selección</h2>
       </div>
       <div class="container">
@@ -1761,8 +1703,8 @@
         />
       </div>
       <div class="home-brand__content">
-        <span class="home-brand__label">Berlín · Fabricado en Alemania</span>
         <h2 class="home-brand__title">ic!<br>berlin</h2>
+        <p class="home-brand__origen">Berlín · Fabricado en Alemania</p>
         <p class="home-brand__desc">Cero tornillos. Cero bisagras. Solo acero laminado de 0,5 mm doblado con precisión alemana. Panisse Óptica, en exclusiva en Lugo.</p>
         <div style="display:flex;gap:12px;flex-wrap:wrap">
           <a href="ic-berlin-lugo.html" class="btn btn--outline">Ver la colección</a>
@@ -1782,7 +1724,6 @@
         />
       </div>
       <div class="home-brand__content">
-        <span class="home-brand__label">Artesanía Italiana</span>
         <h2 class="home-brand__title">Antica<br>Occhialeria</h2>
         <p class="home-brand__desc">Maestría artesanal italiana en cada montura. Antica Occhialeria recupera las técnicas de los antiguos occhialai — artesanos especializados en óptica desde el siglo XIX — para crear piezas en acetato de alta densidad con una profundidad de color y detalle irrepetibles.</p>
         <a href="antica-occhialeria-lugo.html" class="btn btn--outline">Ver Antica Occhialeria</a>
@@ -1804,7 +1745,6 @@
         </picture>
       </div>
       <div class="home-brand__content">
-        <span class="home-brand__label">Diseño Suizo · Hecho en Alemania y Japón</span>
         <h2 class="home-brand__title">Einstoffen</h2>
         <p class="home-brand__desc">Monturas de autor nacidas en Suiza y fabricadas en Alemania y Japón, en acetato y titanio mecanizados con una precisión que se nota al tacto. Para quienes buscan una pieza que ningún otro tiene.</p>
         <a href="einstoffen-lugo.html" class="btn btn--outline">Ver Einstoffen</a>
@@ -1824,8 +1764,8 @@
           <figcaption>Tarian Montsouris, en chocolate y beige</figcaption>
         </figure>
         <div class="home-tarian__content">
-          <span class="home-tarian__label">París · Desde 2011</span>
           <h2 class="home-tarian__title" id="home-tarian-heading">Tarian, <em>París en 500 piezas</em></h2>
+          <p class="home-tarian__origen">París · Desde 2011</p>
           <p class="home-tarian__desc">Jérémy Miklitarian dibuja cada modelo en su estudio del Marais, y cada uno se fabrica en Italia en una edición numerada de 500 piezas. El color va dentro del acetato, no en la superficie, y muchos llevan el nombre de una calle o un puente de París.</p>
           <p class="home-tarian__desc">Somos distribuidor oficial de Tarian en Lugo.</p>
           <div class="home-tarian__actions">
@@ -1849,7 +1789,6 @@
     <section class="home-blog" aria-labelledby="home-blog-heading">
       <div class="container">
         <header class="home-blog__header">
-          <span class="home-blog__label">Panisse Magazine</span>
           <h2 class="home-blog__title" id="home-blog-heading">Consejos y Tendencias</h2>
         </header>
         <div class="home-blog__grid">
@@ -1863,7 +1802,6 @@
               />
             </div>
             <div class="blog-card__body">
-              <span class="blog-card__tag">Salud Ocular</span>
               <h3 class="blog-card__title">Lentillas: tipos, cuál elegir y los errores que ponen en riesgo tus ojos</h3>
               <p class="blog-card__excerpt">Para quién es cada tipo de lentilla y por qué dormir con ellas o mojarlas con agua multiplica el riesgo de infección de córnea.</p>
               <a href="blog/lentillas-tipos-errores-lugo.html" class="blog-card__link">Leer artículo</a>
@@ -1879,7 +1817,6 @@
               />
             </div>
             <div class="blog-card__body">
-              <span class="blog-card__tag">Salud Ocular</span>
               <h3 class="blog-card__title">DMAE: qué es, cómo vigilarla en casa y cómo volver a leer</h3>
               <p class="blog-card__excerpt">La degeneración macular afecta al centro de la visión. Te explicamos cómo detectarla con la rejilla de Amsler y qué ayudas ópticas existen.</p>
               <a href="blog/dmae-degeneracion-macular-baja-vision.html" class="blog-card__link">Leer artículo</a>
@@ -1919,33 +1856,28 @@
     <section class="home-about" aria-labelledby="home-about-heading">
       <div class="container">
         <header class="home-about__header">
-          <span class="home-about__label">Conócenos</span>
           <h2 class="home-about__title" id="home-about-heading">Panisse Óptica,<br><em>dentro de la Muralla</em></h2>
         </header>
         <div class="home-about__grid">
           <article class="home-about__card">
-            <span class="home-about__num" aria-hidden="true">01</span>
             <h3 class="home-about__h3">Quiénes somos</h3>
             <p>Una óptica independiente, abierta en febrero de 2026. La dirige Félix Salvador Pérez, Graduado en Óptica y Optometría (colegiado nº 27374) y Graduado en Farmacia (colegiado nº 1422), junto a Damla Can Asan, cofundadora y asesora de imagen.</p>
             <p>Detrás hay tres generaciones de ópticos y una etapa anterior en Castroverde.</p>
             <a href="nosotros.html" class="home-about__link">Conoce al equipo</a>
           </article>
           <article class="home-about__card">
-            <span class="home-about__num" aria-hidden="true">02</span>
             <h3 class="home-about__h3">Dónde estamos</h3>
             <p>Rúa do Teatro, Bajo 2, 27001 Lugo, en el centro histórico. De lunes a viernes, de 10:00 a 13:30 y de 16:30 a 20:30; sábados, de 10:30 a 13:30. Teléfono <a href="tel:+34982301193">982 30 11 93</a>.</p>
             <p>Si vienes en coche, tienes cerca los parkings de Anxel Fole y Santo Domingo.</p>
             <a href="contacto.html#como-llegar" class="home-about__link">Cómo llegar y dónde aparcar</a>
           </article>
           <article class="home-about__card">
-            <span class="home-about__num" aria-hidden="true">03</span>
             <h3 class="home-about__h3">Qué hacemos</h3>
             <p>Revisión visual completa con tecnología ZEISS, con fondo de ojo (oftalmoscopio y lámpara de hendidura) y toma de tensión ocular. Si vemos señales de alerta, te derivamos al oftalmólogo.</p>
             <p>Gafas graduadas y progresivas con lentes ZEISS, Tokai, Varilux y otras; gafas de sol graduadas, también en progresivo; <a href="control-miopia-lugo.html">control de miopía</a> (MiyoSmart), <a href="lentes-de-contacto-lugo.html">lentes de contacto</a> y <a href="baja-vision-lugo.html">baja visión</a>.</p>
             <a href="revision-visual-lugo.html" class="home-about__link">La revisión visual</a>
           </article>
           <article class="home-about__card">
-            <span class="home-about__num" aria-hidden="true">04</span>
             <h3 class="home-about__h3">Por qué elegirnos</h3>
             <p>Somos Centro ZEISS Vision Expert. Tenemos ic! berlin, Einstoffen y GLARE en exclusiva en Lugo, somos el único distribuidor de Antica Occhialeria en Galicia y tenemos nuestra propia Colección Panisse.</p>
             <p>Más de 400 modelos en la tienda, y somos distribuidor oficial de todas las marcas que vendemos. 5,0 en Google con <span id="intro-review-count">59 reseñas</span>.</p>

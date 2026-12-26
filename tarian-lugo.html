@@ -22,7 +22,7 @@
   .tr-hero__img{position:relative;overflow:hidden;background:#cfc9c1}
   .tr-hero__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
   .tr-hero__img::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(20,12,12,.55) 0%,rgba(20,12,12,0) 28%)}
-  .brand-hero__eyebrow{display:block;font-size:.5625rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-bottom:18px}
+  .brand-hero__origen{font-size:clamp(1rem,1.5vw,1.125rem);color:#fff;line-height:1.5;margin-bottom:10px}
   .brand-hero__title{font-family:var(--font-display);font-style:italic;font-weight:600;color:#fff;line-height:1;font-size:clamp(40px,5vw,68px);margin-bottom:22px;letter-spacing:-.005em}
   .brand-hero__subtitle{font-size:clamp(.9375rem,1.5vw,1.0625rem);font-weight:300;font-style:italic;color:rgba(255,255,255,.85);line-height:1.6;margin-bottom:40px;max-width:440px}
   .brand-hero__actions{display:flex;gap:14px;flex-wrap:wrap}
@@ -69,7 +69,7 @@
   /* ── Modelos en tienda ── */
   .tr-models{padding:72px 0 80px;background:var(--color-surface);border-top:1px solid var(--color-border)}
   .tr-models__header{text-align:center;margin-bottom:40px}
-  .tr-models__eyebrow{display:block;font-size:.5625rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--color-muted);margin-bottom:12px}
+  .tr-worn__nota{margin-top:10px;font-size:15px;color:var(--color-muted)}
   .tr-models__title{font-family:var(--font-display);font-style:italic;font-size:clamp(28px,4vw,44px);font-weight:600;color:var(--color-text)}
   .brand-catalog__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
   @media(max-width:1024px){.brand-catalog__grid{grid-template-columns:repeat(2,1fr)}}
@@ -684,8 +684,8 @@
           <img class="tr-hero__face" src="assets/img/brands/tarian/tarian-dibujo-jeremy.svg" alt="Dibujo de Jérémy Miklitarian de perfil, con gafas rojas: el símbolo de Tarian" width="740" height="984" />
           <img class="tr-hero__logo" src="assets/img/brands/tarian/tarian-logo-blanco.webp" alt="Tarian Paris" width="361" height="149" />
         </div>
-        <span class="brand-hero__eyebrow">Diseñadas en París · Fabricadas en Italia</span>
         <h1 class="brand-hero__title">Tarian en Lugo</h1>
+        <p class="brand-hero__origen">Diseñadas en París · Fabricadas en Italia</p>
         <p class="brand-hero__subtitle">Gafas francesas de autor, de acetato y de titanio, con nombres de calles y puentes de París. Ya las tienes en Panisse Óptica, en Lugo: distribuidor oficial de Tarian.</p>
         <div class="brand-hero__actions">
           <a href="#modelos" class="btn btn--primary">Ver los modelos</a>
@@ -738,7 +738,6 @@
     <!-- 3. LA MARCA -->
     <section class="brand-editorial" aria-label="La marca Tarian">
       <div class="brand-editorial__content">
-        <span class="brand-editorial__eyebrow">La marca</span>
         <h2 class="brand-editorial__title">Un estudio en el Marais, un taller en Italia</h2>
         <div class="brand-editorial__body">
           <p>Tarian es una marca francesa e independiente de gafas. La fundó Jérémy Miklitarian, que viene de una familia de fabricantes de gafas. Desde 2011 dibuja sus monturas en su estudio del Marais, en París, a pocas calles de la Place des Vosges.</p>
@@ -770,8 +769,8 @@
     <section class="tr-worn" aria-labelledby="tr-worn-title">
       <div class="container">
         <header class="tr-models__header tr-worn__header">
-          <span class="tr-models__eyebrow">Campaña Tarian</span>
-          <h2 class="tr-models__title" id="tr-worn-title">Puestas</h2>
+          <h2 class="tr-models__title" id="tr-worn-title">Las Tarian, puestas</h2>
+          <p class="tr-worn__nota">Fotos de la campaña de Tarian</p>
         </header>
         <div class="tr-worn__grid">
           <a class="tr-worn__item" href="gafas-tarian-grenelle-marmol-amarillo.html">
@@ -817,7 +816,6 @@
     <section class="tr-models" id="modelos" aria-labelledby="tr-models-title">
       <div class="container">
         <header class="tr-models__header">
-          <span class="tr-models__eyebrow">En la tienda de Lugo</span>
           <h2 class="tr-models__title" id="tr-models-title">Las gafas Tarian que tenemos</h2>
         </header>
         <div class="brand-catalog__grid" id="tarian-catalog-grid" role="list" aria-label="Gafas Tarian">
@@ -830,7 +828,6 @@
     <section class="servicio-section servicio-section--alt" id="preguntas" aria-labelledby="faq-tarian-heading">
       <div class="container">
         <header class="section-header">
-          <p class="section-header__label">Preguntas frecuentes</p>
           <h2 class="section-header__title" id="faq-tarian-heading">Preguntas frecuentes<br><em>sobre las gafas Tarian</em></h2>
         </header>
         <div style="max-width:760px;margin:2rem auto 0;">

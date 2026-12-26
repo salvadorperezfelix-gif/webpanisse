@@ -361,7 +361,7 @@
   .gd-hero .breadcrumb__link,.gd-hero .breadcrumb__current{color:rgba(255,255,255,.7)}
   .gd-hero .breadcrumb__link:hover{color:#fff}
   .gd-hero .breadcrumb__sep{color:rgba(255,255,255,.35)}
-  .gd-hero__eyebrow{display:block;font-size:.5625rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.75);margin-bottom:20px}
+  .gd-hero__origen{font-size:clamp(1rem,1.5vw,1.125rem);color:#fff;line-height:1.5;margin-bottom:10px}
   .gd-hero__title{font-family:var(--font-display);font-weight:400;color:#fff;line-height:1;font-size:clamp(44px,6.4vw,88px);margin-bottom:22px}
   .gd-hero__title em{font-style:italic;font-weight:600;color:var(--color-accent)}
   .gd-hero__subtitle{font-size:clamp(.9375rem,1.4vw,1.0625rem);font-weight:300;font-style:italic;color:rgba(255,255,255,.85);line-height:1.6;margin-bottom:36px;max-width:460px}
@@ -401,7 +401,7 @@
   @media(max-width:1100px){.gd-brands__grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
   @media(max-width:860px){.gd-editorial{grid-template-columns:1fr;min-height:0}.gd-editorial__img{order:-1;min-height:0;aspect-ratio:4/3}.gd-editorial--reverse .gd-editorial__content{order:0}}
   @media(max-width:700px){.gd-brands__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}.gd-brand:last-child:nth-child(odd){grid-column:1/-1}.gd-brand:last-child:nth-child(odd) .gd-brand__img{aspect-ratio:16/10}.gd-brand__name{font-size:21px}.gd-brand__desc{font-size:13px}}
-  @media(max-width:600px){.gd-hero{margin-top:60px;height:80svh;min-height:540px;max-height:none}.gd-hero__crumbs{display:none}.gd-hero__eyebrow{letter-spacing:.2em;line-height:1.8}.gd-brand__link{letter-spacing:.14em}}
+  @media(max-width:600px){.gd-hero{margin-top:60px;height:80svh;min-height:540px;max-height:none}.gd-hero__crumbs{display:none}.gd-brand__link{letter-spacing:.14em}}
   </style>
 </head>
 
@@ -677,8 +677,8 @@
           <span class="breadcrumb__sep" aria-hidden="true">›</span>
           <span class="breadcrumb__current" aria-current="page">Gafas de diseño y de autor en Lugo</span>
         </nav>
-        <span class="gd-hero__eyebrow">ic! berlin · Einstoffen · GLARE · Antica Occhialeria · Tarian · Colección Panisse</span>
         <h1 class="gd-hero__title">Gafas de diseño<br><em>y de autor en Lugo</em></h1>
+        <p class="gd-hero__origen">ic! berlin · Einstoffen · GLARE · Antica Occhialeria · Tarian · Colección Panisse</p>
         <p class="gd-hero__subtitle">Monturas de estudios y talleres independientes, en el centro histórico de Lugo. Rúa do Teatro, Bajo 2.</p>
         <div class="gd-hero__actions">
           <a href="#marcas" class="btn btn--primary">Ver las marcas</a>
@@ -690,7 +690,6 @@
     <!-- Respuesta directa -->
     <section class="gd-editorial" aria-labelledby="gd-intro-title">
       <div class="gd-editorial__content">
-        <span class="gd-editorial__eyebrow">Óptica de autor</span>
         <h2 class="gd-editorial__title" id="gd-intro-title">Marcas independientes,<br><em>elegidas una a una</em></h2>
         <div class="gd-editorial__body">
           <p><strong>En Panisse Óptica, en el centro histórico de Lugo (Rúa do Teatro, Bajo 2), encontrarás gafas de diseño y de autor de marcas independientes:</strong> ic! berlin, Einstoffen y GLARE en exclusiva en Lugo, Antica Occhialeria (somos el único distribuidor en Galicia), Tarian, diseñada en París, y nuestra colección propia. Más de 400 modelos en tienda. Te asesora un óptico-optometrista colegiado.</p>
@@ -709,7 +708,6 @@
     <section class="gd-brands" id="marcas" aria-labelledby="gd-brands-title">
       <div class="container">
         <header class="gd-brands__header">
-          <span class="gd-brands__eyebrow">Nuestras marcas de autor</span>
           <h2 class="gd-brands__title" id="gd-brands-title">Marcas de diseño<br><em>que tenemos en Lugo</em></h2>
         </header>
         <div class="gd-brands__grid">
@@ -757,7 +755,6 @@
     <!-- Cómo elegir -->
     <section class="gd-editorial gd-editorial--reverse" aria-labelledby="gd-elegir-title">
       <div class="gd-editorial__content">
-        <span class="gd-editorial__eyebrow">Cómo elegir</span>
         <h2 class="gd-editorial__title" id="gd-elegir-title">Cómo elegir una montura<br><em>de diseño según tu rostro</em></h2>
         <div class="gd-editorial__body">
           <p><strong>Proporción.</strong> La montura acompaña la forma y el tamaño de tu cara: el ancho de la gafa debería parecerse al de tu cara, y la línea superior de la montura quedar cerca de las cejas.</p>
@@ -776,7 +773,6 @@
     <!-- Graduar monturas de diseño -->
     <section class="gd-editorial" aria-labelledby="gd-graduar-title">
       <div class="gd-editorial__content">
-        <span class="gd-editorial__eyebrow">Graduadas</span>
         <h2 class="gd-editorial__title" id="gd-graduar-title">Graduar monturas de diseño,<br><em>también en progresivo</em></h2>
         <div class="gd-editorial__body">
           <p>Las monturas de diseño se gradúan igual que cualquier otra: con lentes monofocales o <a href="lentes-progresivas-lugo.html">progresivas</a>, de ZEISS, Tokai, Varilux u otras marcas. Somos <a href="lentes-zeiss-lugo.html">Centro ZEISS Vision Expert</a>.</p>
@@ -795,7 +791,6 @@
     <!-- Catálogo -->
     <section class="gd-catalog" aria-labelledby="gd-catalog-title">
       <div class="container">
-        <span class="gd-brands__eyebrow">Catálogo</span>
         <h2 class="gd-catalog__title" id="gd-catalog-title">Reserva online,<br><em>recoge en Lugo</em></h2>
         <p class="gd-catalog__desc">En el catálogo online tienes una selección de nuestras monturas de diseño, cada una con su ficha. Puedes reservarla en la web y recogerla en la tienda de Rúa do Teatro: las gafas del catálogo no se envían. En la tienda hay más de 400 modelos.</p>
         <a href="catalogo.html" class="btn btn--secondary">Ver el catálogo</a>
@@ -818,7 +813,6 @@
     <section class="servicio-section servicio-section--alt">
       <div class="container">
         <header class="section-header">
-          <p class="section-header__label">Preguntas frecuentes</p>
           <h2 class="section-header__title">Preguntas frecuentes<br><em>sobre gafas de diseño en Lugo</em></h2>
         </header>
         <div style="max-width:760px;margin:2rem auto 0;">
