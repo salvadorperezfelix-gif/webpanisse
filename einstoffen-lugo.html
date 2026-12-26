@@ -820,7 +820,7 @@
             '<span class="product-card__brand">' + p.brand + '</span>' +
             '<h3 class="product-card__name">' + p.name + '</h3>' +
             '<span class="product-card__variant">' + typeLabel + ' · ' + p.variant + '</span>' +
-            '<p class="product-card__price">' + p.price + ' €</p>' +
+            '<p class="product-card__price">' + ((p.price && p.price > 0) ? p.price + ' €' : 'Consultar precio') + '</p>' +
           '</div>' +
         '</a>' +
         '<a href="https://wa.me/34614296965?text=' + waMsg + '"' +
