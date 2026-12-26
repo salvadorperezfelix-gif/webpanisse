@@ -3345,6 +3345,8 @@ body, body.translated-ltr, body.translated-rtl { top: 0 !important; margin-top: 
   font-weight: 400;
   color: var(--color-white);
   line-height: 1.05;
+  max-width: 15em;
+  text-wrap: balance;
 }
 .servicios-cta__title em {
   font-style: italic;
@@ -5319,70 +5321,62 @@ img[loading="lazy"].is-loaded {
    SECCIÓN: CTA REVISIÓN GRATUITA — Premium dark
 ════════════════════════════════════════════════════════════ */
 .cta-revision {
-  position: relative;
-  padding-block: clamp(80px, 10vw, 128px);
-  background: #0d0d0b;
-  color: var(--color-white);
-  overflow: hidden;
+  background: var(--color-white);
+  border-top: 1px solid var(--color-border);
 }
 
-.cta-revision__bg {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 70% 60% at 15% 50%, rgba(199, 219, 214, 0.10) 0%, transparent 70%),
-    radial-gradient(ellipse 50% 80% at 85% 20%, rgba(138, 175, 169, 0.07) 0%, transparent 65%);
-  pointer-events: none;
-}
 
 .cta-revision__inner {
-  position: relative;
-  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(32px, 6vw, 88px);
+  align-items: end;
+  padding-top: clamp(48px, 6vw, 88px);
+}
+
+.cta-revision__foto img {
+  width: 100%;
+  aspect-ratio: 5 / 6;
+  object-fit: cover;
+  object-position: 40% 20%;
+}
+
+.cta-revision__texto {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 28px;
-  max-width: 680px;
+  gap: 22px;
+  padding-bottom: clamp(48px, 7vw, 104px);
 }
 
-.cta-revision__badge {
-  display: inline-block;
-  font-family: var(--font-body);
-  font-size: 0.5625rem;
-  font-weight: 700;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-  border: 1px solid rgba(199, 219, 214, 0.4);
-  border-radius: 100px;
-  padding: 5px 14px;
+@media (max-width: 760px) {
+  .cta-revision__inner { grid-template-columns: 1fr; gap: 28px; padding-top: 0; padding-inline: 0; }
+  .cta-revision__foto img { aspect-ratio: 1 / 1; object-position: 50% 15%; }
+  .cta-revision__texto { padding-inline: var(--container-pad); padding-bottom: 56px; }
 }
+
 
 .cta-revision__title {
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-size: clamp(2.25rem, 4.6vw, 3.75rem);
   font-weight: 400;
   line-height: 1.05;
-  color: var(--color-white);
+  color: var(--color-black);
+  text-wrap: balance;
 }
 
-.cta-revision__title em {
-  font-style: italic;
-  font-weight: 600;
-  color: var(--color-accent);
-}
 
 .cta-revision__desc {
   font-size: clamp(0.9rem, 1.4vw, 1rem);
   line-height: 1.75;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--color-text);
   max-width: 540px;
 }
 
 .cta-revision__features {
   font-size: 1rem;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.75);
+  color: var(--color-text);
 }
 
 
@@ -5395,15 +5389,14 @@ img[loading="lazy"].is-loaded {
 }
 
 .cta-revision .btn--primary {
-  background: var(--color-white);
-  color: var(--color-black);
-  border-color: var(--color-white);
+  background: var(--color-black);
+  color: var(--color-white);
+  border-color: var(--color-black);
 }
 
 .cta-revision .btn--primary:hover {
   background: transparent;
-  color: var(--color-white);
-  border-color: var(--color-white);
+  color: var(--color-black);
 }
 
 .cta-revision__tel {
@@ -5414,12 +5407,12 @@ img[loading="lazy"].is-loaded {
   font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.06em;
-  color: rgba(255, 255, 255, 0.65);
+  color: var(--color-black);
   transition: color var(--transition);
 }
 
 .cta-revision__tel:hover {
-  color: var(--color-white);
+  text-decoration: underline;
 }
 
 @media (max-width: 480px) {
