@@ -21,14 +21,6 @@
     <loc>https://panisse.es/catalogo.html</loc>
     <lastmod>2026-11-02</lastmod>
     <image:image>
-      <image:loc>https://panisse.es/assets/img/products/panisse/panisse-calanque-1.jpg</image:loc>
-      <image:title>Panisse Calanque — gafas de diseño propio en Lugo</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://panisse.es/assets/img/products/panisse-boutique/panisse-boutique-bordeaux-1.jpg</image:loc>
-      <image:title>Panisse Boutique Bordeaux — gafa de sol polarizada</image:title>
-    </image:image>
-    <image:image>
       <image:loc>https://panisse.es/assets/img/products/mr-boho/mr-boho-solarte-1.jpg</image:loc>
       <image:title>Mr. Boho Solarte — montura acetato en Panisse Óptica Lugo</image:title>
     </image:image>
@@ -79,10 +71,6 @@
     <loc>https://panisse.es/marcas.html</loc>
     <lastmod>2026-11-02</lastmod>
     <image:image>
-      <image:loc>https://panisse.es/assets/img/products/panisse/panisse-riviera-1.jpg</image:loc>
-      <image:title>Panisse Riviera — colección propia de Panisse Óptica Lugo</image:title>
-    </image:image>
-    <image:image>
       <image:loc>https://panisse.es/assets/img/products/mr-boho/mr-boho-zicatela-1.jpg</image:loc>
       <image:title>Mr. Boho Zicatela — en Panisse Óptica Lugo</image:title>
     </image:image>
@@ -109,140 +97,6 @@
     <image:image>
       <image:loc>https://panisse.es/assets/img/products/polaroid/polaroid-leo-1.jpg</image:loc>
       <image:title>Polaroid Leo — gafa de sol polarizada en Panisse Óptica Lugo</image:title>
-    </image:image>
-  </url>
-
-  <!-- Panisse (colección propia) -->
-  <url>
-    <loc>https://panisse.es/panisse-lugo.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <image:image>
-      <image:loc>https://panisse.es/assets/img/products/panisse/panisse-calanque-1.jpg</image:loc>
-      <image:title>Panisse Calanque — carey/marrón</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://panisse.es/assets/img/products/panisse/panisse-riviera-1.jpg</image:loc>
-      <image:title>Panisse Riviera — negro/gris degradado</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://panisse.es/assets/img/products/panisse/panisse-capri-1.jpg</image:loc>
-      <image:title>Panisse Capri — esmeralda/dorado</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://panisse.es/assets/img/products/panisse/panisse-jade-1.jpg</image:loc>
-      <image:title>Panisse Jade — verde esmeralda/crystal</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://panisse.es/assets/img/products/panisse/panisse-oval-verde-1.jpg</image:loc>
-      <image:title>Panisse Camargue — plata/verde polarizado</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://panisse.es/assets/img/products/panisse/panisse-camargue-1.jpg</image:loc>
-      <image:title>Panisse Camargue</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://panisse.es/assets/img/products/panisse/panisse-zeytin-1.jpg</image:loc>
-      <image:title>Panisse Garrigue — verde oliva polarizado</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://panisse.es/assets/img/products/panisse/panisse-siyah-1.jpg</image:loc>
-      <image:title>Panisse Boutique Cassis — havana/oro polarizado</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://panisse.es/assets/img/products/panisse/panisse-hippo-1.jpg</image:loc>
-      <image:title>Panisse Boutique Estérel — oro rosa/rosa polarizado</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://panisse.es/assets/img/products/panisse/panisse-pembe-1.jpg</image:loc>
-      <image:title>Panisse Arles — nude/tortoise</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://panisse.es/assets/img/products/panisse/panisse-gradu-1.jpg</image:loc>
-      <image:title>Panisse Boutique Grasse — negro/oro rosa</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://panisse.es/assets/img/products/panisse/panisse-beyaz-1.jpg</image:loc>
-      <image:title>Panisse Beyaz — blanco marfil</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://panisse.es/assets/img/products/panisse/panisse-titolike-1.jpg</image:loc>
-      <image:title>Panisse Titolike</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://panisse.es/assets/img/products/panisse/panisse-sarapp-1.jpg</image:loc>
-      <image:title>Panisse Sarapp</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://panisse.es/assets/img/products/panisse/panisse-sete-1.jpg</image:loc>
-      <image:title>Panisse Sète</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://panisse.es/assets/img/products/panisse/panisse-boutique-menton-1.jpg</image:loc>
-      <image:title>Panisse Boutique Menton</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://panisse.es/assets/img/products/panisse/panisse-collioure-1.jpg</image:loc>
-      <image:title>Panisse Collioure</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://panisse.es/assets/img/products/panisse/panisse-luberon-1.jpg</image:loc>
-      <image:title>Panisse Luberon</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://panisse.es/assets/img/products/panisse-boutique/panisse-boutique-bordeaux-1.jpg</image:loc>
-      <image:title>Panisse Boutique Bordeaux — burdeos/gris polarizado</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://panisse.es/assets/img/products/panisse-boutique/panisse-boutique-mistral-1.jpg</image:loc>
-      <image:title>Panisse Boutique Mistral — negro/gris polarizado</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://panisse.es/assets/img/products/panisse-boutique/panisse-boutique-marsella-1.jpg</image:loc>
-      <image:title>Panisse Boutique Marsella — negro/verde polarizado</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://panisse.es/assets/img/products/panisse-boutique/panisse-boutique-azur-1.jpg</image:loc>
-      <image:title>Panisse Boutique Azur — azul royal/dorado</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://panisse.es/assets/img/products/panisse-boutique/panisse-boutique-mavisli-leo-1.jpg</image:loc>
-      <image:title>Panisse Boutique Mavisli Leo — havana/crystal</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://panisse.es/assets/img/products/panisse-boutique/panisse-boutique-baron-1.jpg</image:loc>
-      <image:title>Panisse Boutique Baron — havana/or</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://panisse.es/assets/img/products/panisse-boutique/panisse-boutique-roussillon-1.jpg</image:loc>
-      <image:title>Panisse Boutique Roussillon</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://panisse.es/assets/img/products/panisse-boutique/panisse-boutique-valensole-1.jpg</image:loc>
-      <image:title>Panisse Boutique Valensole</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://panisse.es/assets/img/products/panisse-boutique/panisse-boutique-vega-1.jpg</image:loc>
-      <image:title>Panisse Boutique Vega</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://panisse.es/assets/img/products/panisse-boutique/panisse-boutique-verdon-1.jpg</image:loc>
-      <image:title>Panisse Boutique Verdon</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://panisse.es/assets/img/products/panisse-boutique/panisse-boutique-alpilles-1.jpg</image:loc>
-      <image:title>Panisse Boutique Alpilles</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://panisse.es/assets/img/products/panisse-boutique/panisse-boutique-ventoux-1.jpg</image:loc>
-      <image:title>Panisse Boutique Ventoux</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://panisse.es/assets/img/products/panisse-boutique/panisse-boutique-beaucaire-1.jpg</image:loc>
-      <image:title>Panisse Boutique Beaucaire</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://panisse.es/assets/img/products/panisse-boutique/panisse-boutique-aubagne-1.jpg</image:loc>
-      <image:title>Panisse Boutique Aubagne</image:title>
     </image:image>
   </url>
 

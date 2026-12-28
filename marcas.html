@@ -15,12 +15,13 @@
   @keyframes ticker-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
   /* ── Brand Hero ── */
-  .brand-hero{position:relative;width:100%;height:72svh;min-height:480px;overflow:hidden;background-color:#1a1208;background-image:url('assets/img/brands/panisse-boutique-editorial.webp');background-size:cover;background-position:center top}
+  .brand-hero{position:relative;width:100%;height:72svh;min-height:480px;overflow:hidden;background-color:#1a1208;background-image:url('assets/img/brands/einstoffen-aw26-portada-escritorio.webp');background-size:cover;background-position:center 30%}
   .brand-hero__overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,6,4,.92) 0%,rgba(8,6,4,.66) 34%,rgba(8,6,4,.4) 58%,rgba(8,6,4,0) 92%);z-index:1}
   .brand-hero__content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--container-pad) clamp(48px,8vh,100px);max-width:calc(var(--container-max) + var(--container-pad)*2);margin-inline:auto}
   .brand-hero__title{font-family:var(--font-display);font-style:italic;font-weight:600;color:#fff;line-height:.88;font-size:clamp(56px,9vw,120px);margin-bottom:24px;letter-spacing:-.01em}
   .brand-hero__subtitle{font-size:clamp(.9375rem,1.5vw,1.0625rem);font-weight:300;font-style:italic;color:rgba(255,255,255,.88);line-height:1.55;margin-bottom:40px;max-width:440px}
   .brand-hero__actions{display:flex;gap:14px;flex-wrap:wrap}
+  @media(max-width:600px){.brand-hero{background-image:url('assets/img/brands/einstoffen-aw26-portada-movil.webp');background-size:100% auto;background-position:center top;background-repeat:no-repeat;background-color:#0b0806}.brand-hero__overlay{background:linear-gradient(to top,#0b0806 40%,rgba(11,8,6,.55) 54%,rgba(11,8,6,0) 74%)}}
 
   /* ── Editorial 2 col ── */
   .brand-editorial{display:grid;grid-template-columns:1fr 1fr;min-height:480px;border-top:1px solid var(--color-border)}
@@ -318,7 +319,6 @@
             <button class="nav-link" aria-haspopup="true" aria-expanded="false" data-dropdown="marcas">Marcas <span class="nav-caret" aria-hidden="true"></span></button>
             <div class="dropdown dropdown--wide" id="dropdown-marcas" role="menu" aria-label="Marcas">
               <div class="dropdown__grid">
-                <a href="panisse-lugo.html" class="dropdown__link" role="menuitem">Panisse</a>
                 <a href="antica-occhialeria-lugo.html" class="dropdown__link" role="menuitem">Antica Occhialeria</a>
                 <a href="glare-lugo.html" class="dropdown__link" role="menuitem">GLARE</a>
                 <a href="tarian-lugo.html" class="dropdown__link" role="menuitem">Tarian</a>
@@ -413,7 +413,6 @@
         <li class="mobile-item has-submenu">
           <button class="mobile-link" data-submenu="mm-marcas">Marcas <span class="mobile-arrow" aria-hidden="true">›</span></button>
           <ul class="mobile-submenu" id="mm-marcas" aria-hidden="true">
-            <li><a href="panisse-lugo.html" class="mobile-sublink">Panisse</a></li>
             <li><a href="antica-occhialeria-lugo.html" class="mobile-sublink">Antica Occhialeria</a></li>
             <li><a href="glare-lugo.html" class="mobile-sublink">GLARE</a></li>
             <li><a href="tarian-lugo.html" class="mobile-sublink">Tarian</a></li>
@@ -506,13 +505,12 @@
     <section class="marcas-excl" aria-label="Marcas en exclusiva en Lugo">
       <div class="container">
         <h2 class="marcas-excl__title">En exclusiva en Lugo</h2>
-        <p class="marcas-excl__desc">Somos distribuidores oficiales en exclusiva en Lugo de ic! berlin, Einstoffen y GLARE, y los únicos de Galicia con Antica Occhialeria. Y la colección Panisse es nuestra.</p>
+        <p class="marcas-excl__desc">Somos distribuidores oficiales en exclusiva en Lugo de ic! berlin, Einstoffen y GLARE, y los únicos de Galicia con Antica Occhialeria.</p>
         <div class="marcas-excl__list">
           <a href="ic-berlin-lugo.html">ic! berlin</a>
           <a href="einstoffen-lugo.html">Einstoffen</a>
           <a href="antica-occhialeria-lugo.html">Antica Occhialeria</a>
           <a href="glare-lugo.html">GLARE</a>
-          <a href="panisse-lugo.html">Colección Panisse</a>
         </div>
       </div>
     </section>

@@ -1,0 +1,41 @@
+{
+  "_nota": "Fichas retiradas del catálogo: su dirección lleva a la página que se indica. La lee tools/build.mjs; no se publica.",
+  "gafas-graduadas-lugo.html": [
+    "panisse-arles",
+    "panisse-aurore",
+    "panisse-bandol",
+    "panisse-beyaz",
+    "panisse-boutique-alpilles",
+    "panisse-boutique-arles",
+    "panisse-boutique-aubagne",
+    "panisse-boutique-baron",
+    "panisse-boutique-baux",
+    "panisse-boutique-beaucaire",
+    "panisse-boutique-frioul",
+    "panisse-boutique-grasse",
+    "panisse-boutique-mavisli-leo",
+    "panisse-boutique-roussillon",
+    "panisse-boutique-valensole",
+    "panisse-boutique-ventoux",
+    "panisse-boutique-verdon",
+    "panisse-capri",
+    "panisse-jade",
+    "panisse-luberon",
+    "panisse-maquis",
+    "panisse-nimes",
+    "panisse-sanary"
+  ],
+  "gafas-de-sol-lugo.html": [
+    "panisse-boutique-bordeaux",
+    "panisse-boutique-cassis",
+    "panisse-boutique-esterel",
+    "panisse-boutique-marsella",
+    "panisse-boutique-mistral",
+    "panisse-camargue",
+    "panisse-collioure",
+    "panisse-garrigue",
+    "panisse-oval-plata-verde",
+    "panisse-riviera",
+    "panisse-sete"
+  ]
+}

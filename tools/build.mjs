@@ -24,7 +24,6 @@ const BRAND_GRIDS = {
   'antica-occhialeria-lugo.html': ['antica-catalog-grid', 'antica-occhialeria'],
   'glare-lugo.html': ['glare-catalog-grid', 'glare'],
   'tarian-lugo.html': ['tarian-catalog-grid', 'tarian'],
-  'panisse-lugo.html': ['panisse-catalog-grid', 'panisse'],
   'ray-ban-meta-lugo.html': ['rbmeta-catalog-grid', 'ray-ban-meta'],
 };
 // Páginas de marca que llevan además una ItemList (JSON-LD) con sus fichas
@@ -45,13 +44,13 @@ const typeLabel = p => (p.type === 'sol' ? 'Sol' : 'Graduadas');
 const typeLong = p => (p.type === 'sol' ? 'Gafas de sol' : 'Gafas graduadas');
 // Página que explica cada tipo de gafa, y la de las marcas de diseño: a ellas enlazan la miga y una línea de cada ficha
 const typePage = p => (p.type === 'sol' ? 'gafas-de-sol-lugo.html' : 'gafas-graduadas-lugo.html');
-const DISENO = new Set(['ic-berlin', 'einstoffen', 'glare', 'antica-occhialeria', 'tarian', 'panisse']);
+const DISENO = new Set(['ic-berlin', 'einstoffen', 'glare', 'antica-occhialeria', 'tarian']);
 const enlaceTexto = (href, t) => `<a href="${href}" style="color:var(--color-text);text-decoration:underline;text-underline-offset:3px;">${t}</a>`;
 const masDeEsto = p => `Más ${enlaceTexto(typePage(p), `${typeLong(p).toLowerCase()} en Lugo`)}${DISENO.has(p.brand_slug) ? ` y ${enlaceTexto('gafas-de-diseno-lugo.html', 'gafas de diseño y de autor')}` : ''} para probarte en la tienda.`;
 // Color de una gafa dentro de una frase (igual que en main.js)
 const colorEnFrase = v => String(v || '').toLowerCase().replace(/\bg-?15\b/g, m => m.toUpperCase()).replace(/\b(transitions|chromance)\b/g, m => m[0].toUpperCase() + m.slice(1));
 // Título de las tres parecidas: dice lo que son
-const tituloParecidas = (p, r) => `Otras ${r.every(x => x.type === p.type) ? typeLong(p).toLowerCase() : 'gafas'}${r.every(x => x.brand_slug === p.brand_slug) ? ` ${p.brand_slug === 'panisse' ? 'de Panisse' : esc(p.brand)}` : ''}`;
+const tituloParecidas = (p, r) => `Otras ${r.every(x => x.type === p.type) ? typeLong(p).toLowerCase() : 'gafas'}${r.every(x => x.brand_slug === p.brand_slug) ? ` ${esc(p.brand)}` : ''}`;
 const priceText = p => (p.price ? `${p.price} €` : 'Consultar precio');
 
 function must(html, re, replacement, what) {
@@ -120,7 +119,7 @@ function catalogOrder(products) {
 // Página de cada marca: landing propia o su sección en marcas.html
 const BRAND_PAGE = {
   'ic-berlin': 'ic-berlin-lugo.html', einstoffen: 'einstoffen-lugo.html', 'antica-occhialeria': 'antica-occhialeria-lugo.html',
-  glare: 'glare-lugo.html', panisse: 'panisse-lugo.html', tarian: 'tarian-lugo.html',
+  glare: 'glare-lugo.html', tarian: 'tarian-lugo.html',
 };
 const brandPage = slug => BRAND_PAGE[slug] || `marcas.html#${slug}`;
 // Miga de pan de una ficha: su colección, si tiene página propia; si no, la marca
@@ -294,7 +293,7 @@ function buildProductPage(template, p, products) {
   h = setInner(h, 'related-grid', relatedFor(p, products).map(r => renderCard(r)).join(''));
   const same = products.filter(x => x.brand_slug === p.brand_slug && x.id !== p.id);
   h = setInner(h, 'brand-more', same.length ? `
-          <p class="brand-more__title">${p.brand_slug === 'panisse' ? 'Más gafas de la Colección Panisse' : `Más gafas ${esc(p.brand)} del catálogo`}</p>
+          <p class="brand-more__title">Más gafas ${esc(p.brand)} del catálogo</p>
           <ul class="brand-more__list">${same.map(x => `<li><a href="${productUrl(x.id)}">${esc(x.name)} en ${esc(colorEnFrase(x.variant))}</a></li>`).join('')}</ul>
           ${COLECCION[p.coleccion] ? `<a href="${COLECCION[p.coleccion].page}" class="brand-more__all">Ver ${esc(COLECCION[p.coleccion].name)} en Lugo</a>
           ` : ''}<a href="${brandPage(p.brand_slug)}" class="brand-more__all">Ver la marca ${esc(p.brand)}</a>
@@ -332,6 +331,31 @@ for (const p of products) write(path.join(OUT, productUrl(p.id)), buildProductPa
   write(f, read(f).replace(/\s*<script type="application\/ld\+json" id="product-schema"><\/script>/, ''));
 }
 
+// ── 2b. Fichas retiradas (data/redirecciones.json): su dirección sigue viva y lleva a la página de su tipo ──
+{
+  const { _nota, ...destinos } = JSON.parse(read(path.join(ROOT, 'data/redirecciones.json')));
+  for (const [destino, retiradas] of Object.entries(destinos)) {
+    const titulo = read(path.join(ROOT, destino)).match(/<title>([^<]*)<\/title>/)[1], url = `${SITE}/${destino}`;
+    for (const id of retiradas) {
+      if (ids.has(id)) throw new Error(`data/redirecciones.json: ${id} sigue en products.json`);
+      write(path.join(OUT, productUrl(id)), `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>${titulo}</title>
+  <link rel="canonical" href="${url}">
+  <meta http-equiv="refresh" content="0; url=${url}">
+  <script>location.replace("${url}");</script>
+</head>
+<body>
+  <p>Esta gafa ya no está en el catálogo. <a href="${url}">${titulo}</a>.</p>
+</body>
+</html>
+`);
+    }
+  }
+}
+
 // ── 3. Prerender de catálogo y páginas de marca ──
 {
   const f = path.join(OUT, 'catalogo.html');
@@ -360,7 +384,7 @@ for (const [file, [gridId, slug]] of Object.entries(BRAND_GRIDS)) {
 // Página de gafas graduadas: 6 monturas (cuadra en dos y en tres columnas) alternando marcas, primero las independientes (las que no llevan precio también salen)
 {
   const f = path.join(OUT, 'gafas-graduadas-lugo.html');
-  const orden = ['tarian', 'einstoffen', 'ic-berlin', 'glare', 'panisse', 'swarovski', 'ray-ban', 'michael-kors', 'emporio-armani'];
+  const orden = ['tarian', 'einstoffen', 'ic-berlin', 'glare', 'swarovski', 'ray-ban', 'michael-kors', 'emporio-armani'];
   const porMarca = orden.map(b => catalogOrder(products).filter(p => p.type !== 'sol' && p.brand_slug === b && !p.coleccion)).filter(l => l.length);
   const pick = [];
   for (let ronda = 0; pick.length < 6 && ronda < 20; ronda++)
