@@ -339,7 +339,7 @@ if (newsletterForm && BREVO_FORM_URL) {
     type:   'todos',
     gender: 'todos',
     brands: [],
-    sort:   'new',
+    sort:   'seleccion',
     page:   PAGE_SIZE,
   };
 
@@ -380,7 +380,8 @@ if (newsletterForm && BREVO_FORM_URL) {
                data-type="${p.type}"
                data-brand="${p.brand_slug}"
                data-gender="${p.specs?.genero || ''}"
-               data-price="${p.price}"
+               data-price="${p.price || ''}"
+               data-orden="${p.orden}"
                data-name="${p.brand} ${p.name}"${dataNew}>
         <a href="gafas-${p.id}.html" class="product-card__link" aria-label="Ver ${p.brand} ${p.name}">
           <div class="product-card__image-wrap">
@@ -449,20 +450,16 @@ if (newsletterForm && BREVO_FORM_URL) {
       });
       requestAnimationFrame(() => newCards.forEach(c => c.classList.add('is-visible')));
     } else {
-      const PANISSE_BRANDS = ['panisse', 'panisse-boutique'];
+      const precio = c => Number(c.dataset.price) || 0;
+      const orden  = (a, b) => Number(a.dataset.orden) - Number(b.dataset.orden);
+      // Las que no llevan precio publicado van al final cuando se ordena por precio
+      const porPrecio = (a, b, signo) => (precio(a) ? 0 : 1) - (precio(b) ? 0 : 1) || signo * (precio(a) - precio(b)) || orden(a, b);
       filtered.sort((a, b) => {
-        // Marcas propias siempre al final
-        const aPan = PANISSE_BRANDS.includes(a.dataset.brand) ? 1 : 0;
-        const bPan = PANISSE_BRANDS.includes(b.dataset.brand) ? 1 : 0;
-        if (aPan !== bPan) return aPan - bPan;
-        // Dentro de cada grupo: novedades primero
-        const aNew = a.dataset.new === 'true', bNew = b.dataset.new === 'true';
-        if (aNew !== bNew) return bNew - aNew;
         switch (state.sort) {
-          case 'price-asc':  return Number(a.dataset.price) - Number(b.dataset.price);
-          case 'price-desc': return Number(b.dataset.price) - Number(a.dataset.price);
+          case 'price-asc':  return porPrecio(a, b, 1);
+          case 'price-desc': return porPrecio(a, b, -1);
           case 'name-az':    return a.dataset.name.localeCompare(b.dataset.name, 'es');
-          default:           return 0;
+          default:           return orden(a, b);
         }
       });
       filtered.forEach(c => grid.appendChild(c));
@@ -490,6 +487,7 @@ if (newsletterForm && BREVO_FORM_URL) {
       const products = await res.json();
 
       grid.innerHTML = '';
+      products.sort((a, b) => a.orden - b.orden);
       products.forEach(p => grid.insertAdjacentHTML('beforeend', renderCard(p)));
 
       syncUI();
@@ -547,7 +545,7 @@ if (newsletterForm && BREVO_FORM_URL) {
   });
 
   const doClear = () => {
-    state = { type: 'todos', gender: 'todos', brands: [], sort: 'new', page: PAGE_SIZE };
+    state = { type: 'todos', gender: 'todos', brands: [], sort: 'seleccion', page: PAGE_SIZE };
     syncUI();
     applyFilters();
   };

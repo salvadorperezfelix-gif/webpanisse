@@ -27,6 +27,7 @@ import re
 import subprocess
 import sys
 import tempfile
+from datetime import date
 from pathlib import Path
 
 WEB = Path(__file__).resolve().parent.parent
@@ -218,7 +219,9 @@ def cmd_alta(args):
             p["gallery"] = _fotos_de(p)
         if not p.get("image") and p["gallery"]:
             p["image"] = p["gallery"][0]
-        orden = OBLIGATORIOS[:5] + ["is_new"] + OBLIGATORIOS[5:]
+        p.pop("is_new", None)                           # «Nuevo» lo calcula el build con la fecha de alta
+        p.setdefault("alta", date.today().isoformat())
+        orden = OBLIGATORIOS[:5] + ["alta"] + OBLIGATORIOS[5:]
         p = {k: p[k] for k in orden if k in p} | {k: v for k, v in p.items() if k not in orden}
         pos = max((i for i, q in enumerate(productos) if q["brand_slug"] == p["brand_slug"]), default=len(productos) - 1) + 1
         productos.insert(pos, p)

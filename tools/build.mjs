@@ -110,10 +110,32 @@ function renderCard(p, { listitem = false } = {}) {
       </article>`;
 }
 
+// Orden del catálogo: primero los estudios y talleres de diseño; después, las casas de gran distribución. Dentro de cada
+// grupo, las marcas van intercaladas; dentro de cada marca, lo nuevo y un color de cada modelo antes que los demás colores.
+const ORDEN_MARCAS = [
+  ['tarian', 'ic-berlin', 'einstoffen', 'glare', 'antica-occhialeria'],
+  ['swarovski', 'ray-ban', 'emporio-armani', 'michael-kors', 'mr-boho', 'polaroid'],
+];
+// Unas vueltas con una gafa de cada marca y el resto repartido en proporción, sin dos seguidas de la misma marca si se puede
+function intercala(listas, vueltas) {
+  const cola = listas.filter(l => l.length).map(l => ({ l, i: 0 })), out = [];
+  let previa;
+  const pon = c => { out.push(c.l[c.i++]); previa = c; };
+  for (let v = 0; v < vueltas; v++) for (const c of cola) if (c.i < c.l.length) pon(c);
+  for (let quedan; (quedan = cola.filter(c => c.i < c.l.length)).length;) {
+    const otras = quedan.filter(c => c !== previa), turno = c => (c.i + 0.5) / c.l.length;
+    pon((otras.length ? otras : quedan).reduce((a, b) => (turno(b) < turno(a) ? b : a)));
+  }
+  return out;
+}
 function catalogOrder(products) {
-  const own = p => (p.brand_slug === 'panisse' ? 1 : 0);
-  return products.map((p, i) => [p, i]).sort(([a, i], [b, j]) =>
-    own(a) - own(b) || (b.is_new ? 1 : 0) - (a.is_new ? 1 : 0) || i - j).map(([p]) => p);
+  const deMarca = b => {
+    const l = products.filter(p => p.brand_slug === b), vistos = new Set();
+    const repe = new Map(l.map(p => [p, vistos.has(p.name) || !vistos.add(p.name)]));
+    return l.map((p, i) => [p, i]).sort(([a, i], [b, j]) => repe.get(a) - repe.get(b) || !!b.is_new - !!a.is_new || i - j).map(([p]) => p);
+  };
+  const resto = [...new Set(products.map(p => p.brand_slug))].filter(b => !ORDEN_MARCAS.flat().includes(b));
+  return [...intercala(ORDEN_MARCAS[0].map(deMarca), 2), ...intercala([...ORDEN_MARCAS[1], ...resto].map(deMarca), 1)];
 }
 
 // Página de cada marca: landing propia o su sección en marcas.html
@@ -310,6 +332,17 @@ fs.mkdirSync(path.join(OUT, 'data'));
 fs.copyFileSync(path.join(ROOT, 'data/products.json'), path.join(OUT, 'data/products.json'));
 
 const products = JSON.parse(read(path.join(ROOT, 'data/products.json')));
+// «Nuevo» es lo que entró en el catálogo hace 30 días o menos (campo "alta"). Se recalcula en cada publicación.
+const DIAS_NUEVO = 30;
+for (const p of products) {
+  if (p.alta && !/^\d{4}-\d{2}-\d{2}$/.test(p.alta)) throw new Error(`products.json: fecha de alta no válida en ${p.id}: ${p.alta}`);
+  p.is_new = !!p.alta && Date.parse(TODAY) - Date.parse(p.alta) <= DIAS_NUEVO * 864e5;
+}
+// El catálogo del navegador usa el mismo orden que el HTML
+{
+  const orden = new Map(catalogOrder(products).map((p, i) => [p.id, i]));
+  write(path.join(OUT, 'data/products.json'), JSON.stringify(products.map(p => ({ ...p, orden: orden.get(p.id) })), null, 2));
+}
 const ids = new Set();
 for (const p of products) {
   if (!p.id || ids.has(p.id)) throw new Error(`products.json: id vacío o duplicado: ${p.id}`);
