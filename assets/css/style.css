@@ -1039,6 +1039,15 @@ a {
   white-space: nowrap;
   transition: opacity var(--transition);
 }
+/* El menú de la derecha siempre cabe entero, también en portátiles */
+@media (min-width: 1025px) {
+  .header__inner {
+    max-width: 1480px;
+    padding-inline: 24px;
+    grid-template-columns: minmax(0, 1fr) auto minmax(max-content, 1fr);
+  }
+  .header__logo { padding-inline: clamp(8px, calc(12vw - 110px), 72px); }
+}
 .header__logo em {
   font-style: normal;
   font-weight: normal;
