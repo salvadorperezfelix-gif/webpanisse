@@ -441,6 +441,15 @@ for (const [file, [gridId, slug]] of Object.entries(BRAND_GRIDS)) {
   write(f, setInner(read(f), "sol-grid", pick.map(p => renderCard(p, { listitem: true })).join("") + "\n        "));
 }
 
+// Portada: «Nuevo» en las gafas destacadas, con el mismo criterio que el catálogo
+{
+  const f = path.join(OUT, 'index.html'), porId = new Map(products.map(p => [p.id, p]));
+  write(f, must(read(f), /(var featured = )(\[[\s\S]*?\n\s*\])(;)/, (_, a, json, c) => a + JSON.stringify(JSON.parse(json).map(d => {
+    if (!porId.has(d.id)) throw new Error(`Portada: ${d.id} ya no está en products.json`);
+    return porId.get(d.id).is_new ? { ...d, is_new: true } : d;
+  })) + c, 'las gafas destacadas'));
+}
+
 // ── 3b. Días de cierre (data/cierres.json): «Abierto ahora» de la portada y de contacto, y datos estructurados ──
 let cierresSchema = 0;
 {
