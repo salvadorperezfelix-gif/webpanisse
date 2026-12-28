@@ -824,47 +824,40 @@
       .home-intro { padding: 56px 0 48px; }
     }
 
-    /* ── Reseñas subidas justo después de la intro (20-12-2026) ── */
+    /* ── Reseñas, detrás de las gafas destacadas ── */
     @media (max-width: 600px) {
-      .home-intro + .resenas { padding-top: 48px; padding-bottom: 56px; }
+      .lp-products + .resenas { padding-top: 48px; padding-bottom: 56px; }
     }
 
-    /* ── Tarian: bloque oscuro con foto de campaña (Montsouris; foto de tarian.paris) ── */
-    .home-tarian { background: #17171a; color: #fff; padding: 96px 0; }
-    .home-tarian__inner {
-      display: grid;
-      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-      gap: clamp(32px, 6vw, 88px);
-      align-items: center;
-      max-width: 1080px;
-    }
-    .home-tarian__fig { margin: 0; }
-    .home-tarian__media {
-      display: block; overflow: hidden;
-      aspect-ratio: 4 / 5;
-      background: #c9c5bf;
-    }
-    .home-tarian__media picture { display: block; height: 100%; }
-    .home-tarian__media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
-    .home-tarian__media:hover img { transform: scale(1.03); }
-    .home-tarian__fig figcaption { margin-top: 12px; font-size: 0.75rem; letter-spacing: 0.06em; color: rgba(255,255,255,.88); }
-    .home-tarian__origen { margin: -10px 0 18px; font-size: 15px; color: #fff; }
-    .home-tarian__title {
+    /* ── Tarian, puestas: cuatro caras de campaña de lado a lado ── */
+    .home-caras { background: #17171a; color: #fff; padding: 88px 0 80px; }
+    .home-caras__cab { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); align-items: end; margin-bottom: 48px; }
+    .home-caras__title {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-weight: 400; font-size: clamp(38px, 4.6vw, 60px); line-height: 1.05;
-      margin-bottom: 24px;
-      text-wrap: balance;
+      margin: 0; text-wrap: balance;
     }
-    .home-tarian__title em { font-style: italic; }
-    .home-tarian__desc { font-size: 15px; line-height: 1.8; color: rgba(255,255,255,.88); max-width: 480px; margin-bottom: 14px; }
-    .home-tarian__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 30px; }
-    .home-tarian__more { color: rgba(255,255,255,.88); font-size: 0.8125rem; letter-spacing: 0.04em; text-underline-offset: 4px; }
-    .home-tarian__more:hover { color: #fff; }
-    @media (max-width: 760px) {
-      .home-tarian { padding: 56px 0 64px; }
-      .home-tarian__inner { grid-template-columns: 1fr; gap: 28px; }
-      .home-tarian__media { aspect-ratio: 5 / 4; }
+    .home-caras__desc { font-size: 1rem; line-height: 1.75; color: rgba(255,255,255,.88); max-width: 520px; margin: 0; }
+    .home-caras__fila { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+    .home-caras__item { color: #fff; text-decoration: none; }
+    .home-caras__img { display: block; overflow: hidden; aspect-ratio: 4 / 5; background: #c9c5bf; }
+    .home-caras__img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s cubic-bezier(.2,.7,.2,1); }
+    .home-caras__item:hover img { transform: scale(1.035); }
+    .home-caras__name { display: block; padding: 14px 16px 0; font-size: 0.9375rem; }
+    .home-caras__item:hover .home-caras__name { text-decoration: underline; text-underline-offset: 5px; }
+    .home-caras__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 40px; }
+    .home-caras__more { color: rgba(255,255,255,.88); font-size: 0.9375rem; text-decoration: underline; text-underline-offset: 4px; }
+    .home-caras__more:hover { color: #fff; }
+    @media (max-width: 860px) {
+      .home-caras { padding: 56px 0 60px; }
+      .home-caras__cab { grid-template-columns: 1fr; gap: 16px; margin-bottom: 28px; }
+      .home-caras__fila { display: flex; gap: 10px; padding: 0 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px; scrollbar-width: none; }
+      .home-caras__fila::-webkit-scrollbar { display: none; }
+      .home-caras__item { flex: 0 0 min(76vw, 340px); scroll-snap-align: start; }
+      .home-caras__name { padding: 12px 0 0; }
+      .home-caras__actions { margin-top: 28px; }
     }
+    @media (prefers-reduced-motion: reduce) { .home-caras__img img { transition: none; } .home-caras__item:hover img { transform: none; } }
 
     /* Einstoffen: foto de campaña con recorte propio para móvil (cuadrado) y escritorio (apaisado) */
     #einstoffen-editorial .home-brand__img picture { display: block; height: 100%; }
@@ -974,6 +967,7 @@
       row-gap: 24px;
       column-gap: 56px;
     }
+    @media (min-width: 1000px) { .lp-products__grid { grid-template-columns: repeat(3, 1fr); column-gap: 24px; } }
     .lp-product {
       display: block;
       border: 1px solid #e8e8e2;
@@ -1591,6 +1585,51 @@
       </div>
     </section>
 
+    <!-- TARIAN, PUESTAS (fotos de campaña de tarian.paris) -->
+    <section class="home-caras" aria-labelledby="home-caras-heading">
+      <div class="container home-caras__cab">
+        <h2 class="home-caras__title" id="home-caras-heading">Tarian, París en 500 piezas</h2>
+        <p class="home-caras__desc">Jérémy Miklitarian dibuja cada modelo en su estudio del Marais, y cada uno se fabrica en Italia en una edición numerada de 500 piezas. Somos distribuidor oficial de Tarian en Lugo.</p>
+      </div>
+      <div class="home-caras__fila">
+        <a class="home-caras__item" href="gafas-tarian-grenelle-marmol-amarillo.html">
+          <span class="home-caras__img"><img src="assets/img/brands/tarian/tarian-campana-grenelle.webp" alt="Mujer con gafas Tarian Grenelle, foto de campaña de Tarian" width="900" height="900" loading="lazy" decoding="async" /></span>
+          <span class="home-caras__name">Grenelle</span>
+        </a>
+        <a class="home-caras__item" href="gafas-tarian-pont-saint-michel-marron-azul.html">
+          <span class="home-caras__img"><img src="assets/img/brands/tarian/tarian-campana-pont-saint-michel-800.webp" alt="Hombre con gafas Tarian Pont Saint-Michel, foto de campaña de Tarian" width="800" height="800" loading="lazy" decoding="async" /></span>
+          <span class="home-caras__name">Pont Saint-Michel</span>
+        </a>
+        <a class="home-caras__item" href="gafas-tarian-montsouris-chocolate-beige.html">
+          <span class="home-caras__img"><img src="assets/img/brands/tarian/tarian-montsouris-portada-escritorio.webp" alt="Mujer con gafas Tarian Montsouris en chocolate y beige, foto de campaña de Tarian" width="740" height="925" loading="lazy" decoding="async" /></span>
+          <span class="home-caras__name">Montsouris</span>
+        </a>
+        <a class="home-caras__item" href="gafas-tarian-sorbonne-marron-azul.html">
+          <span class="home-caras__img"><img src="assets/img/brands/tarian/tarian-campana-sorbonne.webp" alt="Hombre con gafas redondas Tarian Sorbonne, foto de campaña de Tarian" width="800" height="1000" loading="lazy" decoding="async" /></span>
+          <span class="home-caras__name">Sorbonne</span>
+        </a>
+      </div>
+      <div class="container home-caras__actions">
+        <a href="tarian-lugo.html#modelos" class="btn btn--primary">Ver los modelos</a>
+        <a href="tarian-lugo.html" class="home-caras__more">Su historia</a>
+      </div>
+    </section>
+
+    <!-- PRODUCTOS DESTACADOS -->
+    <section class="lp-products" id="productos" aria-labelledby="lp-products-heading">
+      <div class="lp-products__header container">
+        <h2 class="lp-products__title" id="lp-products-heading">Algunas de las gafas que tenemos en Lugo</h2>
+      </div>
+      <div class="container">
+        <div class="lp-products__grid" id="products-grid" aria-label="Productos destacados">
+          <!-- Renderizado por JavaScript -->
+        </div>
+        <div class="lp-products__cta">
+          <a href="catalogo.html" class="btn btn--outline">Ver catálogo completo</a>
+        </div>
+      </div>
+    </section>
+
     <!-- RESEÑAS -->
     <section class="resenas" aria-labelledby="resenas-heading">
       <div class="container">
@@ -1682,21 +1721,6 @@
       </div>
     </section>
 
-    <!-- PRODUCTOS DESTACADOS -->
-    <section class="lp-products" id="productos" aria-labelledby="lp-products-heading">
-      <div class="lp-products__header container">
-        <h2 class="lp-products__title" id="lp-products-heading">Algunas de las gafas que tenemos en Lugo</h2>
-      </div>
-      <div class="container">
-        <div class="lp-products__grid" id="products-grid" aria-label="Productos destacados">
-          <!-- Renderizado por JavaScript -->
-        </div>
-        <div class="lp-products__cta">
-          <a href="catalogo.html" class="btn btn--outline">Ver catálogo completo</a>
-        </div>
-      </div>
-    </section>
-
     <!-- EDITORIAL MARCA 1: ic! berlin -->
     <section class="home-brand home-brand--ancha" aria-label="ic! berlin en Lugo">
       <div class="home-brand__img" style="max-height:700px;background:#0e0e0e;">
@@ -1758,31 +1782,6 @@
       </div>
     </section>
 
-    <!-- TARIAN (foto de campaña de tarian.paris: Montsouris en chocolate y beige) -->
-    <section class="home-tarian" aria-labelledby="home-tarian-heading">
-      <div class="container home-tarian__inner">
-        <figure class="home-tarian__fig">
-          <a href="gafas-tarian-montsouris-chocolate-beige.html" class="home-tarian__media" tabindex="-1">
-            <picture>
-              <source media="(max-width: 760px)" srcset="assets/img/brands/tarian/tarian-montsouris-portada-movil.webp" width="720" height="576" />
-              <img src="assets/img/brands/tarian/tarian-montsouris-portada-escritorio.webp" alt="Mujer con gafas Tarian Montsouris en chocolate y beige, foto de campaña de Tarian" width="740" height="925" loading="lazy" decoding="async" />
-            </picture>
-          </a>
-          <figcaption>Tarian Montsouris, en chocolate y beige</figcaption>
-        </figure>
-        <div class="home-tarian__content">
-          <h2 class="home-tarian__title" id="home-tarian-heading">Tarian, París en 500 piezas</h2>
-          <p class="home-tarian__origen">En París, desde 2011</p>
-          <p class="home-tarian__desc">Jérémy Miklitarian dibuja cada modelo en su estudio del Marais, y cada uno se fabrica en Italia en una edición numerada de 500 piezas. El color va dentro del acetato, no en la superficie, y muchos llevan el nombre de una calle o un puente de París.</p>
-          <p class="home-tarian__desc">Somos distribuidor oficial de Tarian en Lugo.</p>
-          <div class="home-tarian__actions">
-            <a href="tarian-lugo.html#modelos" class="btn btn--primary">Ver los modelos</a>
-            <a href="tarian-lugo.html" class="home-tarian__more">Su historia</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- CTA COLECCIÓN COMPLETA -->
     <section class="home-collection-cta">
       <div class="container">
@@ -1796,38 +1795,28 @@
     <section class="home-blog" aria-labelledby="home-blog-heading">
       <div class="container">
         <header class="home-blog__header">
-          <h2 class="home-blog__title" id="home-blog-heading">Lo último del Magazine</h2>
+          <h2 class="home-blog__title" id="home-blog-heading">Estilo, en el Magazine</h2>
           <a href="blog.html" class="home-blog__todos">Ir a Panisse Magazine</a>
         </header>
         <div class="home-blog__grid">
           <article class="blog-card">
             <div class="blog-card__img">
-              <img
-                src="assets/img/blog/lentillas-lugo.jpg"
-                alt="Lentilla blanda sobre la yema del dedo, junto al ojo — artículo sobre lentillas de Panisse Óptica Lugo"
-                width="1100" height="450"
-                loading="lazy"
-              />
+              <img src="assets/img/blog/guia-estilos-gafas-lugo.jpg" alt="Gafas de acetato negro y coral sobre una revista de moda" width="1200" height="675" loading="lazy" decoding="async" />
             </div>
             <div class="blog-card__body">
-              <h3 class="blog-card__title">Lentillas: tipos, cuál elegir y los errores que ponen en riesgo tus ojos</h3>
-              <p class="blog-card__excerpt">Para quién es cada tipo de lentilla y por qué dormir con ellas o mojarlas con agua multiplica el riesgo de infección de córnea.</p>
-              <a href="blog/lentillas-tipos-errores-lugo.html" class="blog-card__link">Leer artículo</a>
+              <h3 class="blog-card__title">Guía de estilo: cómo elegir tus gafas de diseño</h3>
+              <p class="blog-card__excerpt">Qué montura te favorece según la forma de la cara, y qué formas y colores aguantan más de una temporada.</p>
+              <a href="blog/guia-gafas-diseno-lugo.html" class="blog-card__link">Leer artículo</a>
             </div>
           </article>
           <article class="blog-card">
             <div class="blog-card__img">
-              <img
-                src="assets/img/blog/dmae-og.jpg"
-                alt="OCT de retina con signos de degeneración macular — artículo DMAE Panisse Óptica Lugo"
-                width="1100" height="450"
-                loading="lazy"
-              />
+              <img src="assets/img/blog/acetato-artesanal.webp" alt="Gafas de sol de acetato junto a las planchas de las que se cortan" width="1500" height="1000" loading="lazy" decoding="async" />
             </div>
             <div class="blog-card__body">
-              <h3 class="blog-card__title">DMAE: qué es, cómo vigilarla en casa y cómo volver a leer</h3>
-              <p class="blog-card__excerpt">La degeneración macular afecta al centro de la visión. Te explicamos cómo detectarla con la rejilla de Amsler y qué ayudas ópticas existen.</p>
-              <a href="blog/dmae-degeneracion-macular-baja-vision.html" class="blog-card__link">Leer artículo</a>
+              <h3 class="blog-card__title">Gafas de autor frente a la fabricación en serie</h3>
+              <p class="blog-card__excerpt">Qué cambia en una montura cuando se dibuja y se trabaja como una pieza propia.</p>
+              <a href="blog/gafas-autor-vs-fabricacion-serie.html" class="blog-card__link">Leer artículo</a>
             </div>
           </article>
         </div>
